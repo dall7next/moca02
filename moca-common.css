@@ -7,19 +7,44 @@
 
 /* ---------- 서체: 부산모카(Busan MoCA) ----------
    본문·기본 글자: Text 계열(400 · 500 · 700) / 큰 제목: Display 계열(400 · 500 · 700)
-   파일은 fonts 폴더의 WOFF 파일입니다. */
+   fonts 폴더의 WOFF2 파일을 씁니다. 한글(-ko)과 영문·숫자·기호(-latin)를 나눠 두어
+   화면에 필요한 글자 파일만 내려받습니다. */
 @font-face{font-family:'Busan MoCA';font-weight:400;font-style:normal;font-display:swap;
-  src:url('fonts/busanMoCA-Text-Regular.woff') format('woff')}
+  src:url('fonts/busanMoCA-Text-Regular-ko.woff2') format('woff2');
+  unicode-range:U+3000-303F,U+1100-11FF,U+3130-318F,U+A960-A97F,U+AC00-D7A3,U+D7B0-D7FF}
+@font-face{font-family:'Busan MoCA';font-weight:400;font-style:normal;font-display:swap;
+  src:url('fonts/busanMoCA-Text-Regular-latin.woff2') format('woff2');
+  unicode-range:U+0020-007E,U+00A0-00FF,U+2000-206F,U+2122,U+2190-21FF,U+2212,U+20AC}
 @font-face{font-family:'Busan MoCA';font-weight:500;font-style:normal;font-display:swap;
-  src:url('fonts/busanMoCA-Text-Medium.woff') format('woff')}
+  src:url('fonts/busanMoCA-Text-Medium-ko.woff2') format('woff2');
+  unicode-range:U+3000-303F,U+1100-11FF,U+3130-318F,U+A960-A97F,U+AC00-D7A3,U+D7B0-D7FF}
+@font-face{font-family:'Busan MoCA';font-weight:500;font-style:normal;font-display:swap;
+  src:url('fonts/busanMoCA-Text-Medium-latin.woff2') format('woff2');
+  unicode-range:U+0020-007E,U+00A0-00FF,U+2000-206F,U+2122,U+2190-21FF,U+2212,U+20AC}
 @font-face{font-family:'Busan MoCA';font-weight:700;font-style:normal;font-display:swap;
-  src:url('fonts/busanMoCA-Text-Bold.woff') format('woff')}
+  src:url('fonts/busanMoCA-Text-Bold-ko.woff2') format('woff2');
+  unicode-range:U+3000-303F,U+1100-11FF,U+3130-318F,U+A960-A97F,U+AC00-D7A3,U+D7B0-D7FF}
+@font-face{font-family:'Busan MoCA';font-weight:700;font-style:normal;font-display:swap;
+  src:url('fonts/busanMoCA-Text-Bold-latin.woff2') format('woff2');
+  unicode-range:U+0020-007E,U+00A0-00FF,U+2000-206F,U+2122,U+2190-21FF,U+2212,U+20AC}
 @font-face{font-family:'Busan MoCA Display';font-weight:400;font-style:normal;font-display:swap;
-  src:url('fonts/busanMoCA-Display-Regular.woff') format('woff')}
+  src:url('fonts/busanMoCA-Display-Regular-ko.woff2') format('woff2');
+  unicode-range:U+3000-303F,U+1100-11FF,U+3130-318F,U+A960-A97F,U+AC00-D7A3,U+D7B0-D7FF}
+@font-face{font-family:'Busan MoCA Display';font-weight:400;font-style:normal;font-display:swap;
+  src:url('fonts/busanMoCA-Display-Regular-latin.woff2') format('woff2');
+  unicode-range:U+0020-007E,U+00A0-00FF,U+2000-206F,U+2122,U+2190-21FF,U+2212,U+20AC}
 @font-face{font-family:'Busan MoCA Display';font-weight:500;font-style:normal;font-display:swap;
-  src:url('fonts/busanMoCA-Display-Medium.woff') format('woff')}
+  src:url('fonts/busanMoCA-Display-Medium-ko.woff2') format('woff2');
+  unicode-range:U+3000-303F,U+1100-11FF,U+3130-318F,U+A960-A97F,U+AC00-D7A3,U+D7B0-D7FF}
+@font-face{font-family:'Busan MoCA Display';font-weight:500;font-style:normal;font-display:swap;
+  src:url('fonts/busanMoCA-Display-Medium-latin.woff2') format('woff2');
+  unicode-range:U+0020-007E,U+00A0-00FF,U+2000-206F,U+2122,U+2190-21FF,U+2212,U+20AC}
 @font-face{font-family:'Busan MoCA Display';font-weight:700;font-style:normal;font-display:swap;
-  src:url('fonts/busanMoCA-Display-Bold.woff') format('woff')}
+  src:url('fonts/busanMoCA-Display-Bold-ko.woff2') format('woff2');
+  unicode-range:U+3000-303F,U+1100-11FF,U+3130-318F,U+A960-A97F,U+AC00-D7A3,U+D7B0-D7FF}
+@font-face{font-family:'Busan MoCA Display';font-weight:700;font-style:normal;font-display:swap;
+  src:url('fonts/busanMoCA-Display-Bold-latin.woff2') format('woff2');
+  unicode-range:U+0020-007E,U+00A0-00FF,U+2000-206F,U+2122,U+2190-21FF,U+2212,U+20AC}
 
 :root{
   --font:'Busan MoCA','Malgun Gothic',sans-serif;
