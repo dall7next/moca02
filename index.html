@@ -4,9 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>부산현대미술관 | Museum of Contemporary Art Busan</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Montserrat:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@1,300;1,400&display=swap" rel="stylesheet">
 <style>
   :root{
     --ink:#111;
@@ -25,19 +22,19 @@
   }
   *{margin:0;padding:0;box-sizing:border-box}
   html{scroll-behavior:smooth}
-  body{font-family:'Noto Sans KR',sans-serif;color:var(--text);background:#fff;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  body{font-family:'Busan MoCA',sans-serif;color:var(--text);background:#fff;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
   img{display:block;width:100%;height:100%;object-fit:cover}
   a{color:inherit;text-decoration:none}
   ul{list-style:none}
   button{font-family:inherit;cursor:pointer;border:0;background:none}
   .wrap{max-width:var(--wrap);margin:0 auto;padding:0 40px}
-  .en{font-family:'Montserrat',sans-serif}
+  .en{font-family:'Busan MoCA',sans-serif}
   .ph{background:#ddd linear-gradient(135deg,#e6e6e6,#cfcfcf)}
 
   /* ---------- common section head ---------- */
   .sec{padding:120px 0}
   .sec-head{position:relative;text-align:center;margin-bottom:56px}
-  .sec-title{font-family:'Montserrat',sans-serif;font-size:40px;font-weight:800;color:var(--ink);letter-spacing:-.5px;line-height:1.2}
+  .sec-title{font-family:var(--font-display);font-size:40px;font-weight:800;color:var(--ink);letter-spacing:-.5px;line-height:1.2}
   .sec-title span{color:#9a9a9a;font-weight:600}
   .sec-sub{font-size:14px;color:var(--muted);margin-top:10px;letter-spacing:.5px}
   .more-btn{display:inline-flex;align-items:center;gap:10px;padding:8px 14px 8px 18px;border:1px solid #cfcfcf;border-radius:30px;font-size:12px;color:#555;background:#fff;transition:.25s}
@@ -69,7 +66,7 @@
   .logo{display:flex;align-items:center;gap:10px;color:#fff}
   .logo img{width:auto;height:54px;object-fit:contain;transition:height .3s}
   header.fixed .logo img{height:44px}
-  .logo-mark{position:relative;width:86px;height:48px;font-family:'Montserrat',sans-serif;font-weight:800;line-height:1}
+  .logo-mark{position:relative;width:86px;height:48px;font-family:'Busan MoCA',sans-serif;font-weight:800;line-height:1}
   .logo-mark .m{position:absolute;left:14px;top:0;font-size:20px}
   .logo-mark .b{position:absolute;left:0;bottom:4px;font-size:22px;letter-spacing:-1px}
   .logo-mark .c{position:absolute;right:0;bottom:2px;width:22px;height:22px;border:2px solid currentColor;border-radius:50%;font-size:11px;display:grid;place-items:center}
@@ -88,7 +85,7 @@
   .gnb-sub a::after{display:none}
   .gnb-sub a:hover,.gnb-sub a:focus-visible{color:var(--green);background:rgba(255,255,255,.08)}
   .util{display:flex;align-items:center;gap:22px;font-size:13px}
-  .util .lang{font-family:'Montserrat',sans-serif;font-weight:600;letter-spacing:1px}
+  .util .lang{font-family:'Busan MoCA',sans-serif;font-weight:600;letter-spacing:1px}
   .burger{width:26px;height:18px;position:relative}
   .burger i{position:absolute;left:0;right:0;height:2px;background:#fff}
   .burger i:nth-child(1){top:0}.burger i:nth-child(2){top:8px}.burger i:nth-child(3){top:16px}
@@ -97,7 +94,7 @@
   .hero-copy .kicker{font-size:16px;font-weight:500;opacity:.9;letter-spacing:.5px}
   .hero-copy h1{font-size:clamp(36px,4.4vw,64px);font-weight:700;letter-spacing:-1.5px;line-height:1.25;text-shadow:0 2px 20px rgba(0,0,0,.25)}
   .hero-line{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-top:10px}
-  .hero-ctrl{position:absolute;z-index:6;right:var(--hero-inset);bottom:93px;display:flex;align-items:center;gap:12px;font-family:'Montserrat',sans-serif;font-size:12px}
+  .hero-ctrl{position:absolute;z-index:6;right:var(--hero-inset);bottom:93px;display:flex;align-items:center;gap:12px;font-family:'Busan MoCA',sans-serif;font-size:12px}
   .hero-ctrl .en{min-width:52px;text-align:center;opacity:.9}
   .hero-ctrl .circ{width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.7);color:#fff;display:grid;place-items:center;transition:.25s}
   .hero-ctrl .circ svg{width:16px;height:16px}
@@ -152,7 +149,7 @@
   .exh-main::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.75),transparent 55%)}
   .exh-main .cap{position:absolute;left:28px;bottom:26px;right:28px;z-index:2;color:#fff}
   .exh-main .cap small{font-size:11px;opacity:.7;letter-spacing:1px}
-  .exh-main .cap h3{font-family:'Montserrat',sans-serif;font-size:16px;font-weight:600;margin:4px 0}
+  .exh-main .cap h3{font-family:'Busan MoCA',sans-serif;font-size:16px;font-weight:600;margin:4px 0}
   .exh-main .cap p{font-size:12px;opacity:.75}
   .exh-main.is-poster{background:#fff;border:1px solid #e3e6e2}
   .exh-main.is-poster::after{display:none}
@@ -161,7 +158,7 @@
   .exh-info h3 a{color:inherit;transition:color .2s}
   .exh-info h3 a:hover{color:var(--green)}
   .exh-info h3{font-size:30px;font-weight:700;color:var(--ink);display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
-  .exh-info h3 small{font-family:'Montserrat',sans-serif;font-size:13px;font-weight:500;color:var(--muted)}
+  .exh-info h3 small{font-family:'Busan MoCA',sans-serif;font-size:13px;font-weight:500;color:var(--muted)}
   .exh-meta{margin:22px 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);padding:16px 0}
   .exh-meta li{display:grid;grid-template-columns:70px 1fr;font-size:13px;padding:3px 0}
   .exh-meta li b{color:var(--ink);font-weight:600}
@@ -171,7 +168,7 @@
   .thumb .img img{transition:transform .5s}
   .thumb:hover .img img{transform:scale(1.06)}
   .thumb small{display:block;font-size:10px;color:var(--muted);margin-top:10px;letter-spacing:.5px}
-  .thumb h4{font-family:'Montserrat',sans-serif;font-size:13px;font-weight:700;color:var(--ink);line-height:1.35}
+  .thumb h4{font-family:'Busan MoCA',sans-serif;font-size:13px;font-weight:700;color:var(--ink);line-height:1.35}
   .side-arrows{position:absolute;left:-70px;right:-70px;top:50%;transform:translateY(-50%);display:flex;justify-content:space-between;pointer-events:none}
   .side-arrows .arrow{pointer-events:auto}
 
@@ -216,7 +213,7 @@
   .ev .tags{display:flex;gap:10px;margin-bottom:14px}
   .ev .tags span{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:600;padding:4px 10px;background:#fff;border-radius:3px}
   .ev .tags span::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--green);flex:none}
-  .ev h3{font-family:'Montserrat','Noto Sans KR',sans-serif;font-size:20px;font-weight:800;color:var(--ink);line-height:1.35}
+  .ev h3{font-family:var(--font-display);font-size:20px;font-weight:800;color:var(--ink);line-height:1.35}
   .ev p{font-size:13px;color:#777;margin:14px 0 20px;max-width:640px}
   .ev .btn-sm{display:inline-block;font-size:11px;padding:5px 14px;border:1px solid #bbb;border-radius:20px;background:#fff;transition:.2s}
   .ev .btn-sm:hover{background:var(--hover);color:#fff;border-color:var(--hover)}
@@ -245,7 +242,7 @@
   /* ---------- goods banner ---------- */
   .goods{height:clamp(220px,29.4vw,500px);position:relative;overflow:hidden;display:grid;place-items:center}
   .goods img{position:absolute;inset:0;filter:grayscale(1) contrast(1.05) brightness(.6)}
-  .goods h2{position:relative;font-family:'Montserrat',sans-serif;font-size:clamp(20px,2.2vw,30px);font-weight:700;color:#fff;letter-spacing:3px;text-shadow:0 2px 14px rgba(0,0,0,.4)}
+  .goods h2{position:relative;font-family:var(--font-display);font-size:clamp(20px,2.2vw,30px);font-weight:700;color:#fff;letter-spacing:3px;text-shadow:0 2px 14px rgba(0,0,0,.4)}
 
   /* ---------- store ---------- */
   .store .sec-head{margin-bottom:24px}
@@ -269,7 +266,7 @@
   .notice > img{position:absolute;inset:0}
   .notice .wrap{position:relative;height:100%;display:flex;align-items:center}
   .notice-box{width:440px;border-radius:10px;background:rgba(255,255,255,.93);padding:40px 40px 34px;box-shadow:0 20px 50px rgba(0,0,0,.12)}
-  .notice-box h3{font-family:'Montserrat',sans-serif;font-size:22px;font-weight:800;color:var(--ink);margin-bottom:18px}
+  .notice-box h3{font-family:var(--font-display);font-size:22px;font-weight:800;color:var(--ink);margin-bottom:18px}
   .notice-box li{display:flex;gap:10px;font-size:13px;color:#555;padding:9px 0;border-bottom:1px solid #e8e8e8}
   .notice-box li:hover{color:var(--ink)}
   .notice-box li::before{content:"";width:4px;height:4px;border-radius:50%;background:var(--green);margin-top:9px;flex:none}
@@ -314,7 +311,7 @@
   .news button:hover{background:var(--green-dark)}
   .ft-logo{display:flex;align-items:center;gap:12px;justify-content:flex-start;margin-top:48px;color:var(--ink)}
   .ft-logo img{width:auto;height:64px;max-width:100%;object-fit:contain}
-  .copy{background:var(--dark);color:#888;font-size:11px;text-align:center;padding:16px 0;margin-top:60px;font-family:'Montserrat',sans-serif}
+  .copy{background:var(--dark);color:#888;font-size:11px;text-align:center;padding:16px 0;margin-top:60px;font-family:'Busan MoCA',sans-serif}
 
   /* 프로그램 섹션과 참여 섹션 사이 회색 1px 구분선 */
   #together{position:relative}
@@ -411,7 +408,7 @@
   .to-top.show{opacity:1;visibility:visible;transform:none}
   .to-top:hover{background:var(--hover);border-color:var(--hover)}
   .to-top svg{width:16px;height:16px}
-  .to-top span{font:600 9px/1 Montserrat,sans-serif;letter-spacing:.08em}
+  .to-top span{font:600 9px/1 'Busan MoCA',sans-serif;letter-spacing:.08em}
 
 
   /* ---------- AI character button ---------- */
@@ -467,8 +464,8 @@
   });
 </script>
 </style>
-<link rel="stylesheet" href="moca-common.css?v=75">
-<script src="moca-common.js?v=75" defer></script>
+<link rel="stylesheet" href="moca-common.css?v=76">
+<script src="moca-common.js?v=76" defer></script>
 </head>
 <body>
 

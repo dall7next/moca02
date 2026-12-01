@@ -4,9 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>전시 | 부산현대미술관 Museum of Contemporary Art Busan</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Montserrat:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@1,400&display=swap" rel="stylesheet">
 <style>
   :root{
     --ink:#111;
@@ -22,14 +19,14 @@
   *{margin:0;padding:0;box-sizing:border-box}
   [hidden]{display:none!important}
   html{scroll-behavior:smooth}
-  body{font-family:'Noto Sans KR',sans-serif;color:var(--text);background:#fff;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  body{font-family:'Busan MoCA',sans-serif;color:var(--text);background:#fff;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
   img{display:block;width:100%;height:100%;object-fit:cover}
   a{color:inherit;text-decoration:none}
   ul,ol{list-style:none}
   button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
   .wrap{max-width:1320px;margin:0 auto;padding:0 40px}
   .inner{max-width:1240px;margin:0 auto}
-  .en{font-family:'Montserrat',sans-serif}
+  .en{font-family:'Busan MoCA',sans-serif}
 
   /* ---------- page transition (timing and easing follow rafaelstorck.com) ---------- */
   @view-transition { navigation: auto; }
@@ -75,7 +72,7 @@
   .gnb-sub a::after{display:none}
   .gnb-sub a:hover{color:var(--green);background:rgba(255,255,255,.08)}
   .util{display:flex;align-items:center;gap:22px;font-size:13px}
-  .util .lang{font-family:'Montserrat',sans-serif;font-weight:600;letter-spacing:1px;color:#fff}
+  .util .lang{font-family:'Busan MoCA',sans-serif;font-weight:600;letter-spacing:1px;color:#fff}
   .burger{width:26px;height:18px;position:relative;color:#fff}
   .burger i{position:absolute;left:0;right:0;height:2px;background:#fff}
   .burger i:nth-child(1){top:0}.burger i:nth-child(2){top:8px}.burger i:nth-child(3){top:16px}
@@ -83,13 +80,13 @@
   /* ---------- page head: kicker, title, breadcrumb (reference: 상단 제목 영역) ---------- */
   .page-head{padding:56px 0 0}
   .page-head .inner{padding:0}
-  .kicker{font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;letter-spacing:2px;color:var(--green-dark)}
+  .kicker{font-family:'Busan MoCA',sans-serif;font-size:12px;font-weight:700;letter-spacing:2px;color:var(--green-dark)}
   .ph-row{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-top:8px}
   .page-head h1{font-size:44px;font-weight:700;color:var(--ink);letter-spacing:-.8px;line-height:1.2}
   .ln{display:block;overflow:hidden;padding-bottom:.12em;margin-bottom:-.12em}
   .ln > span{display:block;animation:lnUp 1s cubic-bezier(.2,.8,.2,1) both}
   @keyframes lnUp{from{transform:translateY(110%)}to{transform:none}}
-  .crumb{font-family:'Montserrat',sans-serif;font-size:12px;color:#777;padding-bottom:12px;white-space:nowrap}
+  .crumb{font-family:'Busan MoCA',sans-serif;font-size:12px;color:#777;padding-bottom:12px;white-space:nowrap}
   .crumb span{margin:0 10px;color:#bbb}
   .crumb b{color:var(--ink);font-weight:500}
 
@@ -133,7 +130,7 @@
   .pr-kicker{display:block;font-size:13px;font-weight:600;letter-spacing:1.5px;color:var(--green-dark)}
   .pr-copy h2{margin-top:18px;font-size:clamp(26px,2.6vw,34px);font-weight:700;line-height:1.4;letter-spacing:-.5px;color:var(--ink)}
   .pr-copy p{margin-top:18px;font-size:15px;color:#666}
-  .pr-tag{position:relative;z-index:1;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:600;font-size:clamp(36px,4.4vw,58px);line-height:1;color:var(--green-dark);white-space:nowrap;opacity:0;transform:translateX(24px);transition:opacity 1s ease .35s,transform 1s ease .35s}
+  .pr-tag{position:relative;z-index:1;font-family:'Busan MoCA',sans-serif;font-style:italic;font-weight:600;font-size:clamp(36px,4.4vw,58px);line-height:1;color:var(--green-dark);white-space:nowrap;opacity:0;transform:translateX(24px);transition:opacity 1s ease .35s,transform 1s ease .35s}
   .slide.promo.on .pr-copy,.slide.promo.on .pr-tag{opacity:1;transform:none}
   @media (max-width:900px){.slide.promo{flex-direction:column;align-items:flex-start;padding:48px 32px}}
   @media (max-width:680px){.slide.promo{padding:40px 24px}}
@@ -166,7 +163,7 @@
   .sl-poster{position:absolute;left:50%;top:50%;height:calc(100% - 156px);aspect-ratio:1/1;z-index:2;box-shadow:0 18px 40px rgba(0,0,0,.35);opacity:0;transform:translate(-50%,calc(-50% + 16px));transition:opacity .9s ease .3s,transform .9s ease .3s}
   .slide.on .sl-poster{opacity:1;transform:translate(-50%,-50%)}
   .sl-poster img{width:100%;height:100%;object-fit:cover;display:block}
-  .slide .tagline{position:absolute;right:48px;top:40px;z-index:2;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(20px,2.2vw,30px);color:#fff;opacity:.95}
+  .slide .tagline{position:absolute;right:48px;top:40px;z-index:2;font-family:'Busan MoCA',sans-serif;font-style:italic;font-size:clamp(20px,2.2vw,30px);color:#fff;opacity:.95}
   .sl-copy{position:absolute;left:52px;bottom:52px;z-index:2;color:#fff;max-width:640px}
   .label{display:inline-block;border:1px solid rgba(255,255,255,.7);padding:6px 14px;font-size:12px;letter-spacing:.5px}
   .sl-copy h2{font-size:clamp(34px,4vw,54px);font-weight:700;letter-spacing:-1px;line-height:1.15;margin-top:18px}
@@ -176,7 +173,7 @@
   .sl-btn{position:absolute;right:48px;bottom:52px;z-index:3;display:inline-flex;align-items:center;gap:10px;padding:12px 22px;border:1px solid rgba(255,255,255,.8);color:#fff;font-size:14px;transition:.25s}
   .sl-btn:hover{background:#fff;color:var(--ink)}
   .sl-btn svg{width:16px;height:16px}
-  .hs-ctrl{position:absolute;right:26px;bottom:24px;z-index:3;display:flex;align-items:center;gap:12px;color:#fff;font-family:'Montserrat',sans-serif;font-size:13px}
+  .hs-ctrl{position:absolute;right:26px;bottom:24px;z-index:3;display:flex;align-items:center;gap:12px;color:#fff;font-family:'Busan MoCA',sans-serif;font-size:13px}
   .hs-ctrl .circ{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.8);color:#fff;display:grid;place-items:center;transition:.25s}
   .hs-ctrl .circ:hover{background:#fff;color:var(--ink)}
   .hs-ctrl .circ svg{width:16px;height:16px}
@@ -197,11 +194,11 @@
   /* ---------- shared blocks ---------- */
   .page{padding:0 0 0}
   .panel[hidden]{display:none}
-  .badge{display:inline-flex;align-items:center;gap:6px;font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;padding:5px 11px;background:var(--bg-soft);border-radius:3px;color:var(--ink);width:max-content}
+  .badge{display:inline-flex;align-items:center;gap:6px;font-family:'Busan MoCA',sans-serif;font-size:11px;font-weight:700;padding:5px 11px;background:var(--bg-soft);border-radius:3px;color:var(--ink);width:max-content}
   .badge::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--green)}
   .badge.end::before{background:#bbb}
   .badge.soon::before{background:var(--ink)}
-  .count{font-family:'Montserrat',sans-serif;font-size:13px;color:var(--muted)}
+  .count{font-family:'Busan MoCA',sans-serif;font-size:13px;color:var(--muted)}
   .count b{color:var(--ink)}
   .cards-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin:120px 0 36px}
   .cards-head h2{font-size:30px;font-weight:800;color:var(--ink);letter-spacing:-.5px}
@@ -220,7 +217,7 @@
   .row .frame{aspect-ratio:4/3;overflow:hidden;border-radius:14px;background:var(--bg-soft)}
   .row.rev .frame{order:2}
   .row.wide .frame{aspect-ratio:16/10;margin-right:-90px;position:relative;z-index:1}
-  .row .num{font-family:'Montserrat',sans-serif;font-size:14px;font-weight:700;color:var(--green-dark);letter-spacing:1px}
+  .row .num{font-family:'Busan MoCA',sans-serif;font-size:14px;font-weight:700;color:var(--green-dark);letter-spacing:1px}
   .row h3{font-size:30px;font-weight:700;color:var(--ink);margin:12px 0 14px;letter-spacing:-.4px;line-height:1.3}
   .row p{font-size:14px;color:#666;line-height:1.9;max-width:420px}
   .row.rev .txt{padding-left:40px}
@@ -229,8 +226,8 @@
   /* list toolbar: count, view toggle, search */
   .tools{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;margin:70px 0 40px}
   .tl-left{display:flex;align-items:center;gap:22px}
-  .tools .count{font-family:'Noto Sans KR',sans-serif;font-size:16px;color:var(--ink)}
-  .tools .count b{color:var(--green-dark);font-family:'Montserrat',sans-serif;margin:0 4px}
+  .tools .count{font-family:'Busan MoCA',sans-serif;font-size:16px;color:var(--ink)}
+  .tools .count b{color:var(--green-dark);font-family:'Busan MoCA',sans-serif;margin:0 4px}
   .vbtn{width:28px;height:28px;display:grid;place-items:center;color:#999;transition:color .2s}
   .vbtn svg{width:20px;height:20px}
   .vbtn:hover,.vbtn[aria-pressed="true"]{color:var(--ink)}
@@ -245,7 +242,7 @@
   .card .frame img{transition:transform .6s}
   .card:hover .frame img{transform:scale(1.05)}
   .card .frame{position:relative}
-  .card .dday{position:absolute;left:14px;top:14px;z-index:1;padding:5px 11px;border-radius:999px;background:var(--green);color:#fff;font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;letter-spacing:.5px;line-height:1.2}
+  .card .dday{position:absolute;left:14px;top:14px;z-index:1;padding:5px 11px;border-radius:999px;background:var(--green);color:#fff;font-family:'Busan MoCA',sans-serif;font-size:12px;font-weight:700;letter-spacing:.5px;line-height:1.2}
   .card .card-icos{position:absolute;left:50%;top:50%;z-index:1;display:flex;gap:10px;transform:translate(-50%,-50%);pointer-events:none}
   .card .audio-ico{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:rgba(0,0,0,.45);border:1.5px solid rgba(255,255,255,.85);color:#fff;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);transition:background .25s,transform .25s}
   .card .audio-ico svg{width:30px;height:30px}
@@ -268,7 +265,7 @@
   .list-view .card .kind{margin-top:4px}
   .list-view .card .meta{margin-top:20px;padding-top:16px}
   .pager{display:flex;justify-content:center;margin-top:70px}
-  .pager a{min-width:52px;padding:10px 0;text-align:center;font-family:'Montserrat',sans-serif;font-size:16px;color:var(--green-dark);border-bottom:2px solid var(--green-dark)}
+  .pager a{min-width:52px;padding:10px 0;text-align:center;font-family:'Busan MoCA',sans-serif;font-size:16px;color:var(--green-dark);border-bottom:2px solid var(--green-dark)}
   .card:focus-visible{outline:2px solid var(--green);outline-offset:6px}
   .empty{font-size:14px;color:var(--muted);padding:40px 0}
 
@@ -286,7 +283,7 @@
   .coming p{font-size:15px;color:#666;margin-top:16px}
   .cal-bar{display:flex;align-items:center;gap:20px;margin-top:40px;flex-wrap:wrap}
   .years{display:flex;gap:6px}
-  .years button,.cal-all{font-family:'Montserrat',sans-serif;font-size:14px;font-weight:600;padding:7px 16px;border:1px solid var(--line);border-radius:30px;color:#888;transition:.2s}
+  .years button,.cal-all{font-family:'Busan MoCA',sans-serif;font-size:14px;font-weight:600;padding:7px 16px;border:1px solid var(--line);border-radius:30px;color:#888;transition:.2s}
   .years button[aria-pressed="true"],.cal-all[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
   .years button:hover,.cal-all:hover{border-color:var(--ink);color:var(--ink)}
   .years button[aria-pressed="true"]:hover,.cal-all[aria-pressed="true"]:hover{color:#fff}
@@ -294,7 +291,7 @@
   .months{display:grid;grid-template-columns:repeat(12,1fr);border:1px solid var(--line);margin:16px 0 0}
   .months li{border-left:1px solid var(--line)}
   .months li:first-child{border-left:0}
-  .months button{display:block;width:100%;padding:14px 0;text-align:center;font-family:'Montserrat',sans-serif;font-size:12px;color:#bbb;cursor:default}
+  .months button{display:block;width:100%;padding:14px 0;text-align:center;font-family:'Busan MoCA',sans-serif;font-size:12px;color:#bbb;cursor:default}
   .months li.has{background:var(--bg-soft)}
   .months li.has button{color:var(--ink);font-weight:700;cursor:pointer}
   .months li.has button::after{content:"";display:block;width:6px;height:6px;margin:6px auto 0;border-radius:50%;background:var(--green)}
@@ -343,7 +340,7 @@
   /* 음성해설 · 오디오 가이드: 트랙별 카드 */
   .dt-audio{max-width:1040px;margin:56px auto 0}
   .au-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-bottom:16px;margin-bottom:22px;border-bottom:1px solid var(--ink)}
-  .au-head .au-kicker{display:block;font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;letter-spacing:1.5px;color:var(--green-dark)}
+  .au-head .au-kicker{display:block;font-family:'Busan MoCA',sans-serif;font-size:12px;font-weight:700;letter-spacing:1.5px;color:var(--green-dark)}
   .dt-audio h3{margin:6px 0 0;font-size:22px;font-weight:800;letter-spacing:-.4px;color:var(--ink)}
   .au-head .au-total{font-size:13px;color:var(--muted)}
   .au-head .au-total b{color:var(--ink)}
@@ -351,7 +348,7 @@
   .au-card{display:flex;flex-direction:column;gap:16px;padding:22px 22px 20px;background:#fff;border:1px solid #e3e6e2;border-radius:14px;box-shadow:0 1px 2px rgba(0,0,0,.04);transition:border-color .25s,box-shadow .25s,transform .25s}
   .au-card:hover{border-color:var(--green);box-shadow:0 10px 26px rgba(0,0,0,.08);transform:translateY(-2px)}
   .au-top{display:flex;align-items:flex-start;gap:14px}
-  .au-no{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--green);color:#fff;font-family:'Montserrat',sans-serif;font-size:15px;font-weight:700}
+  .au-no{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--green);color:#fff;font-family:'Busan MoCA',sans-serif;font-size:15px;font-weight:700}
   .au-name{margin:0;min-width:0;font-size:16px;font-weight:700;line-height:1.45;color:var(--ink)}
   .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
   .au-name .au-voice{display:inline-flex;align-items:center;gap:5px;margin-top:6px;padding:3px 10px;border-radius:999px;background:#eef3ef;font-size:12px;font-weight:500;color:var(--green-dark)}
@@ -431,13 +428,13 @@
   .guide-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
   .guide-row span{font-size:12px;padding:5px 12px;border:1px solid var(--line);border-radius:20px;color:#555}
   .guide-row span.on{background:var(--bg-soft);color:var(--ink);font-weight:600}
-  .views{font-family:'Montserrat',sans-serif;font-size:12px;color:var(--muted);margin-top:20px}
+  .views{font-family:'Busan MoCA',sans-serif;font-size:12px;color:var(--muted);margin-top:20px}
   .views b{color:var(--ink)}
   .outline-head{margin:130px 0 26px}
   .outline-head h3{font-size:30px;font-weight:800;color:var(--ink);letter-spacing:-.4px;margin-top:10px}
   .outline-grid{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--ink)}
   .outline-grid li{display:flex;flex-direction:column;gap:10px;padding:28px 28px 28px 0;border-bottom:1px solid var(--line)}
-  .outline-grid li b{font-family:'Montserrat',sans-serif;font-size:12px;color:var(--green-dark);letter-spacing:1px}
+  .outline-grid li b{font-family:'Busan MoCA',sans-serif;font-size:12px;color:var(--green-dark);letter-spacing:1px}
   .outline-grid li span{font-size:17px;color:var(--ink);font-weight:500}
 
   /* ---------- footer (4 columns) ---------- */
@@ -457,7 +454,7 @@
   .ft-links a:hover{color:var(--ink)}
   .ft-logo{display:flex;align-items:center;gap:12px;justify-content:flex-start;margin-top:48px;color:var(--ink)}
   .ft-logo img{width:auto;height:64px;max-width:100%;object-fit:contain}
-  .copy{background:var(--dark);color:#888;font-size:11px;text-align:center;padding:16px 0;margin-top:60px;font-family:'Montserrat',sans-serif}
+  .copy{background:var(--dark);color:#888;font-size:11px;text-align:center;padding:16px 0;margin-top:60px;font-family:'Busan MoCA',sans-serif}
   html:not([data-mode]) footer{background:#000;border-top:0}
   html:not([data-mode]) .ft address{color:#9a9a9a}
   html:not([data-mode]) .ft address b,html:not([data-mode]) .ft .mail{color:#cfcfcf}
@@ -482,7 +479,7 @@
   .to-top.show{opacity:1;visibility:visible;transform:none}
   .to-top:hover{background:var(--hover);border-color:var(--hover)}
   .to-top svg{width:16px;height:16px}
-  .to-top span{font:600 9px/1 Montserrat,sans-serif;letter-spacing:.08em}
+  .to-top span{font:600 9px/1 'Busan MoCA',sans-serif;letter-spacing:.08em}
 
   /* ---------- responsive ---------- */
   @media (max-width:1280px){
@@ -541,8 +538,8 @@
     .to-top{right:16px;bottom:16px;width:44px;height:44px}
   }
 </style>
-<link rel="stylesheet" href="moca-common.css?v=75">
-<script src="moca-common.js?v=75" defer></script>
+<link rel="stylesheet" href="moca-common.css?v=76">
+<script src="moca-common.js?v=76" defer></script>
 <script>
   /* a transition that ends on 메인 is tagged so the CSS can keep 메인 fixed */
   addEventListener('pagereveal', function (e) {

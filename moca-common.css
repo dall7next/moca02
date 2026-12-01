@@ -6,19 +6,24 @@
    ========================================================================== */
 
 /* ---------- 서체: 부산모카(Busan MoCA) ----------
-   웹폰트 파일(WOFF2 / WOFF / OTF·TTF)을 받으면 아래 src 맨 앞에 url() 한 줄만 추가하면
-   누리집 전체에 한 번에 적용됩니다.
-   예)  src:url("fonts/BusanMoCA-Regular.woff2") format("woff2"), local("Busan MoCA");
-   파일이 없는 동안에는 비슷한 고딕 계열(Noto Sans KR)로 대신 표시됩니다. */
+   본문·기본 글자: Text 계열(400 · 500 · 700) / 큰 제목: Display 계열(400 · 500 · 700)
+   파일은 fonts 폴더의 WOFF 파일입니다. */
 @font-face{font-family:'Busan MoCA';font-weight:400;font-style:normal;font-display:swap;
-  src:local('Busan MoCA'),local('BusanMoCA'),local('Busan MoCA Regular'),local('BusanMoCA-Regular')}
+  src:url('fonts/busanMoCA-Text-Regular.woff') format('woff')}
 @font-face{font-family:'Busan MoCA';font-weight:500;font-style:normal;font-display:swap;
-  src:local('Busan MoCA Medium'),local('BusanMoCA-Medium')}
+  src:url('fonts/busanMoCA-Text-Medium.woff') format('woff')}
 @font-face{font-family:'Busan MoCA';font-weight:700;font-style:normal;font-display:swap;
-  src:local('Busan MoCA Bold'),local('BusanMoCA-Bold')}
+  src:url('fonts/busanMoCA-Text-Bold.woff') format('woff')}
+@font-face{font-family:'Busan MoCA Display';font-weight:400;font-style:normal;font-display:swap;
+  src:url('fonts/busanMoCA-Display-Regular.woff') format('woff')}
+@font-face{font-family:'Busan MoCA Display';font-weight:500;font-style:normal;font-display:swap;
+  src:url('fonts/busanMoCA-Display-Medium.woff') format('woff')}
+@font-face{font-family:'Busan MoCA Display';font-weight:700;font-style:normal;font-display:swap;
+  src:url('fonts/busanMoCA-Display-Bold.woff') format('woff')}
 
 :root{
-  --font:'Busan MoCA','Noto Sans KR','Malgun Gothic',sans-serif;
+  --font:'Busan MoCA','Malgun Gothic',sans-serif;
+  --font-display:'Busan MoCA Display','Busan MoCA','Malgun Gothic',sans-serif;
   /* M.I. 주색상 - 흑백 계조 10단계 */
   --mi-01:#0f1612; --mi-02:#2c302e; --mi-03:#3c423f; --mi-04:#606863; --mi-05:#858c88;
   --mi-06:#a7afac; --mi-07:#c9d1ce; --mi-08:#e7e8e6; --mi-09:#f4f4f2; --mi-10:#ffffff;
@@ -285,7 +290,7 @@ html[data-mode] .side-quick .sq-all{background:var(--green);color:var(--on-accen
 @media (prefers-reduced-motion:reduce){.sitemap,.sitemap-dim{transition:none}}
 /* ---------- 푸터: 주소 / MENU / POLICY / 로고·SNS 4단 구성 ---------- */
 body > footer .ft{grid-template-columns:repeat(4,auto);justify-content:space-between;gap:24px;align-items:start}
-body > footer .ft h5{font-family:'Montserrat',sans-serif;font-size:13px;font-weight:800;letter-spacing:1.5px;color:var(--ink,#111);margin:0 0 22px}
+body > footer .ft h5{font-family:'Busan MoCA',sans-serif;font-size:13px;font-weight:800;letter-spacing:1.5px;color:var(--ink,#111);margin:0 0 22px}
 body > footer .ft-menu,body > footer .ft-links{display:flex;flex-direction:column;align-items:flex-start;gap:12px;font-size:13px;line-height:1.5}
 body > footer .ft-menu a,body > footer .ft-links a{transition:color .2s}
 body > footer .ft-menu a{color:#666}
