@@ -540,10 +540,10 @@
   /* 오른쪽 바로가기(원형)와 슬라이드 화살표·포스터가 겹치지 않도록 안쪽으로 */
   @media (min-width:1025px) and (max-width:1600px){.side.prev{left:12px;color:#fff}.side.next{right:80px;color:#fff}.slide.has-bg .sl-poster,.sl-btn{right:132px}}
 </style>
-<link rel="stylesheet" href="moca-common.css?v=81">
-<script src="moca-common.js?v=81" defer></script>
+<link rel="stylesheet" href="moca-common.css?v=82">
+<script src="moca-common.js?v=82" defer></script>
 <script src="vendor/anime.umd.min.js" defer></script>
-<script src="moca-mascot.js?v=81" defer></script>
+<script src="moca-mascot.js?v=82" defer></script>
 <script>
   /* a transition that ends on 메인 is tagged so the CSS can keep 메인 fixed */
   addEventListener('pagereveal', function (e) {
@@ -567,7 +567,7 @@
     <div class="hd">
       <a href="index.html" class="logo"><img src="images/logo.svg" alt="부산현대미술관 MoCA Busan"></a>
       <nav class="gnb">
-        <!-- 메뉴 구성(안) 1Depth · 2Depth 기준 -->
+        <!-- 메뉴 구성(안) 1Depth · 2Depth · 3Depth 기준 -->
         <div class="gnb-item">
           <a href="#" data-nolink="1">관람·예약 안내</a>
           <ul class="gnb-sub">
@@ -598,7 +598,14 @@
           <a href="#" data-nolink="1">도서·아카이브</a>
           <ul class="gnb-sub">
             <li><a href="#" data-nolink="1">모카이브</a></li>
-            <li><a href="#" data-nolink="1">책그림섬</a></li>
+            <li><a href="#" data-nolink="1">책그림섬</a>
+              <ul class="gnb-sub3">
+                <li><a href="#" data-nolink="1">소개</a></li>
+                <li><a href="#" data-nolink="1">이용예약</a></li>
+                <li><a href="#" data-nolink="1">프로그램</a></li>
+                <li><a href="#" data-nolink="1">소식</a></li>
+              </ul>
+            </li>
             <li><a href="#" data-nolink="1">출판</a></li>
           </ul>
         </div>
@@ -606,10 +613,17 @@
           <a href="#" data-nolink="1">소식</a>
           <ul class="gnb-sub">
             <li><a href="#" data-nolink="1">공지사항</a></li>
+            <li><a href="#" data-nolink="1">월별일정</a></li>
             <li><a href="#" data-nolink="1">보도자료</a></li>
           </ul>
         </div>
-        <a href="#" data-nolink="1">뮤지엄숍</a>
+        <div class="gnb-item">
+          <a href="#" data-nolink="1">뮤지엄숍</a>
+          <ul class="gnb-sub">
+            <li><a href="#" data-nolink="1">소개</a></li>
+            <li><a href="#" data-nolink="1">상품안내</a></li>
+          </ul>
+        </div>
         <div class="gnb-item">
           <a href="#" data-nolink="1">미술관 소개</a>
           <ul class="gnb-sub">

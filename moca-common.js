@@ -93,9 +93,9 @@
     { t: '전시', h: 'exhibition.html', s: [{ t: '현재 전시', h: 'exhibition.html#current' }, { t: '예정 전시', h: 'exhibition.html#upcoming' }, { t: '지난 전시', h: 'exhibition.html#past' }] },
     { t: '프로그램', s: [{ t: '교육' }, { t: '문화행사' }, { t: '도슨트' }] },
     { t: '소장품', s: [] },
-    { t: '도서·아카이브', s: [{ t: '모카이브' }, { t: '책그림섬' }, { t: '출판' }] },
-    { t: '소식', s: [{ t: '공지사항' }, { t: '보도자료' }] },
-    { t: '뮤지엄숍', s: [] },
+    { t: '도서·아카이브', s: [{ t: '모카이브' }, { t: '책그림섬', s: ['소개', '이용예약', '프로그램', '소식'] }, { t: '출판' }] },
+    { t: '소식', s: [{ t: '공지사항' }, { t: '월별일정' }, { t: '보도자료' }] },
+    { t: '뮤지엄숍', s: [{ t: '소개' }, { t: '상품안내' }] },
     { t: '미술관 소개', s: [{ t: '인사말' }, { t: '연혁' }, { t: 'M.I(상징 체계)' }, { t: '층별안내' }, { t: '조직 및 운영' }] }
   ];
   function smLink(l) {
@@ -112,7 +112,7 @@
       '<div class="sm-head"><h2>전체메뉴</h2><button class="sm-close" id="sitemapClose" type="button" aria-label="전체메뉴 닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>' +
       '<div class="sm-grid">' + SITEMAP.map(function (m) {
         return '<div class="sm-col"><h3>' + smLink({ t: m.t, h: m.h }) + '</h3>' +
-          (m.s.length ? '<ul>' + m.s.map(function (s) { return '<li>' + smLink(s) + '</li>'; }).join('') + '</ul>' : '') + '</div>';
+          (m.s.length ? '<ul>' + m.s.map(function (s) { return '<li>' + smLink(s) + (s.s ? '<ul class="sm-sub">' + s.s.map(function (t) { return '<li>' + smLink({ t: t }) + '</li>'; }).join('') + '</ul>' : '') + '</li>'; }).join('') + '</ul>' : '') + '</div>';
       }).join('') + '</div>';
     body.appendChild(dim); body.appendChild(sm);
     function open(o) {
