@@ -112,11 +112,15 @@
   .hero-grid{position:absolute;z-index:3;top:120px;bottom:0;left:var(--head-side);right:var(--head-side);pointer-events:none}
   .hero-grid .v{position:absolute;top:0;bottom:0;width:1px;background:rgba(255,255,255,.16)}
   .hero-grid .h{position:absolute;left:-100vw;right:-100vw;height:1px;background:rgba(255,255,255,.12)}
-  .hero-grid .p{position:absolute;width:13px;height:13px;transform:translate(-50%,-50%);animation:plusPulse 2.4s ease-in-out infinite}
-  @keyframes plusPulse{0%,100%{transform:translate(-50%,-50%) scale(.6)}50%{transform:translate(-50%,-50%) scale(1.5)}}
-  .hero-grid .p::before,.hero-grid .p::after{content:"";position:absolute;background:rgba(255,255,255,.75)}
-  .hero-grid .p::before{left:6px;top:0;width:1px;height:13px}
-  .hero-grid .p::after{top:6px;left:0;height:1px;width:13px}
+  /* crossing marks: a solid green dot grows to 30% still filled, then opens into a line circle, and back */
+  @property --hole{syntax:'<length>';inherits:false;initial-value:-1px}
+  .hero-grid .p{--hole:-1px;position:absolute;width:26px;height:26px;border-radius:50%;background:var(--mi-fresh,#65e200);-webkit-mask:radial-gradient(circle,transparent var(--hole),#000 calc(var(--hole) + .8px));mask:radial-gradient(circle,transparent var(--hole),#000 calc(var(--hole) + .8px));transform:translate(-50%,-50%) scale(.23);animation:dotRing 2.4s infinite}
+  @keyframes dotRing{
+    0%,100%{transform:translate(-50%,-50%) scale(.23);--hole:-1px;animation-timing-function:ease-in}
+    15%{transform:translate(-50%,-50%) scale(.46);--hole:-1px;animation-timing-function:ease-out}
+    50%{transform:translate(-50%,-50%) scale(1);--hole:10.8px;animation-timing-function:ease-in}
+    85%{transform:translate(-50%,-50%) scale(.46);--hole:-1px;animation-timing-function:ease-out}
+  }
 
   .quick{position:absolute;z-index:6;left:0;right:0;bottom:0;background:rgba(0,0,0,.8);border-top:3px solid var(--green)}
   .quick ul{display:grid;grid-template-columns:repeat(3,1fr);max-width:calc(var(--head) + 80px);margin:0 auto;padding:0 40px}
@@ -1082,7 +1086,7 @@
   };
   if (isVideo(0)) { fill(1000); startVideo(); } else { fill(PHOTO_MS / 1000); schedule(PHOTO_MS); }
 
-  // hero grid: thin column/row lines with plus marks at the crossings.
+  // hero grid: thin column/row lines with pulsing circles at the crossings.
   // Columns repeat at the same width past the content edges so wide screens see a continuous pattern.
   const grid = document.querySelector('.hero-grid');
   const xs = [];
