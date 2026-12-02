@@ -54,7 +54,9 @@
     var qn = document.createElement('nav');
     qn.className = 'side-quick';
     qn.setAttribute('aria-label', '자주 찾는 페이지');
-    qn.innerHTML = '<button type="button" class="sq-all" id="sqAll" aria-label="전체메뉴 열기">전체보기</button>' + QUICK.map(function (l) { return '<a href="' + (l.nolink ? '#' : l.h) + '"' + (l.nolink ? ' data-nolink="1"' : '') + '>' + l.t + '</a>'; }).join('');
+/* 로고 글자 b·M·o·C·A를 항목마다 하나씩, 이름은 두 글자씩 두 줄 */
+    var sqIn = function (c, t) { var k = t.replace(/\s/g, ''); return '<span><i aria-hidden="true">' + c + '</i>' + k.slice(0, 2) + '<br>' + k.slice(2) + '</span>'; };
+    qn.innerHTML = '<button type="button" class="sq-all" id="sqAll" aria-label="전체메뉴 열기">' + sqIn('b', '전체보기') + '</button>' + QUICK.map(function (l, i) { return '<a href="' + (l.nolink ? '#' : l.h) + '"' + (l.nolink ? ' data-nolink="1"' : '') + ' aria-label="' + l.t + '">' + sqIn('MoCA'.charAt(i), l.t) + '</a>'; }).join('');
     /* 아직 연결 페이지가 없는 바로가기는 클릭해도 이동하지 않음 */
     qn.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[data-nolink]'); if (a) e.preventDefault(); });
     body.appendChild(qn);
