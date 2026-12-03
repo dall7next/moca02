@@ -281,7 +281,10 @@
   .notice-box{display:flex;flex-direction:column;min-height:430px}
   .notice-box .more-btn{margin-top:auto;align-self:flex-start}
   .notice-box ul{margin-bottom:24px}
-  .notice-box.info{margin-left:auto}
+  /* 로고: 두 상자 사이 가운데에서 항상 같은 크기. 화면이 좁아지면 상자가 먼저 줄어듦 */
+  .notice .wrap{justify-content:space-between;gap:40px}
+  .notice-box{flex:0 1 440px;min-width:0}
+  .notice-logo{flex:none;width:200px;height:auto;filter:brightness(0);pointer-events:none}
   /* 공지·관람 안내 배경: 위·아래 검정 그라데이션으로 살짝 어둡게 */
   .notice::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.5) 0%,rgba(0,0,0,.18) 28%,rgba(0,0,0,0) 45%,rgba(0,0,0,0) 55%,rgba(0,0,0,.18) 72%,rgba(0,0,0,.5) 100%)}
   .notice .wrap{z-index:1}
@@ -292,7 +295,9 @@
   .notice-box.info li span{color:#555}
   @media (max-width:1024px){
     .notice{height:auto;padding:60px 0}
-    .notice .wrap{flex-direction:column;align-items:flex-start;justify-content:center}
+    .notice .wrap{flex-direction:column;align-items:flex-start;justify-content:center;gap:24px}
+    .notice-box{flex:none}
+    .notice-logo{display:none}
     .notice-box.info{margin-left:0}
   }
   /* ---------- footer ---------- */
@@ -450,10 +455,10 @@
   });
 </script>
 </style>
-<link rel="stylesheet" href="moca-common.css?v=87">
-<script src="moca-common.js?v=87" defer></script>
+<link rel="stylesheet" href="moca-common.css?v=88">
+<script src="moca-common.js?v=88" defer></script>
 <script src="vendor/anime.umd.min.js" defer></script>
-<script src="moca-mascot.js?v=87" defer></script>
+<script src="moca-mascot.js?v=88" defer></script>
 </head>
 <body>
 
@@ -655,7 +660,6 @@
       <circle cx="1314" cy="509" r="9"/><circle cx="1265" cy="694" r="9"/><circle cx="1461" cy="709" r="9"/>
       <circle cx="1278" cy="406" r="9"/><circle cx="1419" cy="354" r="9"/>
     </g>
-    <image href="images/logo-mark.svg" x="739.5" y="415.6" width="140" height="76.8" style="filter:brightness(0)"/>
   </svg>
   <div class="wrap">
     <div class="notice-box rv">
@@ -669,6 +673,7 @@
       </ul>
       <a href="#" class="more-btn">공지 더보기</a>
     </div>
+    <img class="notice-logo" src="images/logo-mark.svg" alt="" aria-hidden="true">
     <div class="notice-box info rv">
       <h3>관람 안내</h3>
       <ul>
