@@ -321,6 +321,12 @@ html[data-mode="w-dg"] .gnb-sub a:hover,html[data-mode="w-dg"] .gnb-sub a:focus-
 .sm-col ul.sm-sub li a{padding:2px 0;font-size:12.5px;opacity:.85}
 .gnb-sub3{margin:0 0 6px;padding:2px 0;background:rgba(127,127,127,.16)}
 .gnb-sub .gnb-sub3 a{padding:6px 20px;font-size:12px;opacity:.85}
+/* 하위 메뉴가 펼쳐졌을 때만 라인 대신 원으로 표시 (그 밖에는 기존 라인) */
+.gnb{--gd:var(--mi-fresh,#65e200)}
+html[data-mode] .gnb{--gd:var(--green)}
+.gnb .gnb-item > a::before{content:"";position:absolute;left:50%;bottom:-4px;width:8px;height:8px;margin:0 0 -4px -4px;border-radius:50%;background:var(--gd);opacity:0;pointer-events:none;transition:opacity .2s}
+.gnb .gnb-item:hover > a::before,.gnb .gnb-item:focus-within > a::before{opacity:1}
+.gnb .gnb-item:hover > a::after,.gnb .gnb-item:focus-within > a::after{opacity:0;transition:none}
 .sitemap a:focus-visible,.sitemap button:focus-visible{outline:3px solid var(--mi-fresh);outline-offset:2px}
 /* 바로가기 바가 없는 작은 화면: 오른쪽에서 나오는 전체 높이 패널 */
 @media (max-width:1024px){
