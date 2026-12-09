@@ -569,7 +569,7 @@
   /* ---------- 온라인예약 페이지 ---------- */
   .rv-rule{position:relative;height:12px;margin-top:20px;background:radial-gradient(circle,rgba(128,128,128,.46) 1.5px,transparent 2px) 18px 50%/10px 6px repeat-x}
   .rv-rule::before{content:"";position:absolute;left:0;top:1px;width:10px;height:10px;border-radius:50%;background:#00d832}
-  .rv{padding:40px 0 96px}
+  .rv{padding:40px 0 0}
   .rv-panel{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:24px;background:#f8f9f6;padding:88px 32px 72px;text-align:center}
   .rv-orbit{position:absolute;border:1px solid rgba(128,128,128,.2);border-radius:50%;pointer-events:none;animation:rvTurn 26s linear infinite}
   .rv-orbit.a{width:290px;height:290px;right:-80px;top:-90px}
@@ -607,7 +607,7 @@
   @keyframes rvPulse{0%{opacity:.7;transform:scale(1)}70%,100%{opacity:0;transform:scale(1.6)}}
   @media (prefers-reduced-motion:reduce){.rv-orbit,.rv-icon::after{animation:none}}
   @media (max-width:680px){
-    .rv{padding:28px 0 64px}
+    .rv{padding:28px 0 0}
     .rv-panel{padding:56px 20px 44px;border-radius:20px}
     .rv-orbit.a{width:200px;height:200px;right:-90px;top:-70px}
     .rv-orbit.a i{transform:rotate(135deg) translateX(100px)}
@@ -620,6 +620,7 @@
     .rv-btn{padding:16px 16px 16px 22px}
     .rv-btn b{font-size:17px}
   }
+  main.page~footer{margin-top:115px}
 </style>
 <link rel="stylesheet" href="moca-common.css?v=108">
 <script src="moca-common.js?v=132" defer></script>
