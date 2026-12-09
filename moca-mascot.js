@@ -151,7 +151,6 @@
     }
     function plan() { clearTimeout(timer); timer = setTimeout(function () { if (document.hidden) plan(); else next(); }, STAY - 1400); }
 
-    btn.addEventListener('click', next);
     setTimeout(function () { if (!busy) ACTS[CHARS[cur].act](); }, 700);
     plan();
   }

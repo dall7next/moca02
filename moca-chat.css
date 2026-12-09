@@ -1,0 +1,180 @@
+/* AI 도슨트: 캐릭터 움직임, 말풍선, 채팅창 (moca-chat.js 와 짝) */
+
+/* 캐릭터 */
+.ai-btn .mc-svg{transform-origin:50% 100%;rotate:var(--lean,0deg);transition:rotate .25s}
+.ai-btn.walking .mc-svg{animation:mchat-step .42s ease-in-out infinite}
+.ai-btn.jump .mc-svg{animation:mchat-jump .75s ease-out}
+.ai-btn.jump .mc-shadow{animation:mchat-shadow .75s ease-out}
+@keyframes mchat-step{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes mchat-jump{0%{transform:none}14%{transform:scale(1.16,.78)}42%{transform:translateY(-34px) scale(.92,1.1)}66%{transform:translateY(0) scale(1.14,.84)}82%{transform:translateY(-8px)}100%{transform:none}}
+@keyframes mchat-shadow{42%{transform:scale(.5);opacity:.5}}
+
+/* 말풍선 */
+.mchat-hello{position:fixed;z-index:92;display:flex;align-items:center;justify-content:center;padding:10px 18px;border:0;border-radius:24px;background:#0f1612;color:#fff;font-size:14px;font-weight:500;line-height:17px;white-space:nowrap;cursor:pointer;box-shadow:0 10px 26px rgba(0,0,0,.24);animation:mchat-pop .32s .3s cubic-bezier(.3,1.4,.5,1) both;transform-origin:50% 100%;transition:background .2s}
+.mchat-hello span{min-height:34px;white-space:pre;text-align:center}   /* 두 줄 */
+.mchat-hello::after{content:'';position:absolute;left:calc(50% + var(--tail,0px));bottom:-4px;width:10px;height:10px;margin-left:-5px;background:inherit;transform:rotate(45deg)}
+.mchat-hello:hover,.mchat-hello:active{background:#39b034}
+.mchat-hello.go{background:#39b034}
+.mchat-hello.go:hover,.mchat-hello.go:active{background:#2e9a2a}
+.mchat-hello:focus-visible{outline:3px solid #65e200;outline-offset:3px}
+@keyframes mchat-pop{from{opacity:0;transform:translateY(6px) scale(.7)}}
+/* 반응이 없으면 캐릭터 속으로 빨려 들어감 (--dx, --dy 는 캐릭터 가운데까지의 거리) */
+.mchat-hello.suck{pointer-events:none;transform-origin:50% 50%;animation:mchat-suck .55s cubic-bezier(.55,0,.85,.4) both}
+@keyframes mchat-suck{25%{opacity:1;transform:translateY(-6px) scale(1.07)}100%{opacity:0;transform:translate(var(--dx,0px),var(--dy,60px)) scale(.04)}}
+@media (max-width:1024px){body:has(.mchat-hello) .set-fab{visibility:hidden}}   /* 좁은 화면에서 말풍선과 겹치는 설정 버튼은 잠시 숨김 */
+
+/* 채팅창: PC */
+.mchat{--c-bg:var(--panel-bg,#fff);--c-soft:var(--bg-soft,#f4f4f2);--c-ink:var(--ink,#0f1612);--c-muted:var(--muted,#606863);--c-green:var(--green,#2f9e2a);
+  --c-mist:color-mix(in srgb,var(--c-ink) 18%,var(--c-bg));
+  position:fixed;z-index:1200;right:24px;bottom:24px;width:400px;height:min(660px,calc(100vh - 48px));display:flex;flex-direction:column;overflow:hidden;
+  background:var(--c-bg);color:var(--c-ink);border:1px solid #0f1612;border-radius:16px;box-shadow:0 25px 55px -10px rgba(0,0,0,.35);text-align:left;animation:mchat-up .26s ease-out;transform-origin:100% 100%}
+.mchat[hidden],.mchat [hidden]{display:none}
+@keyframes mchat-up{from{opacity:0;transform:translateY(16px) scale(.98)}}
+html.mchat-open .ai-btn,html.mchat-open .set-fab,html.mchat-open .to-top{visibility:hidden}
+.mchat *{box-sizing:border-box}
+.mchat button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+.mchat button:focus-visible,.mchat a:focus-visible,.mchat-log:focus-visible{outline:2px solid #65e200;outline-offset:2px}
+.mchat svg{flex:none;display:block;width:18px;height:18px}
+.mchat p,.mchat h2,.mchat h3,.mchat ol{margin:0;padding:0}
+
+/* 머리 */
+.mchat-head{flex:none;padding:14px 20px 16px;background:#0f1612;color:#fff}
+.mchat-top{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px}
+.mchat-face{position:relative;display:block;width:70px;height:70px}
+.mchat-face::before,.mchat-face::after{content:'';position:absolute;inset:-1px;border-radius:50%;pointer-events:none;animation:mchat-orbit 6s linear infinite}
+.mchat-face::before{border:2px dotted #65e200;-webkit-mask-image:conic-gradient(rgba(0,0,0,.12),#000);mask-image:conic-gradient(rgba(0,0,0,.12),#000)}   /* 꼬리처럼 흐려지는 점 원 */
+.mchat-face::after{inset:-5px;background:radial-gradient(circle 5px,#ceff88 70%,rgba(101,226,0,0)) 50% 0/10px 10px no-repeat}   /* 원을 따라 도는 큰 점. 상자를 원보다 넓게 잡아 잘리지 않게 함 */
+@keyframes mchat-orbit{to{transform:rotate(360deg)}}
+.mchat-face img,.mchat .mchat-face svg{display:block;width:100%;height:100%;overflow:visible}
+.mchat-face .eyes,.mchat-face .pupil{transition:transform .12s ease-out}
+.mchat-face .eye{transform-box:fill-box;transform-origin:center;animation:mchat-blink 4.2s infinite}
+@keyframes mchat-blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}
+.mchat .mchat-kicker{font-family:'Busan MoCA Display','Busan MoCA',sans-serif;font-size:11px;font-weight:500;color:#65e200;line-height:1.3}
+.mchat .mchat-name{display:flex;align-items:center;gap:6px;font-size:18px;font-weight:500;line-height:1.25;color:#fff;white-space:nowrap}
+.mchat-name b{font-family:'Busan MoCA Display','Busan MoCA',sans-serif;font-weight:500}
+.mchat-name i{width:6px;height:6px;border-radius:50%;background:#65e200}
+.mchat-tools{display:flex;align-items:center;gap:2px}
+.mchat .mchat-helpbtn{display:flex;align-items:center;gap:6px;height:36px;padding:0 12px;border-radius:20px;font-size:12px;font-weight:500;white-space:nowrap}
+.mchat .mchat-helpbtn svg{width:16px;height:16px}
+.mchat .mchat-x{display:grid;place-items:center;width:36px;height:36px;border-radius:50%}
+.mchat .mchat-x svg{width:20px;height:20px}
+.mchat .mchat-helpbtn:hover,.mchat .mchat-helpbtn[aria-expanded="true"],.mchat .mchat-x:hover{background:rgba(255,255,255,.15)}
+.mchat .mchat-lead{margin-top:12px;font-size:13px;line-height:1.6;color:rgba(255,255,255,.92);word-break:keep-all}
+.mchat .mchat-note{display:flex;align-items:flex-start;gap:6px;margin-top:2px;font-size:11px;line-height:1.6;color:rgba(255,255,255,.62);word-break:keep-all}
+.mchat .mchat-note svg{width:12px;height:12px;margin-top:3px}
+.mchat-rule{flex:none;height:4px;background:radial-gradient(circle,#39b034 1.6px,transparent 1.7px) left center/10px 4px repeat-x}
+
+/* 대화 */
+.mchat-body{position:relative;display:flex;flex-direction:column;flex:1;min-height:0}
+.mchat-log{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:20px 20px 8px;background:color-mix(in srgb,var(--c-soft) 60%,var(--c-bg))}
+.mchat-row{display:grid;grid-template-columns:40px minmax(0,1fr);align-items:start;gap:8px;margin-bottom:16px}
+.mchat-ava{display:block;width:40px;height:40px;border:1px solid var(--c-mist);border-radius:50%;background:var(--c-bg);overflow:hidden}
+.mchat-ava img{display:block;width:100%;height:100%}
+.mchat-col{min-width:0}
+.mchat-bubble{display:inline-block;max-width:100%;padding:10px 16px;border:1px solid var(--c-mist);border-radius:4px 16px 16px 16px;background:var(--c-bg);font-size:14px;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere}
+.mchat .mchat-bubble p+p{margin-top:8px}
+.mchat .mchat-bubble p.item{position:relative;padding-left:14px}
+.mchat .mchat-bubble p.item+p.item{margin-top:4px}
+.mchat-bubble p.item::before{content:'';position:absolute;left:2px;top:.72em;width:5px;height:5px;border-radius:50%;background:#39b034}
+.mchat-row time{font-size:10px;color:var(--c-muted)}
+.mchat-row.me{display:flex;flex-direction:column;align-items:flex-end;gap:0}
+.mchat-row.me .mchat-bubble{max-width:82%;border-color:#0f1612;border-radius:16px 16px 4px 16px;background:#0f1612;color:#fff;white-space:pre-wrap}
+.mchat-row.me time{margin-top:4px}
+.mchat-col.writing .mchat-extra,.mchat-col.writing .mchat-chips{display:none}
+.mchat-links{display:flex;flex-direction:column;gap:4px;margin-top:6px}
+.mchat-links a{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 13px;border:1px solid var(--c-mist);border-radius:12px;background:var(--c-bg);color:inherit;font-size:12.5px;font-weight:500;line-height:1.45;text-decoration:none;word-break:keep-all;transition:border-color .2s}
+.mchat-links a::after{content:'→';color:var(--c-green)}
+.mchat-links a:hover{border-color:#39b034}
+
+/* 출처 */
+.mchat-src{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:6px}
+.mchat-src>span{font-size:10px;font-weight:500;color:var(--c-muted)}
+.mchat .mchat-src>button{display:inline-flex;align-items:center;gap:4px;height:22px;padding:0 8px;border:1px solid color-mix(in srgb,#39b034 50%,transparent);border-radius:14px;background:var(--c-bg);color:var(--c-green);font-size:11px;font-weight:500;transition:background .2s}
+.mchat .mchat-src>button::before{content:'';width:4px;height:4px;border-radius:50%;background:currentColor}
+.mchat .mchat-src>button:hover{background:color-mix(in srgb,#b3e2ac 30%,var(--c-bg))}
+.mchat-pop{display:none;width:100%;padding:14px 16px;border:1px solid #0f1612;border-radius:12px;background:var(--c-bg);box-shadow:0 8px 20px rgba(0,0,0,.12);word-break:keep-all}
+.mchat .mchat-pop .ref{font-family:'Busan MoCA Display','Busan MoCA',sans-serif;font-size:10px;font-weight:500;color:var(--c-green)}
+.mchat-pop strong{display:block;font-size:14px;font-weight:500}
+.mchat-pop hr{height:3px;margin:10px 0;border:0;background:radial-gradient(circle,var(--c-mist) 1.25px,transparent 1.35px) left center/9px 3px repeat-x}
+.mchat .mchat-pop .txt{font-size:12px;line-height:1.7}
+.mchat-pop a{display:inline-block;margin-top:10px;color:inherit;font-size:12px;font-weight:500;text-decoration:none}
+.mchat-pop a:hover{color:var(--c-green)}
+.mchat-src.open .mchat-pop{display:block}
+@media (hover:hover){.mchat-src:hover .mchat-pop,.mchat-src:focus-within .mchat-pop{display:block}}
+
+/* 시간 + 빠른 질문 */
+.mchat-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-top:6px}
+.mchat-chips{display:contents}
+.mchat .mchat-chips button{height:29px;padding:0 12px;border:1px solid #d4d8d4;border-radius:18px;background:#fff;color:#111512;font-size:12px;font-weight:500;transition:border-color .2s,color .2s}
+.mchat .mchat-chips button:hover{border-color:#39b034;color:#39b034}
+
+.mchat-row.typing .mchat-bubble{display:flex;gap:4px;justify-self:start;padding:15px 16px}
+.mchat-row.typing i{width:6px;height:6px;border-radius:50%;background:#39b034;animation:mchat-dot 1.1s infinite}
+.mchat-row.typing i:nth-child(2){animation-delay:.15s}
+.mchat-row.typing i:nth-child(3){animation-delay:.3s}
+@keyframes mchat-dot{0%,80%,100%{opacity:.25;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
+
+/* 입력 */
+.mchat-foot{flex:none;padding:12px 16px;background:var(--c-bg);border-top:1px solid var(--line,#e7e8e6)}
+.mchat .mchat-status{font-size:12px;color:var(--c-green);word-break:keep-all}
+.mchat .mchat-status:not(:empty){padding:0 6px 7px}
+.mchat-form{display:flex;align-items:flex-end;gap:4px;padding:4px 4px 4px 16px;border:1px solid var(--c-ink);border-radius:26px;background:var(--c-bg);transition:box-shadow .2s}
+.mchat-form:focus-within{box-shadow:0 0 0 3px rgba(57,176,52,.3)}
+.mchat-form textarea{flex:1;min-width:0;min-height:40px;max-height:96px;padding:10px 0;margin:0;border:0;outline:0;resize:none;background:none;color:var(--c-ink);font-size:14px;line-height:20px}
+.mchat-form textarea::placeholder{color:var(--c-muted);opacity:.75}
+.mchat-form textarea:placeholder-shown{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.mchat .mchat-form button{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;transition:background .2s,color .2s}
+.mchat .mchat-form button:disabled{cursor:default}
+.mchat .mchat-mic:hover{background:var(--c-soft)}
+.mchat .mchat-mic.on{background:#65e200;color:#0f1612;animation:mchat-listen 1.1s infinite}
+@keyframes mchat-listen{50%{box-shadow:0 0 0 6px rgba(101,226,0,.25)}}
+.mchat .mchat-send{background:#39b034;color:#fff}
+.mchat .mchat-send:not(:disabled):hover{background:#0f1612}
+.mchat .mchat-send:disabled{background:var(--c-mist);color:var(--c-bg)}
+.mchat .mchat-stop{background:#0f1612;color:#fff}
+.mchat .mchat-stop:not(:disabled):hover{background:#2c302e}
+.mchat .mchat-stop:disabled{background:var(--c-soft);color:var(--c-mist)}
+
+/* 이용안내 */
+.mchat-help{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;padding:16px;background:rgba(15,22,18,.3);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}
+.mchat-sheet{display:flex;flex-direction:column;max-height:100%;border:1px solid #0f1612;border-radius:16px;background:var(--c-bg);box-shadow:0 18px 36px rgba(0,0,0,.2);transform-origin:100% 0;animation:mchat-pop .32s cubic-bezier(.3,1.4,.5,1) both}
+.mchat-sheet-h{flex:none;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 20px 0}
+.mchat .mchat-sheet-h h2{display:flex;align-items:center;gap:8px;font-size:18px;font-weight:500;color:inherit}
+.mchat .mchat-sheet-h h2 svg{width:20px;height:20px;color:var(--c-green)}
+.mchat .mchat-sheet-h button{display:flex;align-items:center;gap:4px;height:32px;padding:0 10px;border-radius:20px;font-size:12px;font-weight:500}
+.mchat .mchat-sheet-h button:hover{background:var(--c-soft)}
+.mchat .mchat-sheet-h button svg{width:14px;height:14px}
+.mchat-sheet>hr{flex:none;width:auto;height:3px;margin:12px 20px 0;border:0;background:radial-gradient(circle,var(--c-mist) 1.25px,transparent 1.35px) left center/9px 3px repeat-x}
+.mchat-sheet ol{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:16px 20px}
+.mchat-sheet li{list-style:none;display:grid;grid-template-columns:24px minmax(0,1fr);gap:12px}
+.mchat-sheet li+li{margin-top:16px}
+.mchat-num{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#0f1612;color:#fff;font-family:'Busan MoCA Display','Busan MoCA',sans-serif;font-size:11px;font-weight:500;line-height:1}
+.mchat .mchat-sheet h3{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:500;line-height:24px;color:inherit}
+.mchat .mchat-sheet h3 svg{width:16px;height:16px;color:var(--c-green)}
+.mchat .mchat-sheet p{margin-top:2px;font-size:12px;line-height:1.7;color:color-mix(in srgb,var(--c-ink) 85%,var(--c-bg));word-break:keep-all}
+.mchat .mchat-sheet p.ex{margin-top:6px}
+.mchat-sheet p.ex b{font-weight:500}
+.mchat-sheet b.good{color:var(--c-green)}
+.mchat-sheet b.bad{color:var(--c-muted)}
+
+/* 채팅창: 휴대전화 — 화면 전체 */
+@media (max-width:680px){
+  .mchat{right:0;left:0;bottom:auto;top:var(--vt,0px);width:100%;height:100vh;height:var(--vh,100dvh);border:0;border-radius:0}
+  html.mchat-open,html.mchat-open body{overflow:hidden}
+  .mchat-head{padding:calc(14px + env(safe-area-inset-top,0px)) 16px 16px}
+  .mchat-top{gap:10px}
+  .mchat .mchat-helpbtn{height:40px;padding:0 10px}
+  .mchat .mchat-x{width:40px;height:40px}
+  .mchat-log{padding:20px 16px 8px}
+  .mchat-bubble{font-size:15px}
+  .mchat .mchat-chips button{height:36px;padding:0 14px;font-size:13px}
+  .mchat-foot{padding:12px 12px calc(12px + env(safe-area-inset-bottom,0px))}
+  .mchat-form textarea{min-height:42px;padding:11px 0;font-size:16px}   /* 아이폰에서 입력할 때 화면이 확대되지 않게 */
+  .mchat-form textarea::placeholder{font-size:14px}
+  .mchat .mchat-form button{width:42px;height:42px}
+  .mchat-help{padding:12px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .mchat,.mchat-hello,.mchat *,.mchat-face::before,.mchat-face::after,.ai-btn.jump .mc-svg,.ai-btn.jump .mc-shadow,.ai-btn.walking .mc-svg{animation:none!important}
+}

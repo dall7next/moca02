@@ -2,6 +2,8 @@
    모든 페이지에서 같은 설정이 적용되고(localStorage), 페이지를 옮겨도 유지됩니다. */
 (function () {
   var root = document.documentElement;
+  /* 링크 차단 기준: href가 없거나 "#"이면 아직 페이지가 없는 항목. 페이지 주소가 있으면 막지 않음 */
+  function isPlaceholder(a) { var h = a.getAttribute('href'); return !h || h === '#'; }
   var store = {
     get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
     set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
@@ -11,7 +13,7 @@
   var SIZES = [
     { fz: '1',   fw: '400', label: '기본',     s: '15px', w: 400 },
     { fz: '1.1', fw: '500', label: '크게',     s: '19px', w: 500 },
-    { fz: '1.2', fw: '700', label: '아주 크게', s: '23px', w: 700 }
+    { fz: '1.2', fw: '500', label: '아주 크게', s: '23px', w: 500 }
   ];
   /* M.I. 상징색채 조합 */
   var MODES = [
@@ -25,16 +27,69 @@
   ];
   var LINKS = [
     { t: '현재 전시', h: 'exhibition.html#current' },
-    { t: '프로그램',  h: 'index.html#events', nolink: 1 },
-    { t: '공지사항',  h: 'index.html#notice', nolink: 1 },
-    { t: '관람 안내', h: 'index.html#visit', nolink: 1 },
-    { t: '소장품',    h: 'index.html#collection', nolink: 1 },
-    { t: '뮤지엄숍',  h: 'index.html#store', nolink: 1 }
+    { t: '프로그램',  h: 'education.html' },
+    { t: '공지사항',  h: 'notice.html' },
+    { t: '관람 안내', h: 'visit.html' },
+    { t: '소장품',    h: 'collection.html' },
+    { t: '뮤지엄숍',  h: 'index.html#store' }
   ];
   var QUICK = [LINKS[0], LINKS[1], LINKS[2], LINKS[3]];
 
   var MASCOT = '<button class="ai-btn" id="aiBtn" type="button" aria-label="AI 안내"></button>';   /* 그림과 움직임은 moca-mascot.js */
   var gear = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2.2"/><circle cx="8" cy="17" r="2.2"/></svg>';
+
+  /* 상단 언어 선택: 지구본 옆에 지금 언어(KR·EN·JP). 영문·일문 페이지가 생기면 h 에 주소만 넣으면 연결됨 */
+  var LANGS = [
+    { code: 'KR', lang: 'ko', name: '한국어', h: 'index.html' },
+    { code: 'EN', lang: 'en', name: 'English', h: '' },
+    { code: 'JP', lang: 'ja', name: '日本語', h: '' }
+  ];
+  function initLang(body) {
+    var btn = document.querySelector('.util a.hd-ic[aria-label^="언어 선택"]');
+    if (!btn) return;
+    var now = LANGS.filter(function (l) { return (root.lang || 'ko').indexOf(l.lang) === 0; })[0] || LANGS[0];
+    var code = document.createElement('span');
+    code.className = 'lg-code'; code.textContent = now.code;
+    btn.appendChild(code);
+    btn.classList.add('lg-btn');
+    btn.title = '언어 선택';
+    btn.setAttribute('role', 'button');
+    btn.setAttribute('aria-label', '언어 선택 (현재 ' + now.name + ')');
+    btn.setAttribute('aria-expanded', 'false');
+    btn.setAttribute('aria-controls', 'langMenu');
+    var menu = document.createElement('ul');
+    menu.className = 'lg-menu'; menu.id = 'langMenu';
+    menu.innerHTML = LANGS.map(function (l) {
+      var inner = '<b>' + l.code + '</b><span lang="' + l.lang + '">' + l.name + '</span>';
+      if (l === now) return '<li><button type="button" aria-current="true">' + inner + '</button></li>';
+      if (l.h) return '<li><a href="' + l.h + '">' + inner + '</a></li>';
+      return '<li><button type="button" aria-disabled="true">' + inner + '<small>준비 중</small></button></li>';
+    }).join('');
+    body.appendChild(menu);
+    function isOpen() { return menu.classList.contains('open'); }
+    function open(o) {
+      if (o) {
+        var r = btn.getBoundingClientRect();
+        menu.style.top = (r.bottom + 10) + 'px';
+        menu.style.right = Math.max(8, document.documentElement.clientWidth - r.right - 40) + 'px';
+      }
+      menu.classList.toggle('open', o);
+      btn.setAttribute('aria-expanded', String(o));
+    }
+    btn.addEventListener('click', function (e) { e.preventDefault(); open(!isOpen()); });
+    btn.addEventListener('keydown', function (e) { if (e.key === ' ') { e.preventDefault(); open(!isOpen()); } });
+    menu.addEventListener('click', function (e) { if (e.target.closest('[aria-current]')) { open(false); btn.focus({ preventScroll: true }); } });
+    addEventListener('pointerdown', function (e) { if (isOpen() && !menu.contains(e.target) && !btn.contains(e.target)) open(false); });
+    addEventListener('keydown', function (e) { if (e.key === 'Escape' && isOpen()) { open(false); btn.focus({ preventScroll: true }); } });
+    addEventListener('scroll', function () { if (isOpen()) open(false); }, { passive: true });
+    addEventListener('resize', function () { if (isOpen()) open(false); });
+  }
+
+  /* 화면 전환이 끝나면 헤더의 전환 이름을 떼고(하위 메뉴 유리 흐림용), 다른 페이지로 갈 때 다시 붙임 */
+  function vtDone() { setTimeout(function () { root.classList.add('vt-done'); }, 900); }
+  if (document.readyState === 'complete') vtDone(); else addEventListener('load', vtDone);
+  addEventListener('pageswap', function () { root.classList.remove('vt-done'); });
+  addEventListener('pageshow', function (e) { if (e.persisted) vtDone(); });
 
   function build() {
     if (document.getElementById('setPanel')) return;
@@ -58,7 +113,7 @@
     var sqIn = function (c, t) { var k = t.replace(/\s/g, ''); return '<span><i aria-hidden="true">' + c + '</i>' + k.slice(0, 2) + '<br>' + k.slice(2) + '</span>'; };
     qn.innerHTML = '<button type="button" class="sq-all" id="sqAll" aria-label="전체메뉴 열기">' + sqIn('b', '전체보기') + '</button>' + QUICK.map(function (l, i) { return '<a href="' + (l.nolink ? '#' : l.h) + '"' + (l.nolink ? ' data-nolink="1"' : '') + ' aria-label="' + l.t + '">' + sqIn('MoCA'.charAt(i), l.t) + '</a>'; }).join('');
     /* 아직 연결 페이지가 없는 바로가기는 클릭해도 이동하지 않음 */
-    qn.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[data-nolink]'); if (a) e.preventDefault(); });
+    qn.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a'); if (a && isPlaceholder(a)) e.preventDefault(); });
     body.appendChild(qn);
 
     var p = document.createElement('aside');
@@ -81,25 +136,31 @@
       '<button class="set-reset" id="setReset" type="button">설정 초기화</button>';
     body.appendChild(p);
     /* 푸터 메뉴와 상단 메뉴(전시 제외) 중 연결 페이지가 없는 항목은 이동하지 않음 */
-    document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('.ft-menu a[data-nolink], .gnb a[data-nolink]'); if (a) e.preventDefault(); });
+    document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('.ft-menu a, .gnb a, .util a.hd-ic'); if (a && isPlaceholder(a)) e.preventDefault(); });
     buildSitemap(body);
+    initLang(body);
+    /* AI 도슨트(캐릭터 동작·말풍선·채팅창) */
+    var chatCss = document.createElement('link'); chatCss.rel = 'stylesheet'; chatCss.href = 'moca-chat.css?v=10'; document.head.appendChild(chatCss);
+    var chatJs = document.createElement('script'); chatJs.src = 'moca-chat.js?v=11'; body.appendChild(chatJs);
+    /* 통합검색(상단 돋보기) */
+    var findCss = document.createElement('link'); findCss.rel = 'stylesheet'; findCss.href = 'moca-search.css?v=7'; document.head.appendChild(findCss);
+    var findJs = document.createElement('script'); findJs.src = 'moca-search.js?v=8'; body.appendChild(findJs);
     document.getElementById('sqAll').onclick = function () { window.mocaSitemap(true); };
   }
 
   /* 전체메뉴(사이트맵): 주 메뉴 아래 하위 메뉴를 모두 보여줌. 페이지가 없는 메뉴는 이동하지 않음 */
-  var RESERVE = 'https://reserve.busan.go.kr/applcnt/searchProgrm?siteNo=&searchGubun=ALL&searchText=%ED%98%84%EB%8C%80%EB%AF%B8%EC%88%A0%EA%B4%80';
   var SITEMAP = [
-    { t: '관람·예약 안내', s: [{ t: '관람 안내' }, { t: '온라인 예약', h: RESERVE, ext: 1 }, { t: '오시는 길' }, { t: '공간 & 편의시설' }] },
+    { t: '관람·예약 안내', h: 'visit.html', s: [{ t: '관람 안내', h: 'visit.html' }, { t: '온라인 예약', h: 'reservation.html' }, { t: '오시는 길', h: 'directions.html' }, { t: '공간 & 편의시설', h: 'facilities.html' }] },
     { t: '전시', h: 'exhibition.html', s: [{ t: '현재 전시', h: 'exhibition.html#current' }, { t: '예정 전시', h: 'exhibition.html#upcoming' }, { t: '지난 전시', h: 'exhibition.html#past' }] },
-    { t: '프로그램', s: [{ t: '교육' }, { t: '문화행사' }, { t: '도슨트' }] },
-    { t: '소장품', s: [] },
-    { t: '도서·아카이브', s: [{ t: '모카이브' }, { t: '책그림섬', s: ['소개', '이용예약', '프로그램', '소식'] }, { t: '출판' }] },
-    { t: '소식', s: [{ t: '공지사항' }, { t: '월별일정' }, { t: '보도자료' }] },
+    { t: '프로그램', s: [{ t: '교육', h: 'education.html' }, { t: '문화행사', h: 'culture.html' }, { t: '도슨트', h: 'docent.html' }] },
+    { t: '소장품', h: 'collection.html', s: [] },
+    { t: '도서·아카이브', s: [{ t: '모카이브', h: 'archive.html' }, { t: '책그림섬', h: 'bookisland.html', s: [{ t: '소개', h: 'bookisland.html' }, { t: '이용예약', h: 'bookisland-reserve.html' }, { t: '프로그램', h: 'bookisland-program.html' }, { t: '소식', h: 'bookisland-news.html' }] }, { t: '출판', h: 'publication.html' }] },
+    { t: '소식', s: [{ t: '공지사항', h: 'notice.html' }, { t: '월별일정', h: 'schedule.html' }, { t: '보도자료', h: 'press.html' }] },
     { t: '뮤지엄숍', s: [{ t: '소개' }, { t: '상품안내' }] },
-    { t: '미술관 소개', s: [{ t: '인사말' }, { t: '연혁' }, { t: 'M.I(상징 체계)' }, { t: '층별안내' }, { t: '조직 및 운영' }] }
+    { t: '미술관 소개', h: 'greeting.html', s: [{ t: '인사말', h: 'greeting.html' }, { t: '연혁', h: 'history.html' }, { t: 'M.I(상징 체계)', h: 'symbol.html' }, { t: '층별안내', h: 'floors.html' }, { t: '조직 및 운영', h: 'organization.html' }] }
   ];
   function smLink(l) {
-    if (l.h) return '<a href="' + l.h.replace(/&/g, '&amp;') + '"' + (l.ext ? ' target="_blank" rel="noopener" title="새 창: 부산시 통합예약시스템"' : '') + '>' + l.t + '</a>';
+    if (l.h) return '<a href="' + l.h.replace(/&/g, '&amp;') + '"' + '>' + l.t + '</a>';
     return '<a href="#" data-nolink="1">' + l.t + '</a>';
   }
   function buildSitemap(body) {
@@ -112,7 +173,7 @@
       '<div class="sm-head"><h2>전체메뉴</h2><button class="sm-close" id="sitemapClose" type="button" aria-label="전체메뉴 닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>' +
       '<div class="sm-grid">' + SITEMAP.map(function (m) {
         return '<div class="sm-col"><h3>' + smLink({ t: m.t, h: m.h }) + '</h3>' +
-          (m.s.length ? '<ul>' + m.s.map(function (s) { return '<li>' + smLink(s) + (s.s ? '<ul class="sm-sub">' + s.s.map(function (t) { return '<li>' + smLink({ t: t }) + '</li>'; }).join('') + '</ul>' : '') + '</li>'; }).join('') + '</ul>' : '') + '</div>';
+          (m.s.length ? '<ul>' + m.s.map(function (s) { return '<li>' + smLink(s) + (s.s ? '<ul class="sm-sub">' + s.s.map(function (t) { return '<li>' + smLink(typeof t === 'string' ? { t: t } : t) + '</li>'; }).join('') + '</ul>' : '') + '</li>'; }).join('') + '</ul>' : '') + '</div>';
       }).join('') + '</div>';
     body.appendChild(dim); body.appendChild(sm);
     function open(o) {
@@ -124,7 +185,7 @@
     window.mocaSitemap = open;
     document.getElementById('sitemapClose').onclick = function () { open(false); };
     dim.onclick = function () { open(false); };
-    sm.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a'); if (!a) return; if (a.dataset.nolink) e.preventDefault(); else if (!a.target) open(false); });
+    sm.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a'); if (!a) return; if (isPlaceholder(a)) e.preventDefault(); else if (!a.target) open(false); });
     addEventListener('keydown', function (e) { if (e.key === 'Escape' && sm.classList.contains('open')) open(false); });
     [].forEach.call(document.querySelectorAll('.burger'), function (b) { b.addEventListener('click', function () { open(true); }); });
   }
@@ -174,8 +235,20 @@
   try {
     var m0 = store.get('moca-mode'), z0 = store.get('moca-fz');
     if (m0) root.setAttribute('data-mode', m0);
-    if (z0) { root.style.setProperty('--fz', z0); if (z0 === '1.1') root.setAttribute('data-fw', '500'); if (z0 === '1.2') root.setAttribute('data-fw', '700'); }
+    if (z0) { root.style.setProperty('--fz', z0); if (z0 === '1.1') root.setAttribute('data-fw', '500'); if (z0 === '1.2') root.setAttribute('data-fw', '500'); }
   } catch (e) {}
+
+  /* 맨 위로(TOP) 버튼: 모든 페이지에서 아래로 스크롤하면 나타남 */
+  function initTop() {
+    var b = document.getElementById('toTop');
+    if (!b) return;
+    var show = function () { b.classList.toggle('show', scrollY > Math.min(600, innerHeight * 0.6)); };
+    addEventListener('scroll', show, { passive: true });
+    addEventListener('resize', show);
+    b.addEventListener('click', function () { scrollTo({ top: 0, behavior: 'smooth' }); });
+    show();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initTop); else initTop();
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();

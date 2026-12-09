@@ -1,0 +1,1617 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>층별안내 | 미술관 소개 | 부산현대미술관 Museum of Contemporary Art Busan</title>
+<script>if (/(^|[?&])embed=1(&|$)/.test(location.search)) document.documentElement.classList.add('embed');</script>
+<style>
+  :root{
+    --ink:#111;
+    --text:#333;
+    --muted:#888;
+    --line:#e3e3e3;
+    --bg-soft:#f4f4f4;
+    --green:#3fb34f;
+    --green-dark:#1f7a2e;
+    --dark:#141414;
+    --hover:#39b034;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  [hidden]{display:none!important}
+  html{scroll-behavior:smooth}
+  body{font-family:'Busan MoCA',sans-serif;color:var(--text);background:#fff;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  img{display:block;width:100%;height:100%;object-fit:cover}
+  a{color:inherit;text-decoration:none}
+  ul,ol{list-style:none}
+  button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
+  .wrap{max-width:1320px;margin:0 auto;padding:0 40px}
+  .inner{max-width:1240px;margin:0 auto}
+  .en{font-family:'Busan MoCA',sans-serif}
+
+  /* ---------- page transition (timing and easing follow rafaelstorck.com) ---------- */
+  @view-transition { navigation: auto; }
+  /* the menu bar (logo + menu line) is its own layer: it stays fixed while only the page under it changes */
+  header{view-transition-name:site-header}
+  ::view-transition-old(site-header){display:none}
+  ::view-transition-new(site-header){animation:none}
+  /* to another page: the page being left stays fixed, the next page rises from 100px below and fades in */
+  ::view-transition-old(root){animation:none}
+  ::view-transition-new(root){animation:vtIn .6s cubic-bezier(.22,1,.36,1) .1s both}
+  /* back to 메인: 메인 stays fixed in its initial state, the page being left sinks down and fades out over it */
+  html:active-view-transition-type(to-main)::view-transition-old(root){z-index:1;animation:vtOut .7s cubic-bezier(.33,0,.2,1) both}
+  html:active-view-transition-type(to-main)::view-transition-new(root){animation:none}
+  @keyframes vtOut{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(100px)}}
+  @keyframes vtIn{from{opacity:0;transform:translateY(100px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){
+    ::view-transition-new(root){animation:vtFadeIn .3s linear both}
+    html:active-view-transition-type(to-main)::view-transition-old(root){animation:vtFadeOut .3s linear both}
+  }
+  @keyframes vtFadeOut{to{opacity:0}}
+  @keyframes vtFadeIn{from{opacity:0}}
+
+  /* ---------- menu bar: black, same on every page ---------- */
+  .top{position:relative;height:96px;background:#000}
+  header{position:absolute;top:0;left:0;right:0;z-index:20;background:rgba(0,0,0,.8);transition:background .3s}
+  header.fixed{position:fixed;background:rgba(0,0,0,.8)}
+  .hd{display:flex;align-items:center;justify-content:space-between;height:96px;max-width:calc(1323px + 80px);margin:0 auto;padding:0 40px;transition:height .3s}
+  header.fixed .hd{height:72px}
+  .logo{display:flex;align-items:center;color:#fff}
+  .logo img{width:auto;height:54px;object-fit:contain;transition:height .3s}
+  header.fixed .logo img{height:44px}
+  .gnb{display:flex;gap:44px;font-size:15px;font-weight:500}
+  .gnb a{position:relative;padding:6px 0;color:#fff;opacity:.92}
+  .gnb a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:2px;background:var(--green);transition:.25s}
+  .gnb a:hover::after,.gnb a[aria-current="page"]::after{width:100%}
+  .gnb a[aria-current="page"]{opacity:1}
+  .gnb-item{position:relative;display:flex}
+  .gnb-item:hover > a::after,.gnb-item:focus-within > a::after{width:100%}
+  .gnb-sub{position:absolute;top:calc(100% + 14px);left:50%;min-width:168px;padding:10px 0;background:rgba(0,0,0,.92);border-top:2px solid var(--green);opacity:0;visibility:hidden;transform:translate(-50%,6px);transition:opacity .2s,transform .2s,visibility .2s}
+  .gnb-sub::before{content:"";position:absolute;left:0;right:0;top:-16px;height:16px}
+  .gnb-item:hover .gnb-sub,.gnb-item:focus-within .gnb-sub{opacity:1;visibility:visible;transform:translate(-50%,0)}
+  .gnb-sub a{display:block;padding:9px 20px;font-size:13px;text-align:center;white-space:nowrap;opacity:1}
+  .gnb-sub a::after{display:none}
+  .gnb-sub a:hover{color:var(--green);background:rgba(255,255,255,.08)}
+  .util{display:flex;align-items:center;gap:22px;font-size:13px}
+  .util .lang{font-family:'Busan MoCA',sans-serif;font-weight:500;letter-spacing:1px;color:#fff}
+  .burger{width:26px;height:18px;position:relative;color:#fff}
+  .burger i{position:absolute;left:0;right:0;height:2px;background:#fff}
+  .burger i:nth-child(1){top:0}.burger i:nth-child(2){top:8px}.burger i:nth-child(3){top:16px}
+
+  /* ---------- page head: kicker, title, breadcrumb (reference: 상단 제목 영역) ---------- */
+  .page-head{padding:56px 0 0}
+  .page-head .inner{padding:0}
+  .kicker{font-family:'Busan MoCA',sans-serif;font-size:12px;font-weight:500;letter-spacing:2px;color:var(--green-dark)}
+  .ph-row{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-top:8px}
+  .page-head h1{font-size:44px;font-weight:500;color:var(--ink);letter-spacing:-.8px;line-height:1.2}
+  /* 상단 타이틀 뒤의 녹색 원 (교육·문화행사·도슨트와 같은 크기) */
+  .page-head h1:not(:has(.ln))::after,.page-head h1 .ln > span::after{content:"";display:inline-block;width:11px;height:11px;margin-left:5px;border-radius:50%;background:#00d832;vertical-align:-1px}
+  .ln{display:block;overflow:hidden;padding-bottom:.12em;margin-bottom:-.12em}
+  .ln > span{display:block;animation:lnUp 1s cubic-bezier(.2,.8,.2,1) both}
+  @keyframes lnUp{from{transform:translateY(110%)}to{transform:none}}
+  .crumb{font-family:'Busan MoCA',sans-serif;font-size:12px;color:#777;padding-bottom:12px;white-space:nowrap}
+  .crumb span{margin:0 10px;color:#bbb}
+  .crumb b{color:var(--ink);font-weight:500}
+  .crumb a{display:inline-block;vertical-align:-3px;color:inherit}
+  .crumb a:hover{color:var(--ink)}
+  .crumb a svg{display:block;width:15px;height:15px}
+
+  /* ---------- 제목 아래 점선: 녹색 원 + 작은 점 (관람안내와 같은 형태) ---------- */
+  .page-rule{position:relative;height:12px;margin-top:20px;background:radial-gradient(circle,rgba(128,128,128,.46) 1.5px,transparent 2px) 18px 50%/10px 6px repeat-x}
+  .page-rule::before{content:"";position:absolute;left:0;top:1px;width:10px;height:10px;border-radius:50%;background:#00d832}
+
+  /* ---------- tabs (점선 위에 선택된 탭을 녹색 원으로 표시) ---------- */
+  .tabs{position:sticky;top:72px;z-index:10;background:#fff;padding-bottom:8px;margin-top:34px}
+  .tabs ul{position:relative;display:flex;max-width:1240px;margin:0 auto}
+  .tabs ul::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:6px;background:radial-gradient(circle,rgba(128,128,128,.46) 1.5px,transparent 2px) var(--dot-x,18px) 50%/10px 6px repeat-x;pointer-events:none}
+  .tabs li{display:flex}
+  .tabs button{position:relative;padding:22px 0;margin-right:52px;font-size:16px;font-weight:500;color:#999;transition:color .2s}
+  .tabs button::after{content:"";position:absolute;z-index:1;left:calc(50% - 5px);bottom:-5px;width:10px;height:10px;border-radius:50%;background:#00d832;transform:scale(0);transition:transform .25s}
+  .tabs button:hover{color:var(--ink)}
+  .tabs button[aria-selected="true"]{color:var(--green-dark);font-weight:500}
+  .tabs button[aria-selected="true"]::after{transform:scale(1)}
+
+  /* ---------- hero slider (reference: full image banner with overlay copy and controls) ---------- */
+  .hero{padding-top:40px}
+  .hero-wrap{position:relative;max-width:1240px;margin:0 auto}
+  .slides{position:relative;height:clamp(380px,34vw,460px);overflow:hidden;background:#111}
+  .slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .9s ease,visibility .9s}
+  .slide.on{opacity:1;visibility:visible}
+  .slide > img{position:absolute;inset:0;transform:scale(1.06);transition:transform 6s ease}
+  .slide.on > img{transform:scale(1)}
+  .slide .shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.7) 0%,rgba(0,0,0,.25) 58%,rgba(0,0,0,.3) 100%),linear-gradient(0deg,rgba(0,0,0,.45),transparent 45%)}
+  .slides.is-promo{height:auto;background:#eef3ef}
+  .slide.promo{position:relative;display:flex;align-items:center;justify-content:space-between;gap:40px;padding:64px 76px;background:#eef3ef;overflow:hidden}
+  .slide.promo::before{content:"";position:absolute;right:-120px;top:-160px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(63,179,79,.12),rgba(63,179,79,0) 70%);pointer-events:none}
+  .slide.promo::after{content:"";position:absolute;inset:0;background:url(images/line-pattern.svg) center/cover no-repeat;pointer-events:none}
+  /* 흑+네온그린: archive banner on black with gray wave lines */
+  html[data-mode="k-ng"] .slides.is-promo,html[data-mode="k-ng"] .slide.promo{background:var(--mi-01,#0f1612)}
+  html[data-mode="k-ng"] .slide.promo{box-shadow:inset 0 0 0 1px var(--mi-03,#3c423f)}
+  html[data-mode="k-ng"] .slide.promo::after{opacity:.35}
+  html[data-mode="k-ng"] .slide.promo .pr-copy p{color:var(--mi-07,#c9cfcb)}
+  html[data-mode="w-g"] .slide.promo :is(.pr-copy h2,.pr-tag){color:var(--mi-leaf,#3fb34f)}
+  html[data-mode="dg-g"] .slide.promo .pr-copy h2{color:var(--mi-02,#2c302e)}
+  html[data-mode="dg-g"] .slide.promo :is(.pr-kicker,.pr-tag){color:var(--mi-leaf,#39b034)}
+  html[data-mode="k-w"] .slide.promo :is(.pr-kicker,.pr-copy h2,.pr-tag){color:var(--mi-01,#0f1612)}
+  /* 흑+연회: same black wave-line banner as 흑+네온그린, light gray text */
+  html[data-mode="k-lg"] .slides.is-promo,html[data-mode="k-lg"] .slide.promo{background:var(--mi-01,#0f1612)}
+  html[data-mode="k-lg"] .slide.promo{box-shadow:inset 0 0 0 1px var(--mi-03,#3c423f)}
+  html[data-mode="k-lg"] .slide.promo::after{opacity:.35}
+  html[data-mode="k-lg"] .slide.promo :is(.pr-kicker,.pr-copy h2,.pr-copy p,.pr-tag){color:var(--mi-07,#c9cfcb)}
+  .pr-copy{position:relative;z-index:1;opacity:0;transform:translateY(14px);transition:opacity .8s ease .1s,transform .8s ease .1s}
+  .pr-kicker{display:block;font-size:13px;font-weight:500;letter-spacing:1.5px;color:var(--green-dark)}
+  .pr-copy h2{margin-top:18px;font-size:clamp(26px,2.6vw,34px);font-weight:500;line-height:1.4;letter-spacing:-.5px;color:var(--ink)}
+  .pr-copy p{margin-top:18px;font-size:15px;color:#666}
+  .pr-tag{position:relative;z-index:1;font-family:'Busan MoCA',sans-serif;font-style:italic;font-weight:500;font-size:clamp(36px,4.4vw,58px);line-height:1;color:var(--green-dark);white-space:nowrap;opacity:0;transform:translateX(24px);transition:opacity 1s ease .35s,transform 1s ease .35s}
+  .slide.promo.on .pr-copy,.slide.promo.on .pr-tag{opacity:1;transform:none}
+  @media (max-width:900px){.slide.promo{flex-direction:column;align-items:flex-start;padding:48px 32px}}
+  @media (max-width:680px){.slide.promo{padding:40px 24px}}
+  .sl-kicker{display:block;font-size:13px;font-weight:500;letter-spacing:3px;color:#7ee08a}
+  .slide.is-intro .sl-copy h2{margin-top:14px}
+  .slide.is-intro .sl-sub{font-size:16px;margin-top:14px}
+  .slide.is-intro .sl-copy{top:52px;bottom:auto}
+  .slide.is-intro > img.season{opacity:0;transform:scale(1);transition:opacity 1.4s ease;will-change:transform,opacity}
+  .slide.is-intro > img.season.cur{opacity:1}
+  .intro-sub{position:absolute;left:50%;bottom:32px;z-index:2;transform:translateX(-50%);height:31px;display:flex;align-items:center;justify-content:center;margin:0;max-width:calc(100% - 48px);padding:0;color:#fff;font-size:18px;font-weight:500;line-height:1.5;text-align:center;letter-spacing:-.2px;text-shadow:0 1px 2px rgba(0,0,0,.8),0 2px 10px rgba(0,0,0,.6),0 0 24px rgba(0,0,0,.45);white-space:nowrap}
+  @media (max-width:1100px){.intro-sub{bottom:80px}}
+  @media (max-width:680px){.intro-sub{white-space:normal;width:calc(100% - 48px);height:auto;font-size:15px;bottom:68px}}
+  .season-dots{position:absolute;right:40px;bottom:32px;z-index:3;display:flex;gap:6px}
+  .season-dots button{border:1px solid rgba(255,255,255,.55);background:rgba(0,0,0,.25);color:#fff;font-family:inherit;font-size:13px;font-weight:500;line-height:1;padding:8px 14px;border-radius:999px;cursor:pointer;transition:background .2s,border-color .2s}
+  .season-dots button[aria-current="true"]{background:#fff;color:#111;border-color:#fff}
+  @media (max-width:680px){.season-dots{right:20px;bottom:20px}.season-dots button{padding:6px 10px;font-size:12px}}
+  .slide.is-intro .shade{background:radial-gradient(ellipse 62% 52% at 0% 0%,rgba(0,0,0,.6) 0%,rgba(0,0,0,.35) 45%,rgba(0,0,0,0) 100%)}
+  .slide.is-poster > img{filter:blur(18px) saturate(1.2);transform:scale(1.2)}
+  .slide.is-poster.on > img{transform:scale(1.15)}
+  /* 배경 사진이 따로 있는 포스터 배너: 흐림 없이 사진 그대로, 글자 쪽만 은은한 검정 그라데이션 */
+  .slide.is-poster.has-bg > img,.slide.is-poster.has-bg.on > img{filter:none;transform:none;object-position:50% 50%}
+  .slide.is-poster.has-bg.bg-flip > img,.slide.is-poster.has-bg.bg-flip.on > img{transform:scaleX(-1);object-position:50% 42%}
+  .slide.has-bg .shade{background:linear-gradient(90deg,rgba(0,0,0,.62) 0%,rgba(0,0,0,.38) 32%,rgba(0,0,0,0) 58%),linear-gradient(0deg,rgba(0,0,0,.45) 0%,rgba(0,0,0,0) 42%)}
+  /* 배경 사진이 있는 배너: 포스터를 작게 줄여 오른쪽 '전시 자세히 보기' 버튼 위로 */
+  .slide.has-bg .sl-poster{left:auto;top:auto;right:48px;bottom:120px;width:170px;height:170px;transform:translateY(12px)}
+  .slide.has-bg.on .sl-poster{transform:none}
+  /* 세로로 긴 포스터: 버튼 폭 그대로, 높이만 늘림 */
+  .slide.has-bg.poster-tall .sl-poster{height:212px}
+  .slide.has-bg.poster-tall .sl-poster img{object-position:50% 40%}
+  .sl-poster{position:absolute;left:50%;top:50%;height:calc(100% - 156px);aspect-ratio:1/1;z-index:2;box-shadow:0 18px 40px rgba(0,0,0,.35);opacity:0;transform:translate(-50%,calc(-50% + 16px));transition:opacity .9s ease .3s,transform .9s ease .3s}
+  .slide.on .sl-poster{opacity:1;transform:translate(-50%,-50%)}
+  .sl-poster img{width:100%;height:100%;object-fit:cover;display:block}
+  .slide .tagline{position:absolute;right:48px;top:40px;z-index:2;font-family:'Busan MoCA',sans-serif;font-style:italic;font-size:clamp(20px,2.2vw,30px);color:#fff;opacity:.95}
+  .sl-copy{position:absolute;left:52px;bottom:52px;z-index:2;color:#fff;max-width:640px}
+  .label{display:inline-block;border:1px solid rgba(255,255,255,.7);padding:6px 14px;font-size:12px;letter-spacing:.5px}
+  .sl-copy h2{font-size:clamp(34px,4vw,54px);font-weight:500;letter-spacing:-1px;line-height:1.15;margin-top:18px}
+  .sl-sub{font-size:15px;opacity:.92;margin-top:10px}
+  .sl-meta{margin-top:24px;font-size:14px;line-height:1.9}
+  .sl-meta li{display:flex;align-items:center;gap:8px}
+  .sl-btn{position:absolute;right:48px;bottom:52px;z-index:3;display:inline-flex;align-items:center;gap:10px;padding:12px 22px;border:1px solid rgba(255,255,255,.8);color:#fff;font-size:14px;transition:.25s}
+  .sl-btn:hover{background:#fff;color:var(--ink)}
+  .sl-btn svg{width:16px;height:16px}
+  .hs-ctrl{position:absolute;right:26px;bottom:24px;z-index:3;display:flex;align-items:center;gap:12px;color:#fff;font-family:'Busan MoCA',sans-serif;font-size:13px}
+  .hs-ctrl .circ{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.8);color:#fff;display:grid;place-items:center;transition:.25s}
+  .hs-ctrl .circ:hover{background:#fff;color:var(--ink)}
+  .hs-ctrl .circ svg{width:16px;height:16px}
+  .hs-ctrl b{font-weight:500}
+  .side{position:absolute;top:50%;transform:translateY(-50%);z-index:4;width:48px;height:48px;color:#fff;display:grid;place-items:center;transition:color .2s}
+  .side.prev{left:12px}
+  .side.next{right:12px}
+  .side svg{width:30px;height:30px}
+  .side:hover{color:var(--green)}
+  /* on wide screens the arrows sit outside the banner, like the reference */
+  @media (min-width:1400px){
+    .side{color:var(--ink)}
+    .side.prev{left:-72px}
+    .side.next{right:-72px}
+    .side:hover{color:var(--green-dark)}
+  }
+
+  /* ---------- shared blocks ---------- */
+  .page{padding:0 0 0}
+  .panel[hidden]{display:none}
+  .badge{display:inline-flex;align-items:center;gap:6px;font-family:'Busan MoCA',sans-serif;font-size:11px;font-weight:500;padding:5px 11px;background:var(--bg-soft);border-radius:3px;color:var(--ink);width:max-content}
+  .badge::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--green)}
+  .badge.end::before{background:#bbb}
+  .badge.soon::before{background:var(--ink)}
+  .count{font-family:'Busan MoCA',sans-serif;font-size:13px;color:var(--muted)}
+  .count b{color:var(--ink)}
+  .cards-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin:120px 0 36px}
+  .cards-head h2{font-size:30px;font-weight:500;color:var(--ink);letter-spacing:-.5px}
+  .cards-head p{font-size:14px;color:var(--muted);margin-top:8px}
+
+  /* ---------- split (detail page) ---------- */
+  .split{display:grid;grid-template-columns:1.05fr 1fr;gap:80px;align-items:center}
+  .split .copy h2{font-size:clamp(40px,4.6vw,64px);font-weight:500;color:var(--ink);line-height:1.12;letter-spacing:-1.2px;margin-top:16px}
+  .split .lead{font-size:16px;color:#666;margin-top:22px;max-width:520px;line-height:1.85}
+  .split .art{position:relative}
+  .split .art .frame{aspect-ratio:4/5;overflow:hidden;border-radius:14px;background:var(--bg-soft)}
+
+  /* ---------- numbered rows (layout from the reference: alternating image and text) ---------- */
+  .rows{display:grid;gap:120px;margin-top:150px}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+  .row .frame{aspect-ratio:4/3;overflow:hidden;border-radius:14px;background:var(--bg-soft)}
+  .row.rev .frame{order:2}
+  .row.wide .frame{aspect-ratio:16/10;margin-right:-90px;position:relative;z-index:1}
+  .row .num{font-family:'Busan MoCA',sans-serif;font-size:14px;font-weight:500;color:var(--green-dark);letter-spacing:1px}
+  .row h3{font-size:30px;font-weight:500;color:var(--ink);margin:12px 0 14px;letter-spacing:-.4px;line-height:1.3}
+  .row p{font-size:14px;color:#666;line-height:1.9;max-width:420px}
+  .row.rev .txt{padding-left:40px}
+
+  /* ---------- card grid (layout from the reference: product-style cards) ---------- */
+  /* list toolbar: count, view toggle, search */
+  .tools{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;margin:70px 0 40px}
+  .tl-left{display:flex;align-items:center;gap:22px}
+  .tools .count{font-family:'Busan MoCA',sans-serif;font-size:16px;color:var(--ink)}
+  .tools .count b{color:var(--green-dark);font-family:'Busan MoCA',sans-serif;margin:0 4px}
+  .vbtn{width:28px;height:28px;display:grid;place-items:center;color:#999;transition:color .2s}
+  .vbtn svg{width:20px;height:20px}
+  .vbtn:hover,.vbtn[aria-pressed="true"]{color:var(--ink)}
+  .search{position:relative;width:min(420px,100%);border-bottom:1px solid var(--ink)}
+  .search input{width:100%;height:46px;border:0;outline:none;font:inherit;font-size:15px;padding:0 36px 0 4px;background:none}
+  .search svg{position:absolute;right:4px;top:50%;width:20px;height:20px;transform:translateY(-50%);color:var(--ink)}
+  .search:focus-within{border-color:var(--green)}
+
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:56px 28px}
+  .card{display:block;cursor:pointer}
+  .card .frame{aspect-ratio:4/3;overflow:hidden;background:var(--bg-soft)}
+  .card .frame img{transition:transform .6s}
+  .card:hover .frame img{transform:scale(1.05)}
+  .card .frame{position:relative}
+  .card .dday{position:absolute;left:14px;top:14px;z-index:1;padding:5px 11px;border-radius:999px;background:var(--green);color:#fff;font-family:'Busan MoCA',sans-serif;font-size:12px;font-weight:500;letter-spacing:.5px;line-height:1.2}
+  .card .card-icos{position:absolute;left:50%;top:50%;z-index:1;display:flex;gap:10px;transform:translate(-50%,-50%);pointer-events:none}
+  .card .audio-ico{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:rgba(0,0,0,.45);border:1.5px solid rgba(255,255,255,.85);color:#fff;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);transition:background .25s,transform .25s}
+  .card .audio-ico svg{width:30px;height:30px}
+  .card .audio-ico:has(b){display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0}
+  .card .audio-ico:has(b) svg{width:26px;height:26px;margin-top:2px}
+  .card .sign-ico svg{width:46px;height:36px;margin-top:-2px}
+  .card .audio-ico b{font-size:11px;font-weight:500;line-height:1;letter-spacing:.5px;margin-top:-3px}
+  .card:hover .audio-ico{background:var(--green);border-color:var(--green);transform:scale(1.06)}
+  .card .kind{display:flex;align-items:center;gap:8px;margin-top:22px;font-size:13px;color:var(--green-dark)}
+  .card .kind::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--green-dark)}
+  .card .kind.end{color:#888}.card .kind.end::before{background:#bbb}
+  .card h4{font-size:22px;font-weight:500;color:var(--ink);margin-top:14px;line-height:1.35;letter-spacing:-.3px}
+  html[data-fw="700"] body .card h4{font-weight:500}
+  .card p{font-size:15px;color:#666;margin-top:10px;line-height:1.6}
+  .card .meta{margin-top:30px;padding-top:22px;border-top:1px solid var(--line)}
+  .card .meta b{display:block;font-size:16px;font-weight:500;color:var(--ink)}
+  .card .meta span{display:block;font-size:14px;color:#666;margin-top:8px}
+  .list-view .grid{grid-template-columns:1fr;gap:0}
+  .list-view .card{display:grid;grid-template-columns:320px 1fr;column-gap:44px;padding:34px 0;border-bottom:1px solid var(--line)}
+  .list-view .card .frame{grid-row:1 / span 4}
+  .list-view .card .kind{margin-top:4px}
+  .list-view .card .meta{margin-top:20px;padding-top:16px}
+  .pager{display:flex;justify-content:center;margin-top:70px}
+  .pager a{min-width:52px;padding:10px 0;text-align:center;font-family:'Busan MoCA',sans-serif;font-size:16px;color:var(--green-dark);border-bottom:2px solid var(--green-dark)}
+  .card:focus-visible{outline:2px solid var(--green);outline-offset:6px}
+  .empty{font-size:14px;color:var(--muted);padding:40px 0}
+
+  /* ---------- filters + archive note ---------- */
+  .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:34px}
+  .filters button{font-size:13px;padding:8px 18px;border:1px solid var(--line);border-radius:30px;color:#555;transition:.2s}
+  .filters button:hover{border-color:var(--ink);color:var(--ink)}
+  .filters button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+  .archive-note{font-size:13px;color:var(--muted);margin:-14px 0 28px}
+  .archive-note b{color:var(--ink)}
+
+  /* ---------- upcoming ---------- */
+  .coming{padding:70px 0 10px}
+  .coming h2{font-size:clamp(36px,4vw,56px);font-weight:500;color:var(--ink);letter-spacing:-1px;line-height:1.15;margin-top:14px}
+  .coming p{font-size:15px;color:#666;margin-top:16px}
+  .cal-bar{display:flex;align-items:center;gap:20px;margin-top:40px;flex-wrap:wrap}
+  .years{display:flex;gap:6px}
+  .years button,.cal-all{font-family:'Busan MoCA',sans-serif;font-size:14px;font-weight:500;padding:7px 16px;border:1px solid var(--line);border-radius:30px;color:#888;transition:.2s}
+  .years button[aria-pressed="true"],.cal-all[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+  .years button:hover,.cal-all:hover{border-color:var(--ink);color:var(--ink)}
+  .years button[aria-pressed="true"]:hover,.cal-all[aria-pressed="true"]:hover{color:#fff}
+  .cal-note{flex:1;font-size:14px;color:var(--green-dark);font-weight:500}
+  .months{display:grid;grid-template-columns:repeat(12,1fr);border:1px solid var(--line);margin:16px 0 0}
+  .months li{border-left:1px solid var(--line)}
+  .months li:first-child{border-left:0}
+  .months button{display:block;width:100%;padding:14px 0;text-align:center;font-family:'Busan MoCA',sans-serif;font-size:12px;color:#bbb;cursor:default}
+  .months li.has{background:var(--bg-soft)}
+  .months li.has button{color:var(--ink);font-weight:500;cursor:pointer}
+  .months li.has button::after{content:"";display:block;width:6px;height:6px;margin:6px auto 0;border-radius:50%;background:var(--green)}
+  .months li.has button:hover{background:#e9f5eb}
+  .months li.now{box-shadow:inset 0 -3px 0 var(--green)}
+  .months li.on{background:var(--green-dark)}
+  .months li.on button{color:#fff}
+  .months li.on button::after{background:#fff}
+  .months li.on button:hover{background:var(--green-dark)}
+  .months button:focus-visible{outline:2px solid var(--green);outline-offset:-2px}
+
+  /* ---------- full-bleed band ---------- */
+  .band{position:relative;height:440px;overflow:hidden;color:#fff;margin-top:150px}
+  .band > img{position:absolute;inset:0;transform:scale(1.04)}
+  .band::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,20,12,.45),rgba(10,20,12,.7))}
+  .band .in{position:relative;z-index:2;height:100%;display:grid;place-items:center;text-align:center;padding:0 20px}
+  .band .kicker{color:#cfe9d4}
+  .band h3{font-size:clamp(26px,3.2vw,44px);font-weight:500;letter-spacing:-.6px;margin-top:14px;line-height:1.25}
+  .band p{font-size:15px;opacity:.85;margin-top:14px}
+  .btn-out{display:inline-flex;margin-top:30px;padding:12px 26px;border:1px solid #fff;border-radius:40px;font-size:13px;color:#fff;transition:.25s}
+  .btn-out:hover{background:#fff;color:var(--ink)}
+
+  /* ---------- detail (reference: title line, wide visual, narrow overview, 2-column info) ---------- */
+  .dt-head{padding-top:56px}
+  .dt-head h2{font-size:32px;font-weight:500;color:var(--ink);letter-spacing:-.6px;margin-top:10px;line-height:1.3}
+  .dt-line{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-top:22px;padding-bottom:26px;border-bottom:1px solid var(--line)}
+  .dt-line p{font-size:13px;color:#666}
+  .dt-line i{display:inline-block;width:1px;height:11px;background:#ccc;margin:0 12px}
+  .dt-acts{display:flex;gap:6px}
+  .dt-acts button{width:34px;height:34px;display:grid;place-items:center;color:#333;border-radius:50%;transition:background .2s,color .2s}
+  .dt-acts button:hover{background:var(--bg-soft)}
+  .dt-acts svg{width:18px;height:18px}
+  .share-wrap{position:relative}
+  .share-pop{position:absolute;right:-10px;top:calc(100% + 10px);z-index:30;display:flex;align-items:center;gap:10px;padding:12px 14px;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 30px rgba(0,0,0,.12)}
+  /* keep the title block (and its share box) above the image below it */
+  .dt-head{position:relative;z-index:5}
+  .dt-acts .share-pop button{width:32px;height:32px;border-radius:7px;opacity:.9;transition:opacity .2s,transform .2s}
+  .dt-acts .share-pop button:hover{background:none;opacity:1;transform:translateY(-2px)}
+  .dt-acts .share-pop svg{width:32px;height:32px}
+  .share-msg{position:absolute;right:0;top:calc(100% + 8px);white-space:nowrap;font-size:12px;color:#fff;background:var(--ink);padding:6px 10px;border-radius:4px}
+  .dt-acts button[aria-pressed="true"]{color:#e0464b}
+  .dt-acts button[aria-pressed="true"] path{fill:currentColor}
+  /* the box takes the image's own ratio, so there is no empty space around it */
+  .dt-visual{margin-top:32px;display:flex;justify-content:center}
+  .dt-visual img{width:auto;height:auto;max-width:100%;max-height:min(80vh,820px)}
+  /* 음성해설 · 오디오 가이드: 트랙별 카드 */
+  .dt-audio{max-width:1040px;margin:56px auto 0}
+  .au-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-bottom:16px;margin-bottom:22px;border-bottom:1px solid var(--ink)}
+  .au-head .au-kicker{display:block;font-family:'Busan MoCA',sans-serif;font-size:12px;font-weight:500;letter-spacing:1.5px;color:var(--green-dark)}
+  .dt-audio h3{margin:6px 0 0;font-size:22px;font-weight:500;letter-spacing:-.4px;color:var(--ink)}
+  .au-head .au-total{font-size:13px;color:var(--muted)}
+  .au-head .au-total b{color:var(--ink)}
+  .au-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+  .au-card{display:flex;flex-direction:column;gap:16px;padding:22px 22px 20px;background:#fff;border:1px solid #e3e6e2;border-radius:14px;box-shadow:0 1px 2px rgba(0,0,0,.04);transition:border-color .25s,box-shadow .25s,transform .25s}
+  .au-card:hover{border-color:var(--green);box-shadow:0 10px 26px rgba(0,0,0,.08);transform:translateY(-2px)}
+  .au-top{display:flex;align-items:flex-start;gap:14px}
+  .au-no{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--green);color:#fff;font-family:'Busan MoCA',sans-serif;font-size:15px;font-weight:500}
+  .au-name{margin:0;min-width:0;font-size:16px;font-weight:500;line-height:1.45;color:var(--ink)}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  .au-name .au-voice{display:inline-flex;align-items:center;gap:5px;margin-top:6px;padding:3px 10px;border-radius:999px;background:#eef3ef;font-size:12px;font-weight:500;color:var(--green-dark)}
+  .au-name .au-voice svg{width:13px;height:13px}
+  .au-card audio{display:block;width:100%;height:42px}
+  .au-yt{align-self:flex-start;display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 15px;border-radius:999px;border:1px solid #d9ddd8;color:var(--ink);font-size:13px;font-weight:500;white-space:nowrap;transition:background .2s,color .2s,border-color .2s}
+  .au-yt svg{width:15px;height:15px;color:#e33}
+  .au-yt:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+  .au-card.no-player .au-yt{margin-top:auto}
+  .au-scripts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:18px}
+  .au-script{display:flex;align-items:center;gap:14px;padding:18px 20px;border-radius:14px;background:#f4f5f3;color:var(--ink);font-size:14px;font-weight:500;line-height:1.45;transition:background .2s}
+  .au-script:hover{background:#e6efe7}
+  .au-script i{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:10px;background:#fff;color:var(--green-dark)}
+  .au-script i svg{width:18px;height:18px}
+  .au-script small{display:block;margin-top:2px;font-size:12px;font-weight:400;color:var(--muted)}
+  @media (max-width:760px){.au-list,.au-scripts{grid-template-columns:1fr}.au-card{padding:18px}}
+  .dt-vr{max-width:1040px;margin:32px auto 0}
+  .vr-stage{position:relative;aspect-ratio:16/9;max-height:min(78vh,620px);width:100%;overflow:hidden;border-radius:14px;background:#111}
+  .vr-stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .vr-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:12px;font-size:14px;color:var(--muted)}
+  .vr-bar p{margin:0}
+  .vr-bar b{color:var(--ink);margin-right:10px}
+  .vr-bar a{font-weight:500;color:var(--green-dark)}
+  .dt-video video{display:block;width:auto;max-width:100%;height:min(78vh,760px);background:#111}
+  .dt-gallery{margin-top:32px;outline:none}
+  .g-stage{position:relative;aspect-ratio:3/2;max-height:min(78vh,760px);width:100%;overflow:hidden;background:#111;touch-action:pan-y;user-select:none}
+  .g-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.03);transition:opacity .7s ease,transform 1.2s ease;pointer-events:none}
+  .g-img.on{opacity:1;transform:none}
+  .g-img.g-contain{object-fit:contain;background:#f3f4f2}
+  .g-nav{position:absolute;top:50%;z-index:2;width:52px;height:52px;margin-top:-26px;display:grid;place-items:center;border-radius:50%;background:rgba(0,0,0,.35);color:#fff;transition:background .2s}
+  .g-nav:hover,.g-nav:focus-visible{background:rgba(0,0,0,.65)}
+  .g-nav svg{width:24px;height:24px}
+  .g-prev{left:20px}
+  .g-next{right:20px}
+  .g-count{position:absolute;right:20px;bottom:18px;z-index:2;padding:6px 14px;border-radius:20px;background:rgba(0,0,0,.5);color:rgba(255,255,255,.8);font-size:13px;letter-spacing:1px}
+  .g-count b{color:#fff;font-weight:500}
+  .g-thumbs{display:flex;gap:10px;margin-top:12px;padding-bottom:8px;overflow-x:auto;overscroll-behavior-x:contain;cursor:grab;scrollbar-width:thin;scrollbar-color:#bbb transparent}
+  .g-thumbs.dragging{cursor:grabbing;user-select:none}
+  .g-thumbs.dragging button{pointer-events:none}
+  .g-thumbs img{-webkit-user-drag:none;user-select:none}
+  .g-thumbs::-webkit-scrollbar{height:6px}
+  .g-thumbs::-webkit-scrollbar-thumb{background:#c8ccc7;border-radius:3px}
+  .g-thumbs button{flex:0 0 auto;width:120px;aspect-ratio:3/2;padding:0;border:2px solid transparent;opacity:.5;transition:opacity .2s,border-color .2s}
+  .g-thumbs button:hover{opacity:.85}
+  .g-thumbs button[aria-current]{opacity:1;border-color:var(--green-dark,#1f7a35)}
+  .g-thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+  @media (max-width:680px){.g-nav{width:40px;height:40px;margin-top:-20px}.g-prev{left:10px}.g-next{right:10px}.g-thumbs button{width:84px}}
+  .dt-body{max-width:740px;margin:44px auto 0}
+  .dt-body h3{font-size:18px;font-weight:500;color:var(--ink)}
+  .dt-body .desc{font-size:14px;color:#333;line-height:1.85;margin-top:18px}
+  .dt-body .desc + .desc{margin-top:14px}
+  .dt-body .desc.desc-note{margin-top:6px;padding:10px 14px;border-left:2px solid var(--green);background:#f4f6f3;font-size:13px;color:#666}
+  .dt-figure{margin:36px 0 0}
+  .dt-figure img{width:100%;height:auto;display:block}
+  .dt-figure figcaption{font-size:13px;color:#666;text-align:center;margin-top:12px}
+  .dt-info{display:grid;grid-template-columns:1fr 1fr;gap:28px 40px;margin-top:34px;padding:30px 0 34px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .dt-info dt{font-size:12px;color:#888}
+  .dt-info dd{font-size:14px;color:var(--ink);margin-top:10px}
+  .dt-size{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+  .dt-size li{display:grid;grid-template-columns:64px 1fr;gap:10px}
+  .dt-size b{font-weight:500;color:var(--ink)}
+  .dt-size span{color:#555;font-variant-numeric:tabular-nums}
+  .dt-back{justify-content:center;margin-top:50px}
+  #panel-detail{scroll-margin-top:143px}
+  @media (max-width:680px){ #panel-detail{scroll-margin-top:135px} }
+  html.embed #panel-detail{scroll-margin-top:0}
+  .dt-top{margin-top:34px}
+  .dt-top + #detailBody .dt-head{padding-top:28px}
+  .back-row{display:flex;align-items:center;gap:3px}
+  .back{display:inline-flex;align-items:center;gap:6px;padding:7px 15px;border:1px solid var(--line);border-radius:30px;background:#fff;color:#555;font-size:13px;font-weight:500;transition:.2s}
+  .back:hover{background:#65e200;border-color:#65e200;color:#111512}
+  .back svg{width:16px;height:16px}
+  .back-dots{flex:none;width:50px;height:6px;background:radial-gradient(circle,rgba(128,128,128,.46) 1.5px,transparent 2px) 0 50%/10px 6px repeat-x}
+  @media (max-width:680px){
+    .dt-head h2{font-size:24px}
+    .dt-line{flex-direction:column;align-items:flex-start}
+    .dt-info{grid-template-columns:1fr;gap:20px}
+  }
+  .info{margin-top:28px;border-top:1px solid var(--ink)}
+  .info div{display:grid;grid-template-columns:96px 1fr;font-size:14px;padding:13px 0;border-bottom:1px solid var(--line)}
+  .info dt{color:var(--muted)}
+  .info b{color:var(--ink);font-weight:500}
+  .desc{font-size:14px;color:#666;line-height:1.9;margin-top:24px}
+  .guide-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+  .guide-row span{font-size:12px;padding:5px 12px;border:1px solid var(--line);border-radius:20px;color:#555}
+  .guide-row span.on{background:var(--bg-soft);color:var(--ink);font-weight:500}
+  .views{font-family:'Busan MoCA',sans-serif;font-size:12px;color:var(--muted);margin-top:20px}
+  .views b{color:var(--ink)}
+  .outline-head{margin:130px 0 26px}
+  .outline-head h3{font-size:30px;font-weight:500;color:var(--ink);letter-spacing:-.4px;margin-top:10px}
+  .outline-grid{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--ink)}
+  .outline-grid li{display:flex;flex-direction:column;gap:10px;padding:28px 28px 28px 0;border-bottom:1px solid var(--line)}
+  .outline-grid li b{font-family:'Busan MoCA',sans-serif;font-size:12px;color:var(--green-dark);letter-spacing:1px}
+  .outline-grid li span{font-size:17px;color:var(--ink);font-weight:500}
+
+  /* ---------- footer (4 columns) ---------- */
+  /* 푸터: 메인 화면과 동일 */
+  footer{background:#fff;border-top:1px solid var(--line);padding:70px 0 0;margin-top:150px}
+  footer .wrap{max-width:1240px}
+  .ft{display:grid;grid-template-columns:1.3fr 1fr;gap:60px}
+  .ft address{font-style:normal;font-size:13px;color:#666;line-height:1.9}
+  .ft address b{color:var(--ink)}
+  .ft .mail{display:block;font-weight:500;color:var(--ink);margin-top:10px}
+  .sns{display:flex;gap:16px;margin:26px 0}
+  .sns a{width:20px;height:20px;color:#777}
+  .sns a:hover{color:var(--ink)}
+  .ft > div:last-child .sns{margin-top:0}
+  .ft > div:last-child .mail{margin-top:24px}
+  .ft-links{display:grid;grid-template-columns:repeat(2,max-content);gap:6px 60px;font-size:12px;color:#888}
+  .ft-links a:hover{color:var(--ink)}
+  .ft-logo{display:flex;align-items:center;gap:12px;justify-content:flex-start;margin-top:48px;color:var(--ink)}
+  .ft-logo img{width:auto;height:64px;max-width:100%;object-fit:contain}
+  .copy{background:var(--dark);color:#888;font-size:11px;text-align:center;padding:16px 0;margin-top:60px;font-family:'Busan MoCA',sans-serif}
+  html:not([data-mode]) footer{background:#000;border-top:0}
+  html:not([data-mode]) .ft address{color:#9a9a9a}
+  html:not([data-mode]) .ft address b,html:not([data-mode]) .ft .mail{color:#cfcfcf}
+  html:not([data-mode]) .ft .sns a{color:#9a9a9a}
+  html:not([data-mode]) .ft-links{color:#8c8c8c}
+  html:not([data-mode]) .ft .sns a:hover,html:not([data-mode]) .ft-links a:hover,html:not([data-mode]) .ft .mail:hover{color:#fff}
+  html:not([data-mode]) .ft-logo img{filter:brightness(0) invert(.72)}
+  html:not([data-mode]) footer .copy{background:#000;border-top:1px solid #262626;color:#7d7d7d}
+
+  /* ---------- motion for panels ---------- */
+  .panel.enter .reveal{animation:exIn .9s cubic-bezier(.2,.8,.2,1) both}
+  @keyframes exIn{from{opacity:0;transform:translateY(60px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){
+    .ln > span,.panel.enter .reveal{animation:none!important}
+  }
+
+  /* ---------- back to top ---------- */
+  .to-top{position:fixed;right:32px;bottom:32px;z-index:90;width:52px;height:52px;border-radius:50%;
+    border:1px solid rgba(255,255,255,.25);background:rgba(17,17,17,.6);backdrop-filter:blur(8px);color:#fff;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;cursor:pointer;
+    opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .3s,transform .3s,visibility .3s,background .25s,border-color .25s}
+  .to-top.show{opacity:1;visibility:visible;transform:none}
+  .to-top:hover{background:var(--hover);border-color:var(--hover)}
+  .to-top svg{width:16px;height:16px}
+  .to-top span{font:500 9px/1 'Busan MoCA',sans-serif;letter-spacing:.08em}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:1280px){
+    .gnb{gap:26px}
+    .grid{grid-template-columns:repeat(3,1fr)}
+  }
+  @media (max-width:1024px){
+    .gnb{display:none}
+    .hd{padding:0 24px}
+    .wrap{padding:0 24px}
+    .split{grid-template-columns:1fr;gap:56px}
+    .row{grid-template-columns:1fr;gap:28px}
+    .row.rev .frame{order:0}
+    .row.rev .txt{padding-left:0}
+    .row.wide .frame{margin-right:0}
+    .rows{gap:90px}
+    .ft{grid-template-columns:1fr}
+    .outline-grid{grid-template-columns:1fr 1fr}
+    .months{grid-template-columns:repeat(6,1fr)}
+    .months li:nth-child(7){border-left:0}
+    .months li:nth-child(n+7){border-top:1px solid var(--line)}
+    .side{display:none}
+  }
+  @media (max-width:680px){
+    .wrap{padding:0 16px}
+    .hero-wrap{margin:0}
+    .page-head{padding-top:40px}
+    .page-head h1{font-size:30px}
+    .crumb{display:none}
+    .tabs{top:72px;margin-top:24px}
+    .tabs button{margin-right:26px;font-size:15px;padding:18px 0}
+    .slides{height:460px}
+    .slide .tagline{display:none}
+    .sl-poster{display:none}
+    .slide.is-poster > img,.slide.is-poster.on > img{filter:none;transform:none}
+    .sl-copy{left:22px;right:22px;bottom:86px}
+    .sl-copy h2{font-size:32px}
+    .sl-btn{right:22px;bottom:22px}
+    .split .copy h2{font-size:34px}
+    .meta-row{gap:22px;flex-wrap:wrap}
+    .cards-head{margin-top:90px}
+    .cards-head h2{font-size:24px}
+    .row h3{font-size:24px}
+    .grid{grid-template-columns:1fr 1fr;gap:34px 14px}
+    .card h4{font-size:17px}
+    .card .meta{margin-top:18px;padding-top:14px}
+    .list-view .card{grid-template-columns:1fr}
+    .list-view .card .frame{grid-row:auto;margin-bottom:6px}
+    .tools{margin-top:44px}
+    .band{height:340px;margin-top:110px}
+    .outline-grid{grid-template-columns:1fr}
+    .outline-head{margin-top:90px}
+    .ft{grid-template-columns:1fr}
+    .to-top{right:16px;bottom:16px;width:44px;height:44px}
+  }
+  /* 오른쪽 바로가기(원형)와 슬라이드 화살표·포스터가 겹치지 않도록 안쪽으로 */
+  @media (min-width:1025px) and (max-width:1600px){.side.prev{left:12px;color:#fff}.side.next{right:80px;color:#fff}.slide.has-bg .sl-poster,.sl-btn{right:132px}}
+  /* 월별일정 팝업용(?embed=1): 전시 상세 내용만 보입니다 */
+  html.embed body > *:not(main){display:none!important}
+  html.embed #panel-detail :is(.dt-back,.dt-top){display:none}
+  html.embed main{padding-top:0}
+
+  /* ---------- 교육 페이지 ---------- */
+  .ed{padding:56px 0 0}
+  footer{margin-top:0}
+  .ed-tabs.tabs{position:static;margin-top:20px}
+  .ed-tabs a{position:relative;padding:22px 0;margin-right:52px;font-size:16px;font-weight:500;color:#999;transition:color .2s}
+  .ed-tabs a::after{content:"";position:absolute;z-index:1;left:calc(50% - 5px);bottom:-5px;width:10px;height:10px;border-radius:50%;background:#00d832;transform:scale(0);transition:transform .25s}
+  .ed-tabs a:hover{color:var(--ink)}
+  .ed-tabs a[aria-current="page"]{color:var(--green-dark)}
+  .ed-tabs a[aria-current="page"]::after{transform:scale(1)}
+  .ed-aud{display:flex;flex-wrap:wrap;gap:6px;margin-right:auto}
+  .ed-aud button{display:inline-flex;align-items:center;gap:6px;padding:7px 15px;border:1px solid var(--line);border-radius:30px;background:#fff;color:#555;font-size:13px;font-weight:500;white-space:nowrap;transition:.2s}
+  .ed-aud button svg{width:17px;height:17px}
+  .ed-aud button:hover{border-color:#00d832;color:var(--ink)}
+  .ed-aud button[aria-pressed="true"]{background:#008a28;border-color:#008a28;color:#fff}
+  .ed-tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:9px}
+  .ed-tags span{padding:1px 8px;border:1px solid #b9beb7;border-radius:5px;font-size:11px;line-height:1.7;color:#333}
+  .ed [hidden]{display:none !important}
+  .ed-top{display:flex;justify-content:space-between;gap:12px;font-size:12px;color:#666}
+  .ed-crumb{display:flex;align-items:center;gap:9px;font-size:12px;color:#666}
+  .ed-crumb a{display:grid}
+  .ed-crumb svg{width:15px;height:15px}
+  .ed-crumb b{font-weight:500;color:#111512}
+  .ed-title{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:6px 16px;margin-top:30px}
+  .ed-title .ed-crumb{margin-left:auto;padding-bottom:10px}
+  .ed-title h1{display:flex;align-items:flex-end;font-size:56px;font-weight:500;line-height:1.05;letter-spacing:-1px;color:#111512}
+  .ed-title h1 i{width:11px;height:11px;margin:0 0 7px 5px;border-radius:50%;background:#00d832}
+  .ed-top > span{font-family:'Busan MoCA',sans-serif;font-size:12px;font-weight:500;letter-spacing:2px;text-transform:uppercase;color:var(--green-dark)}
+  .ed-crumb{white-space:nowrap}
+  .ed-hl{display:grid;grid-template-columns:1fr .94fr;gap:40px;align-items:center;margin-top:40px;padding-bottom:40px;border-bottom:1px solid var(--line)}
+  .ed-hl-img{position:relative;display:flex;justify-content:center;background:#f4f5f3}
+  .ed-hl-img img{display:block;width:48%;height:auto;transition:transform .5s ease}
+  .ed-hl:hover .ed-hl-img img{transform:scale(1.03)}
+  .ed-hl-txt{display:flex;flex-direction:column;align-items:flex-start;color:#111512}
+  .ed-hl-k{display:flex;align-items:center;gap:10px;font-size:13px;color:#555}
+  .ed-hl-k b,.ed-text h3 b{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#111512;color:#fff;font-size:12px;font-weight:500}
+  .ed-hl strong{margin-top:18px;font-size:32px;font-weight:500;line-height:1.38;letter-spacing:-.5px}
+  .ed-hl-d{margin-top:16px;font-size:14px;line-height:1.7;color:#666;word-break:keep-all}
+  .ed-hl-p{margin-top:18px;font-size:14px}
+  .ed-more{display:inline-flex;align-items:center;gap:10px;margin-top:24px;font-size:14px;font-weight:500}
+  .ed-more svg{width:17px;height:17px;transition:transform .25s}
+  .ed-more::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:#00d832}
+  .ed-hl:hover .ed-more svg{transform:translateX(5px)}
+  .ed-all{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:36px 0 28px;border-bottom:1px solid var(--line)}
+  .ed-all h2{display:flex;align-items:center;gap:8px;font-size:20px;font-weight:500;color:#111512}
+  .ed-all h2 small{font-size:15px;font-weight:400;color:#777}
+  .ed-all h2 svg{width:17px;height:17px;margin-left:8px;color:#00ba34}
+  .ed-all a{display:flex;align-items:center;gap:5px;font-size:12px;color:#666}
+  .ed-all a:hover{color:#111512}
+  .ed-all a svg{width:13px;height:13px}
+  .ed-tools{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+  .ed-view{display:flex;padding:3px;border-radius:8px;background:#f2f3f1}
+  .ed-view button{display:grid;place-items:center;width:38px;height:38px;border-radius:7px;color:#666}
+  .ed-view button svg{width:17px;height:17px}
+  .ed-view button[aria-pressed="true"]{background:#111512;color:#fff}
+  .ed-search{display:flex;align-items:center;width:320px;max-width:60%;border-bottom:1px solid #999}
+  .ed-search:focus-within{border-color:#00ba34}
+  .ed-search input{flex:1;min-width:0;padding:10px 0;border:0;background:transparent;font-size:14px;outline:0}
+  .ed-search button{display:grid;place-items:center;width:34px;height:34px}
+  .ed-search svg{width:18px;height:18px}
+  .ed-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 28px;padding:30px 0 56px;list-style:none}
+  .ed-grid a{position:relative;display:block;color:#111512}
+  .ed-poster{position:relative;display:block;overflow:hidden;aspect-ratio:4/5;background:#f2f3f1}
+  .ed-poster img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+  .ed-grid a:hover .ed-poster img{transform:scale(1.04)}
+  .ed-poster i{position:absolute;right:13px;bottom:13px;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#fff;color:#111512;transition:background .25s}
+  .ed-poster i svg{width:17px;height:17px}
+  .ed-grid a:hover .ed-poster i{background:#00d832}
+  .ed-info{display:flex;flex-direction:column;min-width:0;margin-top:16px}
+  .ed-meta{display:flex;align-items:center;gap:9px;font-size:12px}
+  .ed-meta b{font-weight:400;color:#777}
+  .ed-meta em{padding-left:9px;border-left:1px solid var(--line);font-style:normal;font-weight:500;color:#00922b}
+  .ed-info strong{margin-top:10px;font-size:16px;font-weight:500;line-height:1.6;word-break:keep-all}
+  .ed-grid a:hover strong{text-decoration:underline;text-underline-offset:4px}
+  .ed-date{margin-top:8px;font-size:12px;color:#666}
+  .ed-place{margin-top:6px;font-size:12px;color:#777;word-break:keep-all}
+  .ed-grid u{display:none;text-decoration:none}
+  .ed-grid.list{grid-template-columns:1fr;gap:0;padding-top:8px}
+  .ed-grid.list li{border-bottom:1px solid var(--line)}
+  .ed-grid.list a{display:flex;align-items:center;gap:22px;padding:18px 0}
+  .ed-grid.list .ed-poster{flex:none;width:98px}
+  .ed-grid.list .ed-poster i{display:none}
+  .ed-grid.list .ed-info{flex:1;margin:0}
+  .ed-grid.list u{display:grid;flex:none}
+  .ed-grid.list u svg{width:18px;height:18px}
+  .ed-empty{padding:0 0 72px;text-align:center;font-size:14px;color:#777}
+  .ed-back{display:inline-flex;align-items:center;gap:6px;padding:7px 15px;border:1px solid var(--line);border-radius:30px;background:#fff;font-size:13px;font-weight:500;color:#555;transition:.2s}
+  .ed-back svg{width:16px;height:16px}
+  .ed-back:hover{background:#65e200;border-color:#65e200;color:#111512}
+  .ed-detail{padding:34px 0 64px}
+  .ed-cat{margin-top:28px;font-size:12px;font-weight:500;color:#00922b}
+  .ed-detail h2{margin-top:14px;font-size:30px;font-weight:500;line-height:1.45;letter-spacing:-.4px;color:#111512;word-break:keep-all;outline:0}
+  .ed-facts{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:30px;padding:20px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .ed-facts div{display:grid;grid-template-columns:16px 1fr;gap:4px 10px;align-items:center}
+  .ed-facts svg{width:16px;height:16px;color:#00922b}
+  .ed-facts dt{font-size:12px;color:#777}
+  .ed-facts dd{grid-column:2;margin:0;font-size:14px;color:#111512;word-break:keep-all}
+  .ed-cols{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:56px;align-items:start;margin-top:34px;padding-bottom:40px;border-bottom:1px solid var(--line)}
+  .ed-cols figure{margin:0}
+  .ed-cols img{display:block;width:100%;height:auto}
+  .ed-cols figcaption{margin-top:12px;font-size:12px;color:#777}
+  .ed-text h3{display:flex;align-items:center;gap:12px;font-size:18px;font-weight:500;color:#111512}
+  .ed-text h4{margin-top:30px;font-size:16px;font-weight:500;color:#111512;word-break:keep-all}
+  .ed-text p,.ed-text li{font-size:14px;line-height:1.9;color:#333;word-break:keep-all;overflow-wrap:anywhere}
+  .ed-text p{margin-top:18px}
+  .ed-text ul{list-style:none;margin-top:18px;padding:0}
+  .ed-text li{position:relative;padding-left:18px}
+  .ed-text li + li{margin-top:10px}
+  .ed-sq > li::before{content:"";position:absolute;left:2px;top:10px;width:6px;height:6px;background:#111512}
+  .ed-dash > li::before{content:"-";position:absolute;left:2px;top:0}
+  .ed-text li ul{margin-top:6px}
+  .ed-text a:not([class]){text-decoration:underline;text-underline-offset:4px}
+  .ed-act{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:34px;padding-top:26px;background:radial-gradient(circle,rgba(128,128,128,.46) 1.250px,transparent 1.750px) 0 0/9px 5px repeat-x}
+  .ed-official{display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border-radius:6px;background:#111512;color:#fff;font-size:14px;font-weight:500}
+  .ed-official:hover{background:#2e322f}
+  .ed-official svg,.ed-tel svg{width:15px;height:15px}
+  .ed-tel{display:inline-flex;align-items:center;gap:7px;font-size:14px;color:#555}
+  .back-row.box{margin-top:22px}
+  .ed-ask{background:#f4f5f3;border-top:1px solid var(--line)}
+  .ed-ask .inner{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:24px;padding-bottom:24px}
+  .ed-ask p{font-size:14px;font-weight:500;color:#111512}
+  .ed-ask small{display:block;margin-bottom:4px;font-size:12px;font-weight:400;color:#777}
+  .ed-ask a{display:flex;align-items:center;gap:10px;font-size:21px;font-weight:500;color:#111512;white-space:nowrap}
+  .ed-ask a svg{width:17px;height:17px}
+  @media (max-width:860px){
+    .ed-hl{grid-template-columns:1fr;gap:24px}
+    .ed-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .ed-cols{grid-template-columns:1fr;gap:34px}
+    .ed-cols figure{max-width:480px}
+  }
+  @media (max-width:560px){
+    .ed{padding-top:40px}
+    .ed-tabs a{margin-right:26px;font-size:15px;padding:18px 0}
+    .ed-tools{flex-wrap:wrap;gap:12px}
+    .ed-aud{flex:0 0 100%;margin:0;gap:4px}
+    .ed-aud button{gap:3px;padding:6px 9px;font-size:12px}
+    .ed-aud button svg{width:14px;height:14px}
+    .ed-title h1{font-size:40px}
+    .ed-hl-img img{width:62%}
+    .ed-hl strong{font-size:26px}
+    .ed-grid{gap:28px 14px}
+    .ed-grid.list{gap:0}
+    .ed-grid.list a{gap:14px}
+    .ed-grid.list .ed-poster{width:76px}
+    .ed-info strong{font-size:14px}
+    .ed-search{max-width:none;width:100%}
+    .ed-detail h2{font-size:22px}
+    .ed-facts{grid-template-columns:1fr}
+    .ed-ask .inner{flex-direction:column;align-items:flex-start}
+  }
+
+  /* ---------- 공지사항 페이지 ---------- */
+  .cn-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .nt-tools{display:flex;align-items:center;gap:16px;margin-left:auto;padding-bottom:10px}
+  .nt-tools .ed-crumb{margin:0;padding:0}
+  .nt-print{display:inline-flex;align-items:center;gap:7px;height:30px;padding:0 16px;border:1px solid var(--line);border-radius:30px;background:#fff;font-size:12px;color:#333;transition:border-color .2s}
+  .nt-print svg{width:15px;height:15px}
+  .nt-print:hover{border-color:#111512}
+  .nt-dhead dl .pr{align-items:center}
+  .nt-search{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:48px;padding:22px 24px;border-radius:30px;background:#f4f5f3}
+  .nt-date input,.nt-sel select,.nt-q input{height:44px;border:1px solid #cbcbcb;border-radius:30px;background:#fff;font:inherit;font-size:14px;color:#111512;outline:none;transition:border-color .2s}
+  .nt-date input{width:160px;padding:0 16px}
+  .nt-tilde{font-size:14px;color:#777}
+  .nt-sel{position:relative;flex:none;width:130px}
+  .nt-sel select{width:100%;padding:0 38px 0 18px;-webkit-appearance:none;appearance:none;cursor:pointer}
+  .nt-sel svg{position:absolute;right:14px;top:14px;width:16px;height:16px;color:#555;pointer-events:none}
+  .nt-q{position:relative;flex:1;min-width:220px}
+  .nt-q svg{position:absolute;left:16px;top:13px;width:18px;height:18px;color:#777;pointer-events:none}
+  .nt-q input{width:100%;padding:0 18px 0 44px}
+  .nt-date input:focus,.nt-sel select:focus,.nt-q input:focus{border-color:#3fb34f}
+  .nt-search button{flex:none;height:44px;padding:0 28px;border-radius:30px;background:#111512;color:#fff;font-size:14px;font-weight:500;transition:background .2s}
+  .nt-search button:hover{background:#008a28}
+  .nt-count{margin-top:34px;font-size:13px;color:#777}
+  .nt-count b{font-weight:500;color:#111512}
+  .nt-table{margin-top:14px;border-top:2px solid #00d832}
+  .nt-th,.nt-table li a{display:grid;grid-template-columns:90px 1fr 70px 130px 110px 80px;align-items:center;gap:12px;padding:0 14px}
+  .nt-th{height:48px;background:#f7fef9;border-bottom:1px solid var(--line);font-size:12px;color:#666;text-align:center}
+  .nt-th span:nth-child(2){text-align:left}
+  .nt-table ul{list-style:none}
+  .nt-table li{border-bottom:1px solid var(--line)}
+  .nt-table li.fix{background:#f7fef9}
+  .nt-table li[hidden]{display:none}
+  .nt-table li a{min-height:62px;font-size:13px;color:#555;text-align:center;transition:background .2s}
+  .nt-table li a:hover{background:#f4f5f3}
+  .nt-table li.fix a:hover{background:#eefbf1}
+  .nt-ti{text-align:left;font-size:15px;color:#111512;word-break:keep-all;line-height:1.5}
+  .nt-table li a:hover .nt-ti{text-decoration:underline;text-underline-offset:3px}
+  .nt-vw{text-align:right}
+  .nt-pill{display:inline-block;padding:4px 12px;border-radius:30px;background:var(--mi-neon);border:1px solid #111512;font-family:'Busan MoCA',sans-serif;font-size:11px;font-weight:500;letter-spacing:.3px;color:#111512}
+  .nt-clip{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#eceee9;color:#444}
+  .nt-clip svg{width:15px;height:15px}
+  .nt-none{color:#bbb}
+  .nt-empty{padding:60px 0;text-align:center;font-size:14px;color:#777}
+  .page.nt.gr .inner{padding-bottom:64px}
+  .nt-contact{display:flex;align-items:center;gap:16px;margin-top:56px;padding:22px 0;border-top:1px solid var(--line);font-size:13px}
+  .nt-contact span{color:var(--green-dark);font-family:'Busan MoCA',sans-serif;font-size:12px}
+  .nt-contact b{font-weight:500;color:#111512}
+  .nt-contact a{display:inline-flex;align-items:center;gap:6px;margin-left:auto;font-size:15px;font-weight:500;color:#111512}
+  .nt-contact a svg{width:16px;height:16px;color:#3fb34f}
+  .nt-detail{margin-top:0}
+  .nt-detail .back-row{margin:22px 0 22px}
+  .nt-detail .back-row.box{margin:22px 0 34px}
+  .nt-dhead{padding:34px 40px 28px;border-top:2px solid #00d832;background:#f7fef9}
+  .nt-dmeta{display:flex;align-items:center;gap:12px;font-size:12px;color:#777}
+  .nt-no2{font-family:'Busan MoCA',sans-serif;font-size:12px;font-weight:500;color:#111512}
+  .nt-dhead h2{margin-top:14px;font-size:30px;font-weight:500;line-height:1.45;letter-spacing:-.5px;color:#111512;word-break:keep-all;outline:none}
+  .nt-dhead dl{display:flex;flex-wrap:wrap;gap:8px 36px;margin-top:26px;padding-top:20px;border-top:1px dashed #d2d4cf;font-size:13px}
+  .nt-dhead dl div{display:flex;gap:10px}
+  .nt-dhead dl .r{margin-left:auto}
+  .nt-dhead dt{font-weight:500;color:#111512}
+  .nt-dhead dd{color:#666}
+  .nt-dhead dd a{display:inline-flex;align-items:center;gap:5px;color:#666}
+  .nt-dhead dd svg{width:13px;height:13px;color:#3fb34f}
+  .nt-files{padding:26px 40px 8px}
+  .nt-files h3{font-size:13px;font-weight:500;color:#111512}
+  .nt-files ul{margin-top:12px;list-style:none}
+  .nt-files li{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:8px;padding:14px 20px;border:1px solid var(--line);border-radius:14px;background:#fff}
+  .nt-files b{display:block;font-size:14px;font-weight:500;color:#111512;word-break:break-all}
+  .nt-files span{display:block;margin-top:3px;font-size:12px;color:#777}
+  .nt-acts{display:flex;gap:8px;flex:none}
+  .nt-files .nt-acts{display:flex;margin-top:0}
+  .nt-dl{display:inline-flex;align-items:center;gap:7px;flex:none;height:36px;padding:0 18px;background:#fff;border:1px solid var(--line);border-radius:30px;font-size:12px;font-weight:500;color:#888;transition:.2s}
+  .nt-dl svg{width:14px;height:14px}
+  .nt-dl:hover{border-color:var(--ink);color:var(--ink)}
+  .nt-body{padding:34px 40px 40px;border-bottom:1px solid var(--line);font-size:15px;line-height:1.9;color:#222;word-break:keep-all}
+  .nt-body p{max-width:760px;margin-top:10px}
+  .nt-body p:first-child{margin-top:0}
+  .nt-body .nt-li{padding-left:16px}
+  .nt-body .nt-li2{padding-left:16px;color:#333}
+  .nt-body .nt-h{margin-top:22px;font-weight:500;color:#111512}
+  .nt-body .nt-note{display:block;margin-top:14px;padding:12px 18px;border-radius:12px;background:#f4f5f3;font-size:14px;color:#444}
+  .nt-body .nt-go a{display:inline-flex;align-items:center;gap:8px;padding:8px 18px;border:1px solid var(--line);border-radius:30px;font-size:13px;font-weight:500;color:#111512;transition:border-color .2s}
+  .nt-body .nt-go a:hover{border-color:#111512}
+  .nt-pn{list-style:none}
+  .nt-pn li{display:flex;align-items:center;gap:22px;padding:17px 14px;border-bottom:1px solid var(--line);font-size:14px}
+  .nt-pn li span{display:inline-flex;align-items:center;gap:4px;flex:none;width:76px;font-size:12px;color:#777}
+  .nt-pn li span svg{width:14px;height:14px}
+  .nt-pn a{font-weight:500;color:#111512;word-break:keep-all}
+  .nt-pn a:hover{text-decoration:underline;text-underline-offset:3px}
+  .nt-pn em{font-style:normal;color:#999}
+  @media (max-width:900px){
+    .nt-th{display:none}
+    .nt-table li a{grid-template-columns:auto 1fr auto;grid-template-areas:"no ti at" "no de da";gap:4px 12px;padding:14px 8px;text-align:left}
+    .nt-no{grid-area:no;min-width:44px;text-align:center}
+    .nt-ti{grid-area:ti}
+    .nt-at{grid-area:at}
+    .nt-de{grid-area:de;font-size:12px;color:#777}
+    .nt-da{grid-area:da;font-size:12px;color:#777;text-align:right}
+    .nt-vw{display:none}
+  }
+  @media (max-width:560px){
+    .nt-tools{flex-wrap:wrap;gap:8px;padding-bottom:4px}
+    .nt-search{margin-top:32px;padding:16px;border-radius:24px}
+    .nt-date{flex:1 1 calc(50% - 14px)}
+    .nt-date input{width:100%}
+    .nt-sel{width:100%;flex:1 1 100%}
+    .nt-q{flex:1 1 100%}
+    .nt-search button{flex:1 1 100%}
+    .nt-table li a{grid-template-columns:1fr auto;grid-template-areas:"no no" "ti at" "de da"}
+    .nt-no{text-align:left}
+    .nt-dhead{padding:24px 20px 20px}
+    .nt-dhead h2{font-size:22px}
+    .nt-dhead dl .r{margin-left:0}
+    .nt-files{padding:20px 0 4px}
+    .nt-files li{flex-direction:column;align-items:flex-start}
+    .nt-acts{flex-wrap:wrap}
+    .nt-body{padding:26px 4px 32px;font-size:14px}
+    .nt-pn li{flex-direction:column;align-items:flex-start;gap:4px}
+    .nt-contact{flex-wrap:wrap}
+    .nt-contact a{margin-left:0}
+  }
+  @media print{ .nt-search,.nt-pn,.back-row,.nt-print,.nt-dl{display:none !important} }
+
+  /* ===== 인사말 ===== */
+  /* 하위 메뉴: 전시 페이지 .tabs 와 같은 모양(점선 + 선택 메뉴 아래 초록 점) */
+  .tabs.gr-tabs{top:0}
+  .gr-scroll{overflow-x:auto;margin-bottom:-6px;padding-bottom:6px;scrollbar-width:none}
+  .gr-scroll::-webkit-scrollbar{display:none}
+  .gr-scroll ul{width:max-content;min-width:100%;list-style:none;white-space:nowrap}
+  .gr-tabs button[aria-disabled="true"],.gr-tabs button[aria-disabled="true"]:hover{color:#999;cursor:default}
+  html[data-mode] .gr-tabs button[aria-disabled="true"]:hover{color:var(--muted)}
+  .gr-act{position:absolute;right:0;top:calc(50% - 4px);display:flex;align-items:center;gap:8px;transform:translateY(-50%)}
+  .tabs .gr-act button{margin:0;padding:0}
+  .tabs .gr-act button::after{content:none}
+  .gr-view{display:inline-flex;align-items:center;gap:6px;margin-right:6px;font-size:12px;color:#777}
+  .gr-view svg{width:15px;height:15px}
+  .gr-view b{font-weight:500;color:#111512}
+  .gr-act button{display:grid;place-items:center;width:36px;height:36px;border:1px solid var(--line);border-radius:50%;background:#fff;color:#111512;cursor:pointer;transition:background .25s,border-color .25s}
+  .gr-act button:hover{border-color:var(--mi-fresh);background:var(--mi-fresh)}
+  .gr-act button svg{width:16px;height:16px}
+  .gr-toast{position:absolute;right:0;top:100%;z-index:5;margin-top:10px;padding:7px 14px;border-radius:30px;background:#111512;font-size:12px;color:#fff;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .25s}
+  .gr-toast.on{opacity:1}
+
+  .gr-hero{margin:30px 0 0;overflow:hidden;border-radius:22px;background:#111512}
+  .gr-pic{position:relative;overflow:hidden}
+  .gr-pic img{display:block;width:100%;height:auto;animation:grZoom 1.6s cubic-bezier(.2,.7,.2,1) both}
+  @keyframes grZoom{from{transform:scale(1.07)}to{transform:none}}
+  .gr-pic::after{content:'';position:absolute;inset:50% 0 0;background:linear-gradient(transparent,rgba(10,16,10,.68))}
+  .gr-agenda{position:absolute;z-index:1;left:36px;right:20px;bottom:26px;color:#fff}
+  .gr-agenda span{display:block;margin-bottom:4px;font-family:'Busan MoCA',sans-serif;font-size:13px;color:var(--mi-neon)}
+  .gr-agenda strong{display:flex;flex-wrap:wrap;align-items:center;gap:0 14px;font-size:36px;font-weight:500;line-height:1.4}
+  .gr-agenda i{width:10px;height:10px;border-radius:50%;background:var(--mi-fresh)}
+  .gr-hero figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;padding:14px 36px 15px;font-size:12px;color:#d5d8d2}
+
+  .gr-facts{display:grid;grid-template-columns:repeat(4,1fr);margin:0;border-bottom:1px solid var(--line)}
+  .gr-facts>div{padding:30px 20px 28px 22px;border-left:1px solid var(--line)}
+  .gr-facts>div:first-child{border-left:0;padding-left:0}
+  .gr-facts dt{display:flex;align-items:center;gap:7px;font-size:12px;color:#666}
+  .gr-facts dt::before{content:'';width:7px;height:7px;border-radius:50%;background:#00d832}
+  .gr-facts dd{margin:8px 0 0;font-family:'Busan MoCA',sans-serif;font-size:32px;font-weight:500;line-height:1.2;color:#111512;white-space:nowrap}
+  .gr-facts dd em{margin-left:2px;font-size:.7em;font-style:normal}
+  .gr-facts dd.s{margin-top:6px;font-family:inherit;font-size:12px;font-weight:400;color:#777;white-space:normal;word-break:keep-all}
+
+  .gr-body{display:grid;grid-template-columns:minmax(0,350px) minmax(0,1fr);gap:56px;margin-top:80px;word-break:keep-all}
+  .gr-lead{position:sticky;top:130px;align-self:start}
+  .gr-lead>span,.gr-vh span{font-family:'Busan MoCA',sans-serif;font-size:13px;color:var(--green-dark)}
+  .gr-lead h2{margin-top:12px;font-size:30px;font-weight:500;line-height:1.45;color:#111512}
+  .gr-lead p{margin-top:22px;padding-top:22px;border-top:3px dotted #d2d4cf;font-size:14px;line-height:1.8;color:#777}
+  .gr-part{display:grid;grid-template-columns:180px minmax(0,1fr);gap:28px;padding:36px 0 40px;border-top:1px solid var(--line)}
+  .gr-part:first-child{border-top-color:#111512}
+  .gr-no b{display:block;font-family:'Busan MoCA',sans-serif;font-size:30px;font-weight:500;line-height:1;color:#b9bdb6;transition:color .4s}
+  .gr-part:hover header b{color:#00a82a}
+  .gr-part h3{margin-top:14px;font-size:16px;font-weight:500;color:#111512}
+  .gr-no span{display:block;margin-top:4px;font-family:'Busan MoCA',sans-serif;font-size:12px;color:#888}
+  .gr-part p{font-size:15px;line-height:2;color:#222}
+  .gr-part p+p{margin-top:18px}
+
+  .gr-values{margin-top:70px;padding:44px 40px 40px;border-radius:24px;background:#f3f4f0;word-break:keep-all}
+  .gr-vh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:8px 20px}
+  .gr-values h2{margin-top:6px;font-size:28px;font-weight:500;color:#111512}
+  .gr-vh p{font-size:12px;color:#777}
+  .gr-values ul{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px;list-style:none}
+  .gr-values li{padding:24px 24px 28px;border:1px solid var(--line);border-radius:18px;background:#fff;transition:transform .3s,border-color .3s}
+  .gr-values li:hover{transform:translateY(-4px);border-color:#00d832}
+  .gr-values li>div{display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .gr-values li i{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:#111512;font-family:'Busan MoCA',sans-serif;font-size:22px;font-style:normal;font-weight:500;color:#fff;transition:background .3s,color .3s}
+  .gr-values li:hover i{background:var(--mi-fresh);color:#111512}
+  .gr-values li span{font-family:'Busan MoCA',sans-serif;font-size:12px;color:var(--green-dark)}
+  .gr-values li h3{margin-top:26px;font-size:19px;font-weight:500;color:#111512}
+  .gr-values li p{margin-top:8px;font-size:13px;line-height:1.8;color:#666}
+
+  .gr-invite{position:relative;margin-top:24px;padding:60px 24px 52px;overflow:hidden;border-radius:24px;background:#111512;text-align:center;color:#fff;word-break:keep-all}
+  .gr-dots{display:flex;justify-content:center;align-items:center;height:30px}
+  .gr-dots i{width:20px;height:20px;border-radius:50%;background:var(--mi-fresh)}
+  .gr-dots i:nth-child(2){margin-left:22px;background:var(--mi-neon);transform:translateY(-8px)}
+  .gr-dots i:nth-child(3){margin-left:-5px;background:#00d832;transform:translateY(0)}
+  .gr-dots i:nth-child(4){margin-left:-5px;background:var(--mi-leaf);transform:translateY(8px)}
+  .gr-dots i:nth-child(5){margin-left:-7px;background:var(--mi-mint);transform:translateY(1px)}
+  .gr-invite p{margin-top:24px;font-size:28px;font-weight:500;line-height:1.55}
+  .gr-invite>span{display:block;margin-top:12px;font-family:'Busan MoCA',sans-serif;font-size:13px;color:#9aa096}
+  .gr-go{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:30px}
+  .gr-go a{display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 24px;border:1px solid rgba(255,255,255,.4);border-radius:30px;font-size:14px;font-weight:500;color:#fff;transition:background .25s,border-color .25s,color .25s}
+  .gr-go a:first-child{border-color:var(--mi-fresh);background:var(--mi-fresh);color:#111512}
+  .gr-go a:hover{border-color:var(--mi-neon);background:var(--mi-neon);color:#111512}
+  .gr-go svg{width:16px;height:16px}
+
+  .gr-rv.wait{opacity:0;translate:0 22px}
+  .gr-rv.show{animation:grUp .7s ease both}
+  @keyframes grUp{from{opacity:0;translate:0 22px}to{opacity:1;translate:0 0}}
+
+  @media (min-width:901px) and (max-width:1500px){ .gr-hero,.gr-facts,.gr-body,.gr-values,.gr-invite,.gr .nt-contact{margin-right:72px} .gr-act{right:72px} }
+  @media (max-width:1100px){
+    .gr-body{grid-template-columns:1fr;gap:34px;margin-top:60px}
+    .gr-lead{position:static}
+    .gr-values ul{grid-template-columns:1fr}
+  }
+  @media (max-width:760px){
+    .gr-act{position:static;justify-content:flex-end;transform:none}
+    .gr-tabs{display:flex;flex-direction:column-reverse}
+    .gr-facts{grid-template-columns:repeat(2,1fr)}
+    .gr-facts>div{padding:20px 0 20px 18px}
+    .gr-facts>div:nth-child(odd){border-left:0;padding-left:0}
+    .gr-facts>div:nth-child(n+3){border-top:1px solid var(--line)}
+    .gr-facts dd{font-size:25px}
+    .gr-part{grid-template-columns:1fr;gap:18px;padding:28px 0 30px}
+  }
+  @media (max-width:560px){
+    .gr-hero{margin-top:18px;border-radius:16px}
+    .gr-pic img{height:260px;object-fit:cover;object-position:62% 50%}
+    .gr-agenda{left:18px;bottom:16px}
+    .gr-agenda span{font-size:11px}
+    .gr-agenda strong{gap:0 9px;font-size:24px}
+    .gr-agenda i{width:7px;height:7px}
+    .gr-hero figcaption{padding:12px 18px;font-size:11px}
+    .gr-body{margin-top:44px}
+    .gr-lead h2{font-size:24px}
+    .gr-part p{font-size:14px;line-height:1.9}
+    .gr-values{margin-top:44px;padding:30px 18px 20px;border-radius:18px}
+    .gr-values h2{font-size:23px}
+    .gr-invite{padding:44px 18px 38px;border-radius:18px}
+    .gr-invite p{font-size:21px}
+  }
+  @media (prefers-reduced-motion:reduce){ .gr-pic img,.gr-rv.show{animation:none} }
+  @media print{
+    .gr-tabs,.gr-go,.gr-dots{display:none !important}
+    .gr-rv.wait{opacity:1;translate:none}
+    .gr-invite,.gr-hero{background:#fff;color:#111512}
+    .gr-hero figcaption{color:#555}
+    .gr-body{grid-template-columns:1fr}
+    .gr-lead{position:static}
+  }
+
+  /* ===== 층별안내 ===== */
+  .fl-all{word-break:keep-all}
+  .fl ul{list-style:none}
+  .fl button{font-family:inherit;cursor:pointer}
+  .fl .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+  .fl-finder{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:24px 48px;margin-top:30px;padding:32px 36px;border-radius:30px;background:#f4f5f3;color:#111512}
+  .fl-fl span{font-family:'Busan MoCA',sans-serif;font-size:13px;color:var(--green-dark)}
+  .fl-fl h2{margin-top:6px;font-size:28px;font-weight:500}
+  .fl-fl p{margin-top:10px;font-size:13px;line-height:1.8;color:#666}
+  #flForm{display:flex;gap:10px}
+  .fl-q{position:relative;flex:1;min-width:0}
+  .fl-q svg{position:absolute;left:18px;top:50%;width:18px;height:18px;transform:translateY(-50%);color:#777;pointer-events:none}
+  #flQ{width:100%;height:48px;margin:0;padding:0 18px 0 46px;border:1px solid #cbcbcb;border-radius:30px;outline:0;background:#fff;font-family:inherit;font-size:14px;color:#111512;transition:border-color .2s}
+  #flQ::placeholder{color:#858c88}
+  #flQ:focus{border-color:#3fb34f}
+  #flForm button{flex:none;height:48px;padding:0 28px;border:0;border-radius:30px;background:#111512;font-size:14px;font-weight:500;color:#fff;transition:background .2s}
+  #flForm button:hover{background:#008a28}
+  .fl-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .fl-chips button{height:34px;padding:0 15px;border:1px solid #cbcbcb;border-radius:30px;background:#fff;font-size:12px;color:#333;transition:background .25s,border-color .25s,color .25s}
+  .fl-chips button:hover{border-color:#111512;background:#111512;color:#fff}
+  .fl-result{display:flex;flex-wrap:wrap;gap:10px}
+  .fl-result:not(:empty){margin-top:20px;padding-top:20px;border-top:3px dotted #d2d4cf}
+  .fl-result button{display:flex;align-items:center;gap:12px;padding:9px 18px 9px 9px;border:1px solid #cbcbcb;border-radius:40px;background:#fff;text-align:left;color:#111512;animation:flUp .45s ease both;transition:background .25s,border-color .25s}
+  .fl-result button b{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#111512;font-family:'Busan MoCA',sans-serif;font-size:13px;font-weight:500;color:#fff}
+  .fl-result button span{display:block;font-size:14px;font-weight:500}
+  .fl-result button em{display:block;font-size:11px;font-style:normal;font-weight:400;color:#666}
+  .fl-result button.on{border-color:#00a82a;background:#dcffb9}
+  .fl-result p{font-size:13px;color:#555}
+
+  .fl-main{display:grid;grid-template-columns:minmax(0,270px) minmax(0,1fr);gap:24px;margin-top:24px;scroll-margin-top:90px}
+  .fl-side{position:sticky;top:96px;align-self:start;padding:22px 20px 20px;border-radius:24px;background:#f4f4f2}
+  .fl-side>p{display:flex;justify-content:space-between;padding-bottom:14px;border-bottom:3px dotted #d2d4cf;font-size:14px;color:#111512}
+  .fl-side>p b{font-weight:500}
+  .fl-side>p span{font-family:'Busan MoCA',sans-serif;font-size:12px;color:#888}
+  .fl-side svg{display:block;width:100%;height:auto;margin-top:12px;overflow:visible}
+  .fl-side small{display:block;margin-top:14px;font-size:12px;text-align:center;color:#888}
+  .fl-tw{cursor:pointer;outline:0}
+  .fl-tw .in{transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+  .fl-tw .plate{fill:rgba(255,255,255,.93);stroke:#c9d1ce;stroke-width:4;transition:fill .3s,stroke .3s}
+  .fl-tw .edge{fill:#e7e8e6;transition:fill .3s}
+  .fl-tw image{opacity:.55;pointer-events:none}
+  .fl-tw text{font-family:'Busan MoCA',sans-serif;font-size:112px;font-weight:500;fill:#858c88}
+  .fl-tw circle{fill:transparent}
+  .fl-tw:hover .in,.fl-tw:focus-visible .in{transform:translateX(50px)}
+  .fl-tw:hover .plate,.fl-tw:focus-visible .plate{stroke:#00d832}
+  .fl-tw.on .in{transform:translateX(70px)}
+  .fl-tw.on .plate{fill:#dcffb9;stroke:#00d832;stroke-width:7}
+  .fl-tw.on .edge{fill:#65e200}
+  .fl-tw.on image{opacity:.9}
+  .fl-tw.on text{fill:#111512}
+  .fl-tw.on circle{fill:#00d832}
+
+  .fl-view{min-width:0}
+  .fl-zoom svg{width:15px;height:15px}
+  @media (min-width:1101px){
+    .fl-main.zoom .fl-side{position:static;display:flex;align-items:center;height:42px;padding:0 22px;border-radius:30px}
+    .fl-main.zoom .fl-side>p{flex:1;align-items:center;margin:0;padding:0;border:0}
+    .fl-main.zoom .fl-side>svg,.fl-main.zoom .fl-side>small{display:none}
+    .fl-main.zoom .fl-floor{margin-left:-294px}
+    .fl-main.zoom .fl-canvas{max-width:none}
+  }
+  @media (max-width:1100px){ .fl-mode .fl-zoom{display:none} }
+  @media (min-width:1101px) and (max-width:1260px){
+    .fl-bar{gap:10px}
+    .fl-tabs,.fl-mode{gap:4px}
+    .fl-tabs button,.fl-mode button{gap:5px;padding:0 11px}
+  }
+  .fl-bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 20px}
+  .fl-tabs,.fl-mode{display:flex;flex-wrap:wrap;gap:6px}
+  .fl-tabs button,.fl-mode button{display:inline-flex;align-items:center;gap:7px;height:42px;padding:0 17px;border:1px solid var(--line);border-radius:30px;background:#fff;font-size:13px;color:#555;transition:background .25s,border-color .25s,color .25s}
+  .fl-tabs b{font-family:'Busan MoCA',sans-serif;font-size:14px;font-weight:500;color:#111512}
+  .fl-tabs button:hover,.fl-mode button:hover{border-color:#111512}
+  .fl-tabs button[aria-pressed="true"],.fl-mode button[aria-pressed="true"]{border-color:#111512;background:#111512;color:#fff}
+  .fl-tabs button[aria-pressed="true"] b{color:var(--mi-fresh)}
+
+  .fl-floor{margin-top:16px;border:1px solid var(--line);border-radius:24px;background:#fff}
+  .fl-floor[hidden]{display:none}
+  .fl-fh{display:flex;align-items:center;gap:26px;padding:30px 34px 0;animation:flUp .5s ease both}
+  .fl-fh>b{display:flex;align-items:flex-end;gap:6px;font-family:'Busan MoCA',sans-serif;font-size:76px;font-weight:500;line-height:.9;color:#111512}
+  .fl-fh>b i{width:13px;height:13px;margin-bottom:3px;border-radius:50%;background:#00d832}
+  .fl-fh span{font-family:'Busan MoCA',sans-serif;font-size:13px;color:var(--green-dark)}
+  .fl-fh h2{margin-top:2px;font-size:23px;font-weight:500;color:#111512}
+  .fl-fh p{margin-top:4px;font-size:13px;line-height:1.7;color:#666}
+
+  .fl-stage{padding:6px 20px 0}
+  .fl-canvas{position:relative;max-width:900px;margin:0 auto;animation:flStage .7s cubic-bezier(.2,.8,.2,1) both}
+  .fl-canvas[hidden]{display:none}
+  .fl-canvas[data-view="flat"]{max-width:820px;padding:6px 0 10px}
+  .fl-canvas svg{display:block;width:100%;height:auto;overflow:visible}
+  .fl-canvas .plate{fill:#fff;stroke:#a7afac;stroke-width:3}
+  .fl-canvas .edge{fill:#c9d1ce}
+  .fl-canvas .edge.r{fill:#a7afac}
+  .fl-canvas image{pointer-events:none}
+  .fl-zone{cursor:pointer}
+  .fl-zone .top{fill:rgba(0,216,50,.15);stroke:rgba(0,168,42,.55);stroke-width:3;transition:fill .25s,stroke .25s}
+  .fl-zone .flw{fill:rgba(57,176,52,.22);transition:fill .25s}
+  .fl-zone.c1{--zc:63,167,55}
+  .fl-zone.c2{--zc:80,179,63}
+  .fl-zone.c3{--zc:128,166,61}
+  .fl-zone.c4{--zc:117,187,47}
+  .fl-zone.c5{--zc:175,215,168;--za:.42}
+  .fl-zone.room .top{fill:rgba(var(--zc),var(--za,.22));stroke:rgba(var(--zc),.6)}
+  .fl-zone.room .flw{fill:rgba(var(--zc),.3)}
+  .fl-zone.staff{cursor:default}
+  .fl-zone.staff .top{fill:rgba(133,140,136,.1);stroke:rgba(133,140,136,.35)}
+  .fl-zone.staff .flw{fill:rgba(133,140,136,.14)}
+  .fl-zone.wc .top{fill:rgba(0,116,255,.1);stroke:rgba(0,116,255,.4)}
+  .fl-zone.wc .flw{fill:rgba(0,116,255,.16)}
+  .fl-zone.on .top{fill:rgba(101,226,0,.55);stroke:#00a82a;stroke-width:6}
+  .fl-zone.on .flw{fill:rgba(0,168,42,.6)}
+  .fl-zone.on{animation:flLift 1.4s ease-in-out 3}
+  @keyframes flLift{50%{transform:translateY(-14px)}}
+
+  .fl-pin{position:absolute;z-index:2;display:flex;align-items:center;margin:0;padding:0;border:0;background:none;transform:translate(-14px,-36px)}
+  .fl-pin::after{content:'';position:absolute;left:13px;top:28px;width:2px;height:9px;background:#111512}
+  .fl-pin>b{display:grid;place-items:center;flex:none;width:28px;height:28px;border:2px solid #fff;border-radius:50%;background:#111512;box-shadow:0 3px 10px rgba(15,22,18,.25);font-family:'Busan MoCA',sans-serif;font-size:13px;font-weight:500;color:#fff;transition:background .25s,color .25s,transform .25s}
+  .fl-pin>span{position:absolute;left:32px;padding:3px 9px;border-radius:20px;background:rgba(255,255,255,.94);box-shadow:0 2px 8px rgba(15,22,18,.12);font-size:12px;font-weight:500;color:#111512;white-space:nowrap}
+  .fl-pin.l>span{left:auto;right:calc(100% + 4px)}
+  .fl-pin.t>span{left:50%;bottom:calc(100% + 4px);transform:translateX(-50%)}
+  .fl-pin:hover,.fl-pin:focus-visible,.fl-pin.on{z-index:6}
+  .fl-pin:hover>b,.fl-pin.on>b{background:var(--mi-fresh);color:#111512;transform:scale(1.18)}
+  .fl-pin>span.fl-pop{position:absolute;left:14px;right:auto;bottom:44px;width:380px;padding:10px 10px 12px;border-radius:10px;background:#fff;box-shadow:0 18px 44px rgba(15,22,18,.26);white-space:normal;opacity:0;visibility:hidden;transform:translate(-50%,8px);transition:opacity .25s,transform .25s,visibility .25s;pointer-events:none}
+  .fl-pin>span.fl-pop.down{top:40px;bottom:auto}
+  .fl-pop img{display:block;width:100%;height:232px;border-radius:5px;object-fit:cover}
+  .fl-pop img[src$="room1.webp"]{object-position:50% 70%}
+  .fl-pop img[src$="lab1.webp"]{object-position:50% 0}
+  .fl-pop em{display:block;margin-top:10px;font-size:13px;font-style:normal;line-height:1.5;color:#444;white-space:normal}
+  .fl-pin:hover .fl-pop,.fl-pin:focus-visible .fl-pop{opacity:1;visibility:visible;transform:translate(-50%,0)}
+
+  .fl-canvas[data-view="flat"] .fl-pin{transform:translate(-10px,-16px)}
+  .fl-canvas[data-view="flat"] .fl-pin>span:not(.fl-pop),.fl-canvas[data-view="flat"] .fl-pin::after{display:none}
+  .fl-pin.wc>b,.fl-list button.wc b{background:#0074ff}
+  .fl-pin.wc::after{background:#0074ff}
+  .fl-pin.wc:hover>b,.fl-pin.wc.on>b,.fl-list button.wc:hover b,.fl-list button.wc.on b{background:var(--mi-fresh);color:#111512}
+  .fl-pin.gal>b,.fl-list button.gal b{background:#00a82a}
+  .fl-pin.gal::after{background:#00a82a}
+  .fl-pin.gal:hover>b,.fl-pin.gal.on>b,.fl-list button.gal:hover b,.fl-list button.gal.on b{background:var(--mi-fresh);color:#111512}
+  .fl-zone.gate{opacity:0;pointer-events:none;transition:opacity .25s}
+  .fl-zone.gate.on{opacity:1}
+  .fl-tag{position:absolute;z-index:7;padding:4px 12px;border-radius:20px;background:#00a82a;box-shadow:0 3px 10px rgba(15,22,18,.25);font-size:12px;font-weight:500;color:#fff;white-space:nowrap;opacity:0;visibility:hidden;transform:translate(-50%,calc(-100% - 10px));transition:opacity .25s,visibility .25s;pointer-events:none}
+  .fl-tag::after{content:'';position:absolute;left:50%;top:100%;width:2px;height:8px;margin-left:-1px;background:#00a82a}
+  .fl-tag.on{opacity:1;visibility:visible}
+  .fl-list b svg{width:17px;height:17px;color:inherit}
+  /* 정문·후문을 보여 줄 때는 번호를 흐리게 해서 가려지지 않게 */
+  .fl-canvas .fl-pin{transition:opacity .25s}
+  .fl-canvas:has(.fl-tag.on) .fl-pin{opacity:.15}
+  .fl-fac{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;padding:12px 24px 18px;font-size:12px;color:#777}
+  .fl-fac>*{display:inline-flex;align-items:center;gap:6px}
+  .fl-fac i{width:8px;height:8px;border-radius:50%;background:#c9d1ce}
+  .fl-fac .fl-wc{margin:0;padding:0;border:0;background:none;font-size:12px;color:#444;text-decoration:underline;text-underline-offset:3px}
+  .fl-fac .fl-wc i{background:#0074ff}
+  .fl-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:20px;border-top:1px solid var(--line);border-radius:0 0 23px 23px;background:#f9faf7}
+  .fl-list button{display:flex;align-items:center;gap:10px;width:100%;height:100%;margin:0;padding:14px 12px;border:1px solid var(--line);border-radius:16px;background:#fff;text-align:left;transition:border-color .25s,transform .25s}
+  .fl-list button:hover,.fl-list button.on{border-color:#00d832;transform:translateY(-2px)}
+  .fl-list b{display:grid;place-items:center;flex:none;width:32px;height:32px;border-radius:50%;background:#111512;font-family:'Busan MoCA',sans-serif;font-size:13px;font-weight:500;color:#fff;transition:background .25s,color .25s}
+  .fl-list button:hover b,.fl-list button.on b{background:var(--mi-fresh);color:#111512}
+  .fl-list span{flex:1;min-width:0;word-break:keep-all}
+  .fl-list strong{display:block;font-size:14px;font-weight:500;color:#111512}
+  .fl-list em{display:block;margin-top:2px;font-size:12px;font-style:normal;color:#777}
+  .fl-list svg{flex:none;width:15px;height:15px;color:#a7afac}
+  .fl-hint{margin-top:12px;font-size:12px;text-align:right;color:#888}
+
+  .fl-ov{margin-top:70px}
+  .fl-ov>ul{margin-top:20px;border-top:1px solid #111512}
+  .fl-ov>ul>li{display:grid;grid-template-columns:200px minmax(0,1fr);align-items:center;gap:12px 24px;padding:18px 0;border-bottom:1px solid var(--line)}
+  .fl-ov-f{display:flex;align-items:baseline;gap:12px;margin:0;padding:0;border:0;background:none;text-align:left}
+  .fl-ov-f b{min-width:44px;font-family:'Busan MoCA',sans-serif;font-size:28px;font-weight:500;color:#111512;transition:color .25s}
+  .fl-ov-f:hover b{color:#00a82a}
+  .fl-ov-f span{font-size:12px;color:#777}
+  .fl-ov li ul{display:flex;flex-wrap:wrap;gap:8px}
+  .fl-ov li li button{height:36px;margin:0;padding:0 16px;border:1px solid var(--line);border-radius:30px;background:#fff;font-size:13px;color:#222;transition:background .25s,border-color .25s}
+  .fl-ov li li button:hover{border-color:var(--mi-fresh);background:var(--mi-fresh)}
+  .gr-vh h2{font-size:28px;font-weight:500;color:#111512}
+
+  .fl-note{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:18px 30px;margin-top:40px;padding:30px 36px;border-radius:24px;background:#0f1612;color:#e7e8e6}
+  .fl-note p{flex:1 1 300px;font-size:13px;line-height:1.8}
+  .fl-note .gr-go{margin-top:0}
+
+  .fl-dlg{width:min(600px,calc(100vw - 28px));max-height:min(88vh,860px);margin:auto;padding:0;overflow:auto;border:0;border-radius:22px;background:#fff;color:#111512;word-break:keep-all}
+  .fl-dlg[open]{animation:flUp .35s ease both}
+  .fl-dlg::backdrop{background:rgba(10,16,10,.62);backdrop-filter:blur(3px)}
+  .fl-x{position:sticky;top:12px;z-index:3;float:right;display:grid;place-items:center;width:38px;height:38px;margin:12px 12px -50px 0;padding:0;border:0;border-radius:50%;background:#111512;color:#fff}
+  .fl-x svg{width:18px;height:18px}
+  .fl-map{border-bottom:1px solid var(--line)}
+  .fl-map svg{display:block;width:100%;height:auto;aspect-ratio:5/3}
+  .fl-map polygon{fill:rgba(101,226,0,.36);stroke:#00a82a;stroke-width:4;vector-effect:non-scaling-stroke}
+  .fl-map p{display:flex;justify-content:space-between;gap:12px;padding:10px 24px;background:#f4f4f2;font-size:12px;color:#666}
+  .fl-map p button{margin:0;padding:0;border:0;background:none;font-size:12px;color:#111512;text-decoration:underline;text-underline-offset:3px}
+  .fl-body{padding:22px 28px 28px}
+  .fl-badge{display:flex;align-items:center;gap:9px;font-size:12px;color:#666}
+  .fl-badge b{padding:3px 11px;border-radius:20px;background:#111512;font-family:'Busan MoCA',sans-serif;font-weight:500;color:#fff}
+  .fl-body h3{margin-top:14px;font-size:24px;font-weight:500}
+  .fl-en{font-family:'Busan MoCA',sans-serif;font-size:13px;color:var(--green-dark)}
+  .fl-desc{margin-top:16px;padding-top:16px;border-top:3px dotted #d2d4cf;font-size:14px;line-height:1.9;color:#333}
+  .fl-body figure{margin:18px 0 0}
+  .fl-body figure[hidden],.fl-go[hidden]{display:none}
+  .fl-body img{display:block;width:100%;height:auto;border-radius:14px}
+  .fl-body figcaption{margin-top:8px;font-size:11px;color:#888}
+  .fl-go{display:inline-flex;align-items:center;gap:8px;height:44px;margin-top:20px;padding:0 22px;border-radius:30px;background:var(--mi-fresh);font-size:13px;font-weight:500;color:#0f1612}
+  .fl .nt-contact{margin-top:60px}
+
+  @keyframes flUp{from{opacity:0;translate:0 12px}to{opacity:1;translate:0 0}}
+  @keyframes flStage{from{opacity:0;transform:translateY(26px) scale(.97)}to{opacity:1;transform:none}}
+
+  @media (min-width:901px) and (max-width:1500px){ .fl-all{margin-right:72px} }
+  @media (max-width:1100px){
+    .fl-finder{grid-template-columns:minmax(0,1fr)}
+    .fl-main{grid-template-columns:minmax(0,1fr)}
+    .fl-side{display:none}
+  }
+  /* 칸이 좁은 너비에서는 글자 자리를 위해 화살표를 뺌 */
+  @media (min-width:761px) and (max-width:1180px){ .fl-list button>svg{display:none} }
+  @media (max-width:760px){
+    .fl-list{grid-template-columns:minmax(0,1fr);padding:14px}
+    .fl-ov>ul>li{grid-template-columns:minmax(0,1fr)}
+    .fl-pin>span{display:none}
+    .fl-canvas[data-view="flat"] .fl-pin{transform:translate(-7px,-13px)}
+    .fl-pin{transform:translate(-11px,-29px)}
+    .fl-pin>b{width:19px;height:19px;border-width:1px;font-size:10px}
+    /* 좁은 화면에서 붙는 번호는 살짝 벌림 */
+    .fl-canvas[data-view="iso"] .fl-pin[data-id="lec1"]{margin-left:-6px}
+    .fl-canvas[data-view="iso"] .fl-pin[data-id="lab1"]{margin-left:4px}
+    .fl-canvas[data-view="iso"] .fl-pin[data-id="lab2"]{margin-top:3px}
+    .fl-canvas[data-view="iso"] .fl-pin[data-id="rest"]{margin-left:7px;margin-top:3px}
+    .fl-pin::after{left:8px;top:19px;height:7px}
+    .fl-pop{display:none}
+  }
+  @media (max-width:560px){
+    .fl-main{scroll-margin-top:128px}
+    .fl-finder{margin-top:18px;padding:26px 18px;border-radius:18px}
+    .fl-fl h2{font-size:23px}
+    #flQ{height:46px;padding:0 12px 0 38px;font-size:13px}
+    .fl-q svg{left:14px;width:16px;height:16px}
+    #flForm{gap:8px}
+    #flForm button{height:46px;padding:0 16px;font-size:13px}
+    .fl-tabs{flex-wrap:nowrap;width:100%;gap:4px}
+    .fl-tabs button{flex:1;justify-content:center;padding:0;font-size:0}
+    .fl-floor{border-radius:18px}
+    .fl-fh{gap:16px;padding:22px 18px 0}
+    .fl-fh>b{font-size:48px}
+    .fl-fh>b i{width:9px;height:9px}
+    .fl-fh h2{font-size:17px}
+    .fl-fh p{display:none}
+    .fl-stage{padding:6px 8px 0}
+    .fl-hint{text-align:left}
+    .fl-note{padding:24px 18px;border-radius:18px}
+    .fl-body{padding:18px 18px 24px}
+  }
+  @media (prefers-reduced-motion:reduce){ .fl-canvas,.fl-fh,.fl-zone.on,.fl-result button,.fl-dlg[open]{animation:none} .fl-tw .in{transition:none} }
+  @media print{
+    .fl-finder,.fl-side,.fl-bar,.fl-hint,.fl-note,.fl-pop{display:none !important}
+    .fl-main{grid-template-columns:1fr}
+    .fl-zone .top,.fl-pin>b,.fl-list b{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  }
+</style>
+<link rel="stylesheet" href="moca-common.css?v=108">
+<script src="moca-common.js?v=132" defer></script>
+<script src="vendor/anime.umd.min.js" defer></script>
+<script src="moca-mascot.js?v=91" defer></script>
+<script>
+  /* a transition that ends on 메인 is tagged so the CSS can keep 메인 fixed */
+  addEventListener('pagereveal', function (e) {
+    if (e.viewTransition && /(\/|index\.html)$/.test(location.pathname)) e.viewTransition.types.add('to-main');
+  });
+  /* clicking a menu that points to the page you are already on does nothing: no transition, no movement */
+  addEventListener('click', function (e) {
+    if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a || a.getAttribute('href').charAt(0) === '#') return;
+    var u = new URL(a.href, location.href);
+    if (u.origin === location.origin && u.pathname === location.pathname && !u.hash) e.preventDefault();
+  });
+</script>
+</head>
+<body>
+
+<!-- ===================== MENU BAR (black, same as 메인) ===================== -->
+<div class="top">
+  <header id="hd">
+    <div class="hd">
+      <a href="index.html" class="logo"><img src="images/logo.svg" alt="부산현대미술관 MoCA Busan"></a>
+      <nav class="gnb">
+        <!-- 메뉴 구성(안) 1Depth · 2Depth · 3Depth 기준 -->
+        <div class="gnb-item">
+          <a href="visit.html">관람·예약 안내</a>
+          <ul class="gnb-sub">
+            <li><a href="visit.html">관람 안내</a></li>
+            <li><a href="reservation.html">온라인 예약</a></li>
+            <li><a href="directions.html">오시는 길</a></li>
+            <li><a href="facilities.html">공간 &amp; 편의시설</a></li>
+          </ul>
+        </div>
+        <div class="gnb-item">
+          <a href="exhibition.html">전시</a>
+          <ul class="gnb-sub">
+            <li><a href="exhibition.html#current">현재 전시</a></li>
+            <li><a href="exhibition.html#upcoming">예정 전시</a></li>
+            <li><a href="exhibition.html#past">지난 전시</a></li>
+          </ul>
+        </div>
+        <div class="gnb-item">
+          <a href="#" data-nolink="1">프로그램</a>
+          <ul class="gnb-sub">
+            <li><a href="education.html">교육</a></li>
+            <li><a href="culture.html">문화행사</a></li>
+            <li><a href="docent.html">도슨트</a></li>
+          </ul>
+        </div>
+        <a href="collection.html">소장품</a>
+        <div class="gnb-item">
+          <a href="#" data-nolink="1">도서·아카이브</a>
+          <ul class="gnb-sub">
+            <li><a href="archive.html">모카이브</a></li>
+            <li><a href="bookisland.html">책그림섬</a>
+              <ul class="gnb-sub3">
+                <li><a href="bookisland.html">소개</a></li>
+                <li><a href="bookisland-reserve.html">이용예약</a></li>
+                <li><a href="bookisland-program.html">프로그램</a></li>
+                <li><a href="bookisland-news.html">소식</a></li>
+              </ul>
+            </li>
+            <li><a href="publication.html">출판</a></li>
+          </ul>
+        </div>
+        <div class="gnb-item">
+          <a href="#" data-nolink="1">소식</a>
+          <ul class="gnb-sub">
+            <li><a href="notice.html">공지사항</a></li>
+            <li><a href="schedule.html">월별일정</a></li>
+            <li><a href="press.html">보도자료</a></li>
+          </ul>
+        </div>
+        <div class="gnb-item">
+          <a href="#" data-nolink="1">뮤지엄숍</a>
+          <ul class="gnb-sub">
+            <li><a href="#" data-nolink="1">소개</a></li>
+            <li><a href="#" data-nolink="1">상품안내</a></li>
+          </ul>
+        </div>
+        <div class="gnb-item">
+          <a href="greeting.html">미술관 소개</a>
+          <ul class="gnb-sub">
+            <li><a href="greeting.html">인사말</a></li>
+            <li><a href="history.html">연혁</a></li>
+            <li><a href="symbol.html">M.I(상징 체계)</a></li>
+            <li><a href="floors.html" aria-current="page">층별안내</a></li>
+            <li><a href="organization.html">조직 및 운영</a></li>
+          </ul>
+        </div>
+      </nav>
+      <div class="util">
+        <a href="#" class="lang hd-ic" data-nolink="1" aria-label="언어 선택 (ENG)" title="ENG"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path d="M2.8 12h18.4M12 2.8c2.6 2.5 3.9 5.600 3.9 9.2s-1.300 6.700-3.9 9.2c-2.600-2.500-3.900-5.600-3.9-9.2s1.3-6.7 3.9-9.2z"/></svg></a>
+        <a href="#" class="lang hd-ic" data-nolink="1" aria-label="검색" title="검색"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7.6"/><path d="M16.600 16.600L21 21"/></svg></a>
+        <button class="burger" aria-label="메뉴"><i></i><i></i><i></i></button>
+      </div>
+    </div>
+  </header>
+</div>
+
+<!-- ===================== PAGE HEAD ===================== -->
+<main class="page ed nt gr fl">
+  <div class="wrap"><div class="inner">
+    <div class="ed-top"><span lang="en" id="edKicker">about busan MoCA · floor guide</span></div>
+    <div class="ed-title"><h1>미술관 소개<i></i></h1><div class="nt-tools"><nav class="ed-crumb" aria-label="현재 위치"><a href="index.html" aria-label="홈"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7M6.5 9.5V20h11V9.5"/></svg></a><span>›</span>미술관 소개<span>›</span><b>층별안내</b></nav></div></div>
+
+
+    <nav class="tabs gr-tabs" aria-label="미술관 소개 하위 메뉴">
+      <div class="gr-scroll"><ul role="tablist"><li><button role="tab" type="button" aria-selected="false" data-href="greeting.html">인사말</button></li><li><button role="tab" type="button" aria-selected="false" data-href="history.html">연혁</button></li><li><button role="tab" type="button" aria-selected="false" data-href="symbol.html">M.I(상징 체계)</button></li><li><button role="tab" type="button" aria-selected="true" data-href="floors.html">층별안내</button></li><li><button role="tab" type="button" aria-selected="false" data-href="organization.html">조직 및 운영</button></li></ul></div>
+      <div class="gr-act">
+        <span class="gr-view"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z"/><circle cx="12" cy="12" r="2.800"/></svg>조회수 <b>1,000</b></span>
+        <button type="button" id="grShare" aria-label="공유"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="17.500" cy="5.500" r="2.500"/><circle cx="6.500" cy="12" r="2.500"/><circle cx="17.500" cy="18.500" r="2.500"/><path d="M8.700 10.700l6.600-3.900M8.700 13.300l6.600 3.900"/></svg></button>
+        <button type="button" id="grPrint" aria-label="인쇄"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V4h10v5M7 17H5a1 1 0 01-1-1v-5a2 2 0 012-2h12a2 2 0 012 2v5a1 1 0 01-1 1h-2M7 14h10v6H7z"/></svg></button>
+        <span class="gr-toast" id="grToast" role="status"></span>
+      </div>
+    </nav>
+
+    <div class="fl-all">
+    <section class="fl-finder" aria-labelledby="flFindH">
+      <div class="fl-fl"><span lang="en">space finder</span><h2 id="flFindH">어디를 찾으세요?</h2><p>지하 1층부터 루프탑까지 다섯 개 층. 찾는 공간이나 필요한 것을 적어 주세요.</p></div>
+      <div class="fl-fr">
+        <form id="flForm" role="search"><label class="sr" for="flQ">찾는 시설이나 필요한 공간</label><span class="fl-q"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l4 4"/></svg><input id="flQ" type="search" placeholder="예) 아이와 책 읽을 곳" autocomplete="off"></span><button type="submit">찾아보기</button></form>
+        <div class="fl-chips"><button type="button">아이와 책 읽을 곳</button><button type="button">커피 마실 곳</button><button type="button">짐을 맡기고 싶어요</button><button type="button">주차는 어디에 하나요</button><button type="button">화장실</button><button type="button">수유실</button></div>
+        <div class="fl-result" id="flResult" role="status"></div>
+      </div>
+    </section>
+
+    <div class="fl-main" id="flMain">
+      <aside class="fl-side" aria-label="전체 층">
+        <p><b>전체 층</b><span lang="en">B1 – RF</span></p>
+        <svg viewBox="-1310 -20 2540 2660"><g class="fl-tw" data-floor="b1" transform="translate(0 1360)" role="button" tabindex="0" aria-label="B1 보기"><g class="in"><polygon class="edge" points="-948.3,547.5 246.8,1237.5 246.8,1263.5 -948.3,573.5"/><polygon class="edge" points="246.8,1237.5 1195.1,690.0 1195.1,716.0 246.8,1263.5"/><polygon class="plate" points="0.0,0.0 1195.1,690.0 246.8,1237.5 -948.3,547.5"/><image href="images/floor-plan-b1.webp" width="1380" height="1095" transform="matrix(0.866 0.5 -0.866 0.5 0 0)"/></g><text x="-1200" y="590">B1</text><circle cx="-1262" cy="554" r="24"/></g><g class="fl-tw" data-floor="1f" transform="translate(0 1020)" role="button" tabindex="0" aria-label="1F 보기"><g class="in"><polygon class="edge" points="-948.3,547.5 246.8,1237.5 246.8,1263.5 -948.3,573.5"/><polygon class="edge" points="246.8,1237.5 1195.1,690.0 1195.1,716.0 246.8,1263.5"/><polygon class="plate" points="0.0,0.0 1195.1,690.0 246.8,1237.5 -948.3,547.5"/><image href="images/floor-plan-1f.webp" width="1380" height="1095" transform="matrix(0.866 0.5 -0.866 0.5 0 0)"/></g><text x="-1200" y="590">1F</text><circle cx="-1262" cy="554" r="24"/></g><g class="fl-tw" data-floor="2f" transform="translate(0 680)" role="button" tabindex="0" aria-label="2F 보기"><g class="in"><polygon class="edge" points="-948.3,547.5 246.8,1237.5 246.8,1263.5 -948.3,573.5"/><polygon class="edge" points="246.8,1237.5 1195.1,690.0 1195.1,716.0 246.8,1263.5"/><polygon class="plate" points="0.0,0.0 1195.1,690.0 246.8,1237.5 -948.3,547.5"/><image href="images/floor-plan-2f.webp" width="1380" height="1095" transform="matrix(0.866 0.5 -0.866 0.5 0 0)"/></g><text x="-1200" y="590">2F</text><circle cx="-1262" cy="554" r="24"/></g><g class="fl-tw" data-floor="3f" transform="translate(0 340)" role="button" tabindex="0" aria-label="3F 보기"><g class="in"><polygon class="edge" points="-948.3,547.5 246.8,1237.5 246.8,1263.5 -948.3,573.5"/><polygon class="edge" points="246.8,1237.5 1195.1,690.0 1195.1,716.0 246.8,1263.5"/><polygon class="plate" points="0.0,0.0 1195.1,690.0 246.8,1237.5 -948.3,547.5"/><image href="images/floor-plan-3f.webp" width="1380" height="1095" transform="matrix(0.866 0.5 -0.866 0.5 0 0)"/></g><text x="-1200" y="590">3F</text><circle cx="-1262" cy="554" r="24"/></g><g class="fl-tw" data-floor="rf" transform="translate(0 0)" role="button" tabindex="0" aria-label="RF 보기"><g class="in"><polygon class="edge" points="-948.3,547.5 246.8,1237.5 246.8,1263.5 -948.3,573.5"/><polygon class="edge" points="246.8,1237.5 1195.1,690.0 1195.1,716.0 246.8,1263.5"/><polygon class="plate" points="0.0,0.0 1195.1,690.0 246.8,1237.5 -948.3,547.5"/><image href="images/floor-plan-rf.webp" width="1380" height="1095" transform="matrix(0.866 0.5 -0.866 0.5 0 0)"/></g><text x="-1200" y="590">RF</text><circle cx="-1262" cy="554" r="24"/></g></svg>
+        <small>층을 누르면 크게 보입니다.</small>
+      </aside>
+      <div class="fl-view">
+        <div class="fl-bar">
+          <div class="fl-tabs" role="group" aria-label="층 선택"><button type="button" data-floor="b1" aria-pressed="false"><b>B1</b>지하 1층</button><button type="button" data-floor="1f" aria-pressed="true"><b>1F</b>1층</button><button type="button" data-floor="2f" aria-pressed="false"><b>2F</b>2층</button><button type="button" data-floor="3f" aria-pressed="false"><b>3F</b>3층</button><button type="button" data-floor="rf" aria-pressed="false"><b>RF</b>루프탑</button></div>
+          <div class="fl-mode" role="group" aria-label="도면 보기 방식"><button type="button" data-mode="iso" aria-pressed="true">입체</button><button type="button" data-mode="flat" aria-pressed="false">평면</button><button type="button" class="fl-zoom" id="flZoom" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg><span>확대 보기</span></button></div>
+        </div>
+        <section class="fl-floor" id="fl-b1" data-floor="b1" aria-labelledby="flh-b1" hidden><div class="fl-fh"><b aria-hidden="true">B1<i></i></b><div><span lang="en">exhibition &amp; discovery</span><h2 id="flh-b1">지하 1층 · 전시 및 문화체험</h2><p>전시실 세 곳과 어린이 독서공간 책그림섬이 있는 층입니다.</p></div></div><div class="fl-stage"><div class="fl-canvas" data-view="iso"><svg viewBox="-980 -90 2210 1400" role="img" aria-label="지하 1층 입체 안내도"><polygon class="edge" points="-948.3,547.5 246.8,1237.5 246.8,1267.5 -948.3,577.5"/><polygon class="edge r" points="246.8,1237.5 1195.1,690.0 1195.1,720.0 246.8,1267.5"/><polygon class="plate" points="0.0,0.0 1195.1,690.0 246.8,1237.5 -948.3,547.5"/><image href="images/floor-plan-b1.webp" width="1380" height="1095" transform="matrix(0.866 0.5 -0.866 0.5 0 0)"/><g class="fl-zone room c4" data-id="g3"><polygon class="flw" points="-266.8,234.2 11.3,73.7 11.3,49.7 -266.8,210.2"/><polygon class="flw" points="11.3,73.7 572.3,393.8 572.3,369.8 11.3,49.7"/><polygon class="flw" points="136.6,341.2 4.8,417.4 4.8,393.4 136.6,317.2"/><polygon class="flw" points="4.8,417.4 -266.8,234.2 -266.8,210.2 4.8,393.4"/><polygon class="flw" points="400.0,493.3 136.6,341.2 136.6,317.2 400.0,469.3"/><polygon class="flw" points="572.3,393.8 400.0,493.3 400.0,469.3 572.3,369.8"/><polygon class="top" points="11.3,49.7 572.3,369.8 400.0,469.3 136.6,317.2 4.8,393.4 -266.8,210.2"/></g><g class="fl-zone room c2" data-id="nurse"><polygon class="flw" points="491.1,579.8 538.2,552.5 538.2,528.5 491.1,555.8"/><polygon class="flw" points="538.2,552.5 631.0,606.1 631.0,582.1 538.2,528.5"/><polygon class="flw" points="583.9,633.3 491.1,579.8 491.1,555.8 583.9,609.3"/><polygon class="flw" points="631.0,606.1 583.9,633.3 583.9,609.3 631.0,582.1"/><polygon class="top" points="538.2,528.5 631.0,582.1 583.9,609.3 491.1,555.8"/></g><g class="fl-zone room c5" data-id="g2"><polygon class="flw" points="136.6,341.2 400.0,493.3 400.0,469.3 136.6,317.2"/><polygon class="flw" points="-206.6,539.4 136.6,341.2 136.6,317.2 -206.6,515.4"/><polygon class="flw" points="100.7,666.1 -206.6,539.4 -206.6,515.4 100.7,642.1"/><polygon class="flw" points="400.0,493.3 100.7,666.1 100.7,642.1 400.0,469.3"/><polygon class="top" points="136.6,317.2 400.0,469.3 100.7,642.1 -206.6,515.4"/></g><g class="fl-zone wc" data-id="wc-b1"><polygon class="flw" points="845.6,525.4 979.0,602.3 979.0,578.3 845.6,501.4"/><polygon class="flw" points="691.2,614.5 845.6,525.4 845.6,501.4 691.2,590.5"/><polygon class="flw" points="824.5,691.5 691.2,614.5 691.2,590.5 824.5,667.5"/><polygon class="flw" points="979.0,602.3 824.5,691.5 824.5,667.5 979.0,578.3"/><polygon class="top" points="845.6,501.4 979.0,578.3 824.5,667.5 691.2,590.5"/></g><g class="fl-zone room c1" data-id="g1"><polygon class="flw" points="-370.9,634.2 -206.6,539.4 -206.6,515.4 -370.9,610.2"/><polygon class="flw" points="-206.6,539.4 100.7,666.1 100.7,642.1 -206.6,515.4"/><polygon class="flw" points="-61.9,760.0 -370.9,634.2 -370.9,610.2 -61.9,736.0"/><polygon class="flw" points="100.7,666.1 -61.9,760.0 -61.9,736.0 100.7,642.1"/><polygon class="top" points="-206.6,515.4 100.7,642.1 -61.9,736.0 -370.9,610.2"/></g><g class="fl-zone room c3" data-id="book"><polygon class="flw" points="587.1,674.6 722.0,752.6 722.0,728.6 587.1,650.6"/><polygon class="flw" points="365.9,802.4 587.1,674.6 587.1,650.6 365.9,778.4"/><polygon class="flw" points="500.8,880.2 365.9,802.4 365.9,778.4 500.8,856.2"/><polygon class="flw" points="722.0,752.6 500.8,880.2 500.8,856.2 722.0,728.6"/><polygon class="top" points="587.1,650.6 722.0,728.6 500.8,856.2 365.9,778.4"/></g></svg><button type="button" class="fl-pin r gal" data-id="g1" style="left:38.23%;top:51.16%" aria-label="전시실 1 · 소장품섬 자세히 보기"><b>1</b><span>전시실 1 · 소장품섬</span><span class="fl-pop"><img src="images/floor-photo-room1.webp" alt="" loading="lazy"><em>미술관 소장품을 소개하는 전시공간</em></span></button><button type="button" class="fl-pin r gal" data-id="g2" style="left:48.72%;top:41.60%" aria-label="전시실 2 자세히 보기"><b>2</b><span>전시실 2</span><span class="fl-pop"><img src="images/floor-photo-room2.webp" alt="" loading="lazy"><em>지하 1층 전시공간</em></span></button><button type="button" class="fl-pin r gal" data-id="g3" style="left:48.02%;top:20.64%" aria-label="전시실 3 자세히 보기"><b>3</b><span>전시실 3</span><span class="fl-pop"><img src="images/floor-photo-room3.webp" alt="" loading="lazy"><em>지하 1층 전시공간</em></span></button><button type="button" class="fl-pin r room" data-id="book" style="left:68.96%;top:60.25%" aria-label="책그림섬 자세히 보기"><b>4</b><span>책그림섬</span><span class="fl-pop"><img src="images/floor-photo-bookisland.webp" alt="" loading="lazy"><em>을숙도 갈대숲을 닮은 어린이 독서공간</em></span></button><button type="button" class="fl-pin t room" data-id="nurse" style="left:69.73%;top:47.07%" aria-label="수유실 자세히 보기"><b>5</b><span>수유실</span><span class="fl-pop"><img src="images/floor-photo-illust-nurse.svg" alt="" loading="lazy"><em>지하 1층 수유실</em></span></button><button type="button" class="fl-pin r wc" data-id="wc-b1" style="left:82.13%;top:48.17%" aria-label="화장실 자세히 보기"><b>6</b><span>화장실</span><span class="fl-pop"><img src="images/floor-photo-illust-wc.svg" alt="" loading="lazy"><em>장애인 화장실 포함</em></span></button></div><div class="fl-canvas" data-view="flat" hidden><svg viewBox="0 0 1380 1095" role="img" aria-label="지하 1층 평면 안내도"><g class="fl-zone room c1" data-id="g1"><polygon class="top" points="420.1,658.7 724.3,608.0 724.3,795.8 420.1,848.4"/></g><g class="fl-zone room c5" data-id="g2"><polygon class="top" points="420.1,262.4 724.3,262.4 724.3,608.0 420.1,658.7"/></g><g class="fl-zone room c4" data-id="g3"><polygon class="top" points="80.2,67.1 724.3,63.4 724.3,262.4 420.1,262.4 420.1,414.6 80.2,388.3"/></g><g class="fl-zone room c3" data-id="book"><polygon class="top" points="1013.6,335.7 1169.4,335.7 1169.4,591.1 1013.6,591.1"/></g><g class="fl-zone room c2" data-id="nurse"><polygon class="top" points="863.3,241.8 970.4,241.8 970.4,296.2 863.3,296.2"/></g><g class="fl-zone wc" data-id="wc-b1"><polygon class="top" points="1013.6,37.1 1167.6,37.1 1167.6,215.5 1013.6,215.5"/></g><image href="images/floor-plan-b1.webp" width="1380" height="1095"/></svg><button type="button" class="fl-pin r gal" data-id="g1" style="left:30.44%;top:60.16%" aria-label="전시실 1 · 소장품섬 자세히 보기"><b>1</b><span>전시실 1 · 소장품섬</span><span class="fl-pop"><img src="images/floor-photo-room1.webp" alt="" loading="lazy"><em>미술관 소장품을 소개하는 전시공간</em></span></button><button type="button" class="fl-pin r gal" data-id="g2" style="left:30.44%;top:23.96%" aria-label="전시실 2 자세히 보기"><b>2</b><span>전시실 2</span><span class="fl-pop"><img src="images/floor-photo-room2.webp" alt="" loading="lazy"><em>지하 1층 전시공간</em></span></button><button type="button" class="fl-pin r gal" data-id="g3" style="left:5.81%;top:6.13%" aria-label="전시실 3 자세히 보기"><b>3</b><span>전시실 3</span><span class="fl-pop"><img src="images/floor-photo-room3.webp" alt="" loading="lazy"><em>지하 1층 전시공간</em></span></button><button type="button" class="fl-pin r room" data-id="book" style="left:73.45%;top:30.66%" aria-label="책그림섬 자세히 보기"><b>4</b><span>책그림섬</span><span class="fl-pop"><img src="images/floor-photo-bookisland.webp" alt="" loading="lazy"><em>을숙도 갈대숲을 닮은 어린이 독서공간</em></span></button><button type="button" class="fl-pin t room" data-id="nurse" style="left:62.56%;top:22.08%" aria-label="수유실 자세히 보기"><b>5</b><span>수유실</span><span class="fl-pop"><img src="images/floor-photo-illust-nurse.svg" alt="" loading="lazy"><em>지하 1층 수유실</em></span></button><button type="button" class="fl-pin r wc" data-id="wc-b1" style="left:73.45%;top:3.39%" aria-label="화장실 자세히 보기"><b>6</b><span>화장실</span><span class="fl-pop"><img src="images/floor-photo-illust-wc.svg" alt="" loading="lazy"><em>장애인 화장실 포함</em></span></button></div></div><div class="fl-fac"><button type="button" class="fl-wc" data-id="wc-b1"><i></i>화장실 · 장애인 화장실</button><span><i></i>엘리베이터</span><span><i></i>계단</span></div><ul class="fl-list"><li><button type="button" class="gal" data-id="g1"><b>1</b><span><strong>전시실 1 · 소장품섬</strong><em>미술관 소장품을 소개하는 전시공간</em></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></li><li><button type="button" class="gal" data-id="g2"><b>2</b><span><strong>전시실 2</strong><em>지하 1층 전시공간</em></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></li><li><button type="button" class="gal" data-id="g3"><b>3</b><span><strong>전시실 3</strong><em>지하 1층 전시공간</em></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></li><li><button type="button" class="room" data-id="book"><b>4</b><span><strong>책그림섬</strong><em>을숙도 갈대숲을 닮은 어린이 독서공간</em></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></li><li><button type="button" class="room" data-id="nurse"><b>5</b><span><strong>수유실</strong><em>지하 1층 수유실</em></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></li><li><button type="button" class="wc" data-id="wc-b1"><b>6</b><span><strong>화장실</strong><em>장애인 화장실 포함</em></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></li></ul></section><section class="fl-floor" id="fl-1f" data-floor="1f" aria-labelledby="flh-1f"><div class="fl-fh"><b aria-hidden="true">1F<i></i></b><div><span lang="en">exhibition &amp; visitor services</span><h2 id="flh-1f">1층 · 전시 및 관람객 편의</h2><p>미술관의 입구입니다. 안내와 전시, 휴식 공간이 모여 있습니다.</p></div></div><div class="fl-stage"><div class="fl-canvas" data-view="iso"><svg viewBox="-980 -90 2210 1400" role="img" aria-label="1층 입체 안내도"><polygon class="edge" points="-948.3,547.5 246.8,1237.5 246.8,1267.5 -948.3,577.5"/><polygon class="edge r" points="246.8,1237.5 1195.1,690.0 1195.1,720.0 246.8,1267.5"/><polygon class="plate" points="0.0,0.0 1195.1,690.0 246.8,1237.5 -948.3,547.5"/><image href="images/floor-plan-1f.webp" width="1380" height="1095" transform="matrix(0.866 0.5 -0.866 0.5 0 0)"/><g class="fl-zone gate" data-id="gatea"><polygon class="flw" points="606.5,477.4 650.5,452.1 650.5,428.1 606.5,453.4"/><polygon class="flw" points="650.5,452.1 718.8,491.5 718.8,467.5 650.5,428.1"/><polygon class="flw" points="674.9,516.9 606.5,477.4 606.5,453.4 674.9,492.9"/><polygon class="flw" points="718.8,491.5 674.9,516.9 674.9,492.9 718.8,467.5"/><polygon class="top" points="650.5,428.1 718.8,467.5 674.9,492.9 606.5,453.4"/></g><g class="fl-zone room c3" data-id="info"><polygon class="flw" points="562.6,423.9 622.7,458.7 622.7,434.7 562.6,399.9"/><polygon class="flw" points="404.9,515.0 562.6,423.9 562.6,399.9 404.9,491.0"/><polygon class="flw" points="465.0,549.7 404.9,515.0 404.9,491.0 465.0,525.7"/><polygon class="flw" points="622.7,458.7 465.0,549.7 465.0,525.7 622.7,434.7"/><polygon class="top" points="562.6,399.9 622.7,434.7 465.0,525.7 404.9,491.0"/></g><g class="fl-zone room c5" data-id="park"><polygon class="flw" points="-21.2,56.8 217.9,194.8 217.9,170.8 -21.2,32.8"/><polygon class="flw" points="-705.9,452.1 -21.2,56.8 -21.2,32.8 -705.9,428.1"/><polygon class="flw" points="-466.8,590.1 -705.9,452.1 -705.9,428.1 -466.8,566.1"/><polygon class="flw" points="217.9,194.8 -466.8,590.1 -466.8,566.1 217.9,170.8"/><polygon class="top" points="-21.2,32.8 217.9,170.8 -466.8,566.1 -705.9,428.1"/></g><g class="fl-zone room c2" data-id="shop"><polygon class="flw" points="709.0,508.4 793.5,557.2 793.5,533.2 709.0,484.4"/><polygon class="flw" points="551.3,599.5 709.0,508.4 709.0,484.4 551.3,575.5"/><polygon class="flw" points="635.8,648.3 551.3,599.5 551.3,575.5 635.8,624.3"/><polygon class="flw" points="793.5,557.2 635.8,648.3 635.8,624.3 793.5,533.2"/><polygon class="top" points="709.0,484.4 793.5,533.2 635.8,624.3 551.3,575.5"/></g><g class="fl-zone room c4" data-id="locker"><polygon class="flw" points="214.7,624.8 258.6,599.5 258.6,575.5 214.7,600.8"/><polygon class="flw" points="258.6,599.5 318.7,634.2 318.7,610.2 258.6,575.5"/><polygon class="flw" points="274.8,659.5 214.7,624.8 214.7,600.8 274.8,635.5"/><polygon class="flw" points="318.7,634.2 274.8,659.5 274.8,635.5 318.7,610.2"/><polygon class="top" points="258.6,575.5 318.7,610.2 274.8,635.5 214.7,600.8"/></g><g class="fl-zone gate" data-id="gateb"><polygon class="flw" points="269.8,664.3 323.5,633.3 323.5,609.3 269.8,640.3"/><polygon class="flw" points="323.5,633.3 406.5,681.2 406.5,657.2 323.5,609.3"/><polygon class="flw" points="352.8,712.2 269.8,664.3 269.8,640.3 352.8,688.2"/><polygon class="flw" points="406.5,681.2 352.8,712.2 352.8,688.2 406.5,657.2"/><polygon class="top" points="323.5,609.3 406.5,657.2 352.8,688.2 269.8,640.3"/></g><g class="fl-zone wc" data-id="wc-1f"><polygon class="flw" points="832.6,579.8 959.4,653.0 959.4,629.0 832.6,555.8"/><polygon class="flw" points="702.5,654.9 832.6,579.8 832.6,555.8 702.5,630.9"/><polygon class="flw" points="829.4,728.1 702.5,654.9 702.5,630.9 829.4,704.1"/><polygon class="flw" points="959.4,653.0 829.4,728.1 829.4,704.1 959.4,629.0"/><polygon class="top" points="832.6,555.8 959.4,629.0 829.4,704.1 702.5,630.9"/></g><g class="fl-zone room c1" data-id="g4"><polygon class="flw" points="217.9,194.8 364.2,290.6 364.2,266.6 217.9,170.8"/><polygon class="flw" points="364.2,290.6 348.0,300.0 348.0,276.0 364.2,266.6"/><polygon class="flw" points="32.5,301.9 217.9,194.8 217.9,170.8 32.5,277.9"/><polygon class="flw" points="87.7,333.8 32.5,301.9 32.5,277.9 87.7,309.8"/><polygon class="flw" points="-19.6,395.7 87.7,333.8 87.7,309.8 -19.6,371.7"/><polygon class="flw" points="348.0,300.0 562.6,423.9 562.6,399.9 348.0,276.0"/><polygon class="flw" points="95.9,473.6 -19.6,395.7 -19.6,371.7 95.9,449.6"/><polygon class="flw" points="-221.3,482.1 -44.0,554.4 -44.0,530.4 -221.3,458.1"/><polygon class="flw" points="-44.0,554.4 95.9,473.6 95.9,449.6 -44.0,530.4"/><polygon class="flw" points="-439.1,608.0 -221.3,482.1 -221.3,458.1 -439.1,584.0"/><polygon class="flw" points="-35.9,769.5 -439.1,608.0 -439.1,584.0 -35.9,745.5"/><polygon class="flw" points="562.6,423.9 -35.9,769.5 -35.9,745.5 562.6,399.9"/><polygon class="top" points="217.9,170.8 364.2,266.6 348.0,276.0 562.6,399.9 -35.9,745.5 -439.1,584.0 -221.3,458.1 -44.0,530.4 95.9,449.6 -19.6,371.7 87.7,309.8 32.5,277.9"/></g><g class="fl-zone room c5" data-id="yard"><polygon class="flw" points="474.8,786.4 590.3,853.0 590.3,829.0 474.8,762.4"/><polygon class="flw" points="330.0,870.0 474.8,786.4 474.8,762.4 330.0,846.0"/><polygon class="flw" points="445.5,936.6 330.0,870.0 330.0,846.0 445.5,912.6"/><polygon class="flw" points="590.3,853.0 445.5,936.6 445.5,912.6 590.3,829.0"/><polygon class="top" points="474.8,762.4 590.3,829.0 445.5,912.6 330.0,846.0"/></g><g class="fl-zone room c3" data-id="cafe"><polygon class="flw" points="330.0,870.0 445.5,936.6 445.5,912.6 330.0,846.0"/><polygon class="flw" points="159.3,968.5 330.0,870.0 330.0,846.0 159.3,944.5"/><polygon class="flw" points="274.8,1035.2 159.3,968.5 159.3,944.5 274.8,1011.2"/><polygon class="flw" points="445.5,936.6 274.8,1035.2 274.8,1011.2 445.5,912.6"/><polygon class="top" points="330.0,846.0 445.5,912.6 274.8,1011.2 159.3,944.5"/></g><g class="fl-zone room c4" data-id="garden"><polygon class="flw" points="-601.8,700.0 -505.8,644.5 -505.8,620.5 -601.8,676.0"/><polygon class="flw" points="-505.8,644.5 357.7,1143.2 357.7,1119.2 -505.8,620.5"/><polygon class="flw" points="261.8,1198.6 -601.8,700.0 -601.8,676.0 261.8,1174.6"/><polygon class="flw" points="357.7,1143.2 261.8,1198.6 261.8,1174.6 357.7,1119.2"/><polygon class="top" points="-505.8,620.5 357.7,1119.2 261.8,1174.6 -601.8,676.0"/></g></svg><button type="button" class="fl-pin l room" data-id="info" style="left:67.59%;top:39.49%" aria-label="매표·안내 자세히 보기"><b>1</b><span>매표·안내</span><span class="fl-pop"><img src="images/floor-photo-info.webp" alt="" loading="lazy"><em>관람 안내와 매표</em></span></button><button type="button" class="fl-pin r room" data-id="locker" style="left:56.41%;top:49.68%" aria-label="물품보관함 자세히 보기"><b>2</b><span>물품보관함</span><span class="fl-pop"><img src="images/floor-photo-illust-locker.svg" alt="" loading="lazy"><em>짐을 맡기는 보관함</em></span></button><button type="button" class="fl-pin t room" data-id="shop" style="left:74.77%;top:46.03%" aria-label="뮤지엄숍 자세히 보기"><b>3</b><span>뮤지엄숍</span><span class="fl-pop"><img src="images/floor-photo-shop.webp" alt="" loading="lazy"><em>전시 도록과 아트상품</em></span></button><button type="button" class="fl-pin l gal" data-id="g4" style="left:47.95%;top:45.79%" aria-label="전시실 4 자세히 보기"><b>4</b><span>전시실 4</span><span class="fl-pop"><img src="images/floor-photo-room4.webp" alt="" loading="lazy"><em>1층 전시공간</em></span></button><button type="button" class="fl-pin r room" data-id="yard" style="left:65.17%;top:66.25%" aria-label="을숙마당 자세히 보기"><b>5</b><span>을숙마당</span><span class="fl-pop"><img src="images/floor-photo-illust-yard.svg" alt="" loading="lazy"><em>카페와 이어진 1층 마당</em></span></button><button type="button" class="fl-pin r room" data-id="cafe" style="left:58.03%;top:72.75%" aria-label="카페 자세히 보기"><b>6</b><span>카페</span><span class="fl-pop"><img src="images/floor-photo-cafe.webp" alt="" loading="lazy"><em>관람 뒤 쉬어 가는 곳</em></span></button><button type="button" class="fl-pin r room" data-id="garden" style="left:38.38%;top:70.34%" aria-label="야외정원 자세히 보기"><b>7</b><span>야외정원</span><span class="fl-pop"><img src="images/floor-photo-garden.webp" alt="" loading="lazy"><em>미술관 남쪽의 야외정원</em></span></button><button type="button" class="fl-pin r room" data-id="park" style="left:35.14%;top:26.07%" aria-label="주차장 자세히 보기"><b>8</b><span>주차장</span><span class="fl-pop"><img src="images/floor-photo-illust-park.svg" alt="" loading="lazy"><em>자가용 이용 관람객 주차</em></span></button><span class="fl-tag" data-id="gatea" style="left:74.33%;top:39.32%" aria-hidden="true">정문</span><span class="fl-tag" data-id="gateb" style="left:59.65%;top:52.77%" aria-hidden="true">후문</span><button type="button" class="fl-pin r wc" data-id="wc-1f" style="left:81.94%;top:51.43%" aria-label="화장실 자세히 보기"><b>9</b><span>화장실</span><span class="fl-pop"><img src="images/floor-photo-illust-wc.svg" alt="" loading="lazy"><em>장애인 화장실 포함</em></span></button></div><div class="fl-canvas" data-view="flat" hidden><svg viewBox="0 0 1380 1095" role="img" aria-label="1층 평면 안내도"><g class="fl-zone room c3" data-id="info"><polygon class="top" points="748.8,99.1 818.2,99.1 818.2,281.2 748.8,281.2"/></g><g class="fl-zone room c4" data-id="locker"><polygon class="top" points="748.8,450.2 818.2,450.2 818.2,500.9 748.8,500.9"/></g><g class="fl-zone room c2" data-id="shop"><polygon class="top" points="917.8,99.1 1015.4,99.1 1015.4,281.2 917.8,281.2"/></g><g class="fl-zone room c1" data-id="g4"><polygon class="top" points="320.6,69.0 500.9,80.3 500.9,99.1 748.8,99.1 748.8,790.2 354.4,861.5 354.4,609.9 529.0,579.8 529.0,418.3 384.4,407.0 384.4,283.1 320.6,283.1"/></g><g class="fl-zone room c5" data-id="yard"><polygon class="top" points="1060.5,512.2 1193.8,512.2 1193.8,679.4 1060.5,679.4"/></g><g class="fl-zone room c3" data-id="cafe"><polygon class="top" points="1060.5,679.4 1193.8,679.4 1193.8,876.5 1060.5,876.5"/></g><g class="fl-zone room c4" data-id="garden"><polygon class="top" points="352.5,936.6 1349.7,936.6 1349.7,1047.4 352.5,1047.4"/></g><g class="fl-zone room c5" data-id="park"><polygon class="top" points="44.5,69.0 320.6,69.0 320.6,859.6 44.5,859.6"/></g><g class="fl-zone gate" data-id="gatea"><polygon class="top" points="827.6,76.5 906.5,76.5 906.5,127.2 827.6,127.2"/></g><g class="fl-zone gate" data-id="gateb"><polygon class="top" points="820.1,446.5 915.9,446.5 915.9,508.5 820.1,508.5"/></g><g class="fl-zone wc" data-id="wc-1f"><polygon class="top" points="1060.5,99.1 1207.0,99.1 1207.0,249.3 1060.5,249.3"/></g><image href="images/floor-plan-1f.webp" width="1380" height="1095"/></svg><button type="button" class="fl-pin l room" data-id="info" style="left:54.26%;top:9.05%" aria-label="매표·안내 자세히 보기"><b>1</b><span>매표·안내</span><span class="fl-pop"><img src="images/floor-photo-info.webp" alt="" loading="lazy"><em>관람 안내와 매표</em></span></button><button type="button" class="fl-pin r room" data-id="locker" style="left:54.26%;top:41.11%" aria-label="물품보관함 자세히 보기"><b>2</b><span>물품보관함</span><span class="fl-pop"><img src="images/floor-photo-illust-locker.svg" alt="" loading="lazy"><em>짐을 맡기는 보관함</em></span></button><button type="button" class="fl-pin t room" data-id="shop" style="left:66.51%;top:9.05%" aria-label="뮤지엄숍 자세히 보기"><b>3</b><span>뮤지엄숍</span><span class="fl-pop"><img src="images/floor-photo-shop.webp" alt="" loading="lazy"><em>전시 도록과 아트상품</em></span></button><button type="button" class="fl-pin l gal" data-id="g4" style="left:23.23%;top:6.30%" aria-label="전시실 4 자세히 보기"><b>4</b><span>전시실 4</span><span class="fl-pop"><img src="images/floor-photo-room4.webp" alt="" loading="lazy"><em>1층 전시공간</em></span></button><button type="button" class="fl-pin r room" data-id="yard" style="left:76.85%;top:46.78%" aria-label="을숙마당 자세히 보기"><b>5</b><span>을숙마당</span><span class="fl-pop"><img src="images/floor-photo-illust-yard.svg" alt="" loading="lazy"><em>카페와 이어진 1층 마당</em></span></button><button type="button" class="fl-pin r room" data-id="cafe" style="left:76.85%;top:62.05%" aria-label="카페 자세히 보기"><b>6</b><span>카페</span><span class="fl-pop"><img src="images/floor-photo-cafe.webp" alt="" loading="lazy"><em>관람 뒤 쉬어 가는 곳</em></span></button><button type="button" class="fl-pin r room" data-id="garden" style="left:25.54%;top:85.53%" aria-label="야외정원 자세히 보기"><b>7</b><span>야외정원</span><span class="fl-pop"><img src="images/floor-photo-garden.webp" alt="" loading="lazy"><em>미술관 남쪽의 야외정원</em></span></button><button type="button" class="fl-pin r room" data-id="park" style="left:3.22%;top:6.30%" aria-label="주차장 자세히 보기"><b>8</b><span>주차장</span><span class="fl-pop"><img src="images/floor-photo-illust-park.svg" alt="" loading="lazy"><em>자가용 이용 관람객 주차</em></span></button><span class="fl-tag" data-id="gatea" style="left:59.97%;top:6.99%" aria-hidden="true">정문</span><span class="fl-tag" data-id="gateb" style="left:59.43%;top:40.78%" aria-hidden="true">후문</span><button type="button" class="fl-pin r wc" data-id="wc-1f" style="left:76.85%;top:9.05%" aria-label="화장실 자세히 보기"><b>9</b><span>화장실</span><span class="fl-pop"><img src="images/floor-photo-illust-wc.svg" alt="" loading="lazy"><em>장애인 화장실 포함</em></span></button></div></div><div class="fl-fac"><button type="button" class="fl-wc" data-id="wc-1f"><i></i>화장실 · 장애인 화장실</button><span><i></i>엘리베이터</span><span><i></i>계단</span></div><ul class="fl-list"><li><button type="button" class="room" data-id="info"><b>1</b><span><strong>매표·안내</strong><em>관람 안내와 매표</em></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></li><li><button type="button" class="room" data-id="locker"><b>2</b><span><strong>물품보관함</strong><em>짐을 맡기는 보관함</em></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></li><li><button type="button" class="room" data-id="shop"><b>3</b><span><strong>뮤지엄숍</strong><em>전시 도록과 아트상품</em></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></li><li><button type="button" class="gal" data-id="g4"><b>4</b><span><strong>전시실 4</strong><em>1층 전시공간</em></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></li><li><button type="button" class="room" data-id="yard"><b>5</b><span><strong>을숙마당</strong><em>카페와 이어진 1층 마당</em></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></li><li><button type="button" class="room" data-id="cafe"><b>6</b><span><strong>카페</strong><em>관람 뒤 쉬어 가는 곳</em></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></li><li><button type="button" class="room" data-id="garden"><b>7</b><span><strong>야외정원</strong><em>미술관 남쪽의 야외정원</em></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></li><li><button type="button" class="room" data-id="park"><b>8</b><span><strong>주차장</strong><em>자가용 이용 관람객 주차</em></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></li><li><button type="button" class="wc" data-id="wc-1f"><b>9</b><span><strong>화장실</strong><em>장애인 화장실 포함</em></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></li><li><button type="button" class="gate" data-id="gatea"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V4h14v16M3 20h18M12 4v16"/></svg></b><span><strong>정문</strong><em>1층 정문 출입구</em></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></li><li><button type="button" class="gate" data-id="gateb"><b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V4h14v16M3 20h18M12 4v16"/></svg></b><span><strong>후문</strong><em>1층 후문 출입구</em></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></li></ul></section><section class="fl-floor" id="fl-2f" data-floor="2f" aria-labelledby="flh-2f" hidden><div class="fl-fh"><b aria-hidden="true">2F<i></i></b><div><span lang="en">exhibition &amp; learning</span><h2 id="flh-2f">2층 · 전시 및 교육</h2><p>가장 넓은 전시실 5와 교육 프로그램이 열리는 창작실·강의실이 있습니다.</p></div></div><div class="fl-stage"><div class="fl-canvas" data-view="iso"><svg viewBox="-980 -90 2210 1400" role="img" aria-label="2층 입체 안내도"><polygon class="edge" points="-948.3,547.5 246.8,1237.5 246.8,1267.5 -948.3,577.5"/><polygon class="edge r" points="246.8,1237.5 1195.1,690.0 1195.1,720.0 246.8,1267.5"/><polygon class="plate" points="0.0,0.0 1195.1,690.0 246.8,1237.5 -948.3,547.5"/><image href="images/floor-plan-2f.webp" width="1380" height="1095" transform="matrix(0.866 0.5 -0.866 0.5 0 0)"/><g class="fl-zone wc" data-id="wc-2f"><polygon class="flw" points="831.0,588.2 957.9,661.5 957.9,637.5 831.0,564.2"/><polygon class="flw" points="702.5,662.4 831.0,588.2 831.0,564.2 702.5,638.4"/><polygon class="flw" points="829.4,735.6 702.5,662.4 702.5,638.4 829.4,711.6"/><polygon class="flw" points="957.9,661.5 829.4,735.6 829.4,711.6 957.9,637.5"/><polygon class="top" points="831.0,564.2 957.9,637.5 829.4,711.6 702.5,638.4"/></g><g class="fl-zone room c1" data-id="g5"><polygon class="flw" points="-86.3,392.9 234.2,204.2 234.2,180.2 -86.3,368.9"/><polygon class="flw" points="-61.9,410.8 -86.3,392.9 -86.3,368.9 -61.9,386.8"/><polygon class="flw" points="-144.9,458.6 -61.9,410.8 -61.9,386.8 -144.9,434.6"/><polygon class="flw" points="-489.5,321.6 -144.9,458.6 -144.9,434.6 -489.5,297.6"/><polygon class="flw" points="234.2,204.2 608.2,459.6 608.2,435.6 234.2,180.2"/><polygon class="flw" points="-730.3,520.6 -489.5,321.6 -489.5,297.6 -730.3,496.6"/><polygon class="flw" points="608.2,459.6 300.8,637.0 300.8,613.0 608.2,435.6"/><polygon class="flw" points="300.8,637.0 56.8,839.9 56.8,815.9 300.8,613.0"/><polygon class="flw" points="56.8,839.9 -730.3,520.6 -730.3,496.6 56.8,815.9"/><polygon class="top" points="234.2,180.2 608.2,435.6 300.8,613.0 56.8,815.9 -730.3,496.6 -489.5,297.6 -144.9,434.6 -61.9,386.8 -86.3,368.9"/></g><g class="fl-zone room c5" data-id="lec2"><polygon class="flw" points="261.8,916.9 346.3,868.0 346.3,844.0 261.8,892.9"/><polygon class="flw" points="346.3,868.0 473.2,941.3 473.2,917.3 346.3,844.0"/><polygon class="flw" points="388.7,990.1 261.8,916.9 261.8,892.9 388.7,966.1"/><polygon class="flw" points="473.2,941.3 388.7,990.1 388.7,966.1 473.2,917.3"/><polygon class="top" points="346.3,844.0 473.2,917.3 388.7,966.1 261.8,892.9"/></g><g class="fl-zone room c3" data-id="lec1"><polygon class="flw" points="261.8,916.9 388.7,990.1 388.7,966.1 261.8,892.9"/><polygon class="flw" points="89.4,1016.4 261.8,916.9 261.8,892.9 89.4,992.4"/><polygon class="flw" points="216.2,1089.7 89.4,1016.4 89.4,992.4 216.2,1065.7"/><polygon class="flw" points="388.7,990.1 216.2,1089.7 216.2,1065.7 388.7,966.1"/><polygon class="top" points="261.8,892.9 388.7,966.1 216.2,1065.7 89.4,992.4"/></g><g class="fl-zone room c4" data-id="lab1"><polygon class="flw" points="502.5,958.2 598.4,1013.6 598.4,989.6 502.5,934.2"/><polygon class="flw" points="367.4,1036.2 502.5,958.2 502.5,934.2 367.4,1012.2"/><polygon class="flw" points="463.4,1091.5 367.4,1036.2 367.4,1012.2 463.4,1067.5"/><polygon class="flw" points="598.4,1013.6 463.4,1091.5 463.4,1067.5 598.4,989.6"/><polygon class="top" points="502.5,934.2 598.4,989.6 463.4,1067.5 367.4,1012.2"/></g><g class="fl-zone room c2" data-id="lab2"><polygon class="flw" points="367.4,1036.2 463.4,1091.5 463.4,1067.5 367.4,1012.2"/><polygon class="flw" points="191.8,1137.5 367.4,1036.2 367.4,1012.2 191.8,1113.5"/><polygon class="flw" points="287.8,1192.9 191.8,1137.5 191.8,1113.5 287.8,1168.9"/><polygon class="flw" points="463.4,1091.5 287.8,1192.9 287.8,1168.9 463.4,1067.5"/><polygon class="top" points="367.4,1012.2 463.4,1067.5 287.8,1168.9 191.8,1113.5"/></g></svg><button type="button" class="fl-pin r gal" data-id="g5" style="left:35.43%;top:45.12%" aria-label="전시실 5 자세히 보기"><b>1</b><span>전시실 5</span><span class="fl-pop"><img src="images/floor-photo-room5.webp" alt="" loading="lazy"><em>회화·영상·사운드·퍼포먼스 전시</em></span></button><button type="button" class="fl-pin l room" data-id="lec1" style="left:55.16%;top:76.38%" aria-label="강의실 1 자세히 보기"><b>2</b><span>강의실 1</span><span class="fl-pop"><img src="images/floor-photo-illust-lec1.svg" alt="" loading="lazy"><em>교육 프로그램 강의실</em></span></button><button type="button" class="fl-pin t room" data-id="lec2" style="left:60.97%;top:71.08%" aria-label="강의실 2 자세히 보기"><b>3</b><span>강의실 2</span><span class="fl-pop"><img src="images/floor-photo-illust-lec2.svg" alt="" loading="lazy"><em>교육 프로그램 강의실</em></span></button><button type="button" class="fl-pin r room" data-id="lab1" style="left:66.20%;top:77.92%" aria-label="창작실 1 자세히 보기"><b>4</b><span>창작실 1</span><span class="fl-pop"><img src="images/floor-photo-lab1.webp" alt="" loading="lazy"><em>만들기·창작 교육 공간</em></span></button><button type="button" class="fl-pin l room" data-id="lab2" style="left:59.17%;top:84.32%" aria-label="창작실 2 자세히 보기"><b>5</b><span>창작실 2</span><span class="fl-pop"><img src="images/floor-photo-lab2.webp" alt="" loading="lazy"><em>만들기·창작 교육 공간</em></span></button><button type="button" class="fl-pin r wc" data-id="wc-2f" style="left:81.91%;top:51.99%" aria-label="화장실 자세히 보기"><b>6</b><span>화장실</span><span class="fl-pop"><img src="images/floor-photo-illust-wc.svg" alt="" loading="lazy"><em>장애인 화장실 포함</em></span></button></div><div class="fl-canvas" data-view="flat" hidden><svg viewBox="0 0 1380 1095" role="img" aria-label="2층 평면 안내도"><g class="fl-zone room c1" data-id="g5"><polygon class="top" points="339.4,69.0 810.7,108.4 810.7,463.4 872.7,807.1 99.0,942.3 38.9,604.2 375.0,542.3 375.0,446.5 343.1,442.7"/></g><g class="fl-zone room c3" data-id="lec1"><polygon class="top" points="1068.0,765.7 1214.5,765.7 1214.5,964.8 1068.0,964.8"/></g><g class="fl-zone room c5" data-id="lec2"><polygon class="top" points="1068.0,668.1 1214.5,668.1 1214.5,765.7 1068.0,765.7"/></g><g class="fl-zone room c4" data-id="lab1"><polygon class="top" points="1248.3,668.1 1359.1,668.1 1359.1,824.0 1248.3,824.0"/></g><g class="fl-zone room c2" data-id="lab2"><polygon class="top" points="1248.3,824.0 1359.1,824.0 1359.1,1026.8 1248.3,1026.8"/></g><g class="fl-zone wc" data-id="wc-2f"><polygon class="top" points="1068.0,108.4 1214.5,108.4 1214.5,256.8 1068.0,256.8"/></g><image href="images/floor-plan-2f.webp" width="1380" height="1095"/></svg><button type="button" class="fl-pin r gal" data-id="g5" style="left:24.59%;top:6.30%" aria-label="전시실 5 자세히 보기"><b>1</b><span>전시실 5</span><span class="fl-pop"><img src="images/floor-photo-room5.webp" alt="" loading="lazy"><em>회화·영상·사운드·퍼포먼스 전시</em></span></button><button type="button" class="fl-pin l room" data-id="lec1" style="left:77.39%;top:69.93%" aria-label="강의실 1 자세히 보기"><b>2</b><span>강의실 1</span><span class="fl-pop"><img src="images/floor-photo-illust-lec1.svg" alt="" loading="lazy"><em>교육 프로그램 강의실</em></span></button><button type="button" class="fl-pin t room" data-id="lec2" style="left:77.39%;top:61.01%" aria-label="강의실 2 자세히 보기"><b>3</b><span>강의실 2</span><span class="fl-pop"><img src="images/floor-photo-illust-lec2.svg" alt="" loading="lazy"><em>교육 프로그램 강의실</em></span></button><button type="button" class="fl-pin r room" data-id="lab1" style="left:90.46%;top:61.01%" aria-label="창작실 1 자세히 보기"><b>4</b><span>창작실 1</span><span class="fl-pop"><img src="images/floor-photo-lab1.webp" alt="" loading="lazy"><em>만들기·창작 교육 공간</em></span></button><button type="button" class="fl-pin l room" data-id="lab2" style="left:90.46%;top:75.25%" aria-label="창작실 2 자세히 보기"><b>5</b><span>창작실 2</span><span class="fl-pop"><img src="images/floor-photo-lab2.webp" alt="" loading="lazy"><em>만들기·창작 교육 공간</em></span></button><button type="button" class="fl-pin r wc" data-id="wc-2f" style="left:77.39%;top:9.90%" aria-label="화장실 자세히 보기"><b>6</b><span>화장실</span><span class="fl-pop"><img src="images/floor-photo-illust-wc.svg" alt="" loading="lazy"><em>장애인 화장실 포함</em></span></button></div></div><div class="fl-fac"><button type="button" class="fl-wc" data-id="wc-2f"><i></i>화장실 · 장애인 화장실</button><span><i></i>엘리베이터</span><span><i></i>계단</span></div><ul class="fl-list"><li><button type="button" class="gal" data-id="g5"><b>1</b><span><strong>전시실 5</strong><em>회화·영상·사운드·퍼포먼스 전시</em></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></li><li><button type="button" class="room" data-id="lec1"><b>2</b><span><strong>강의실 1</strong><em>교육 프로그램 강의실</em></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></li><li><button type="button" class="room" data-id="lec2"><b>3</b><span><strong>강의실 2</strong><em>교육 프로그램 강의실</em></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></li><li><button type="button" class="room" data-id="lab1"><b>4</b><span><strong>창작실 1</strong><em>만들기·창작 교육 공간</em></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></li><li><button type="button" class="room" data-id="lab2"><b>5</b><span><strong>창작실 2</strong><em>만들기·창작 교육 공간</em></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></li><li><button type="button" class="wc" data-id="wc-2f"><b>6</b><span><strong>화장실</strong><em>장애인 화장실 포함</em></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></li></ul></section><section class="fl-floor" id="fl-3f" data-floor="3f" aria-labelledby="flh-3f" hidden><div class="fl-fh"><b aria-hidden="true">3F<i></i></b><div><span lang="en">research &amp; archive</span><h2 id="flh-3f">3층 · 연구 및 아카이브</h2><p>자료를 열람하는 모카이브와 미술관 업무 공간이 있습니다.</p></div></div><div class="fl-stage"><div class="fl-canvas" data-view="iso"><svg viewBox="-980 -90 2210 1400" role="img" aria-label="3층 입체 안내도"><polygon class="edge" points="-948.3,547.5 246.8,1237.5 246.8,1267.5 -948.3,577.5"/><polygon class="edge r" points="246.8,1237.5 1195.1,690.0 1195.1,720.0 246.8,1267.5"/><polygon class="plate" points="0.0,0.0 1195.1,690.0 246.8,1237.5 -948.3,547.5"/><image href="images/floor-plan-3f.webp" width="1380" height="1095" transform="matrix(0.866 0.5 -0.866 0.5 0 0)"/><g class="fl-zone room c1" data-id="moca"><polygon class="flw" points="718.8,523.4 834.3,590.1 834.3,566.1 718.8,499.4"/><polygon class="flw" points="518.7,638.9 718.8,523.4 718.8,499.4 518.7,614.9"/><polygon class="flw" points="634.3,705.6 518.7,638.9 518.7,614.9 634.3,681.6"/><polygon class="flw" points="834.3,590.1 634.3,705.6 634.3,681.6 834.3,566.1"/><polygon class="top" points="718.8,499.4 834.3,566.1 634.3,681.6 518.7,614.9"/></g><g class="fl-zone room c4" data-id="conf"><polygon class="flw" points="889.6,736.6 985.5,792.0 985.5,768.0 889.6,712.6"/><polygon class="flw" points="788.8,794.8 889.6,736.6 889.6,712.6 788.8,770.8"/><polygon class="flw" points="884.7,850.2 788.8,794.8 788.8,770.8 884.7,826.2"/><polygon class="flw" points="985.5,792.0 884.7,850.2 884.7,826.2 985.5,768.0"/><polygon class="top" points="889.6,712.6 985.5,768.0 884.7,826.2 788.8,770.8"/></g><g class="fl-zone wc" data-id="wc-3f"><polygon class="flw" points="504.1,959.2 596.8,905.6 596.8,881.6 504.1,935.2"/><polygon class="flw" points="596.8,905.6 692.8,961.0 692.8,937.0 596.8,881.6"/><polygon class="flw" points="600.1,1014.5 504.1,959.2 504.1,935.2 600.1,990.5"/><polygon class="flw" points="692.8,961.0 600.1,1014.5 600.1,990.5 692.8,937.0"/><polygon class="top" points="596.8,881.6 692.8,937.0 600.1,990.5 504.1,935.2"/></g><g class="fl-zone room c3" data-id="curator"><polygon class="flw" points="349.6,870.0 474.8,942.2 474.8,918.2 349.6,846.0"/><polygon class="flw" points="92.7,1018.3 349.6,870.0 349.6,846.0 92.7,994.3"/><polygon class="flw" points="217.9,1090.6 92.7,1018.3 92.7,994.3 217.9,1066.6"/><polygon class="flw" points="474.8,942.2 217.9,1090.6 217.9,1066.6 474.8,918.2"/><polygon class="top" points="349.6,846.0 474.8,918.2 217.9,1066.6 92.7,994.3"/></g><g class="fl-zone room c5" data-id="admin"><polygon class="flw" points="504.1,959.2 600.1,1014.5 600.1,990.5 504.1,935.2"/><polygon class="flw" points="369.1,1037.1 504.1,959.2 504.1,935.2 369.1,1013.1"/><polygon class="flw" points="465.0,1092.5 369.1,1037.1 369.1,1013.1 465.0,1068.5"/><polygon class="flw" points="600.1,1014.5 465.0,1092.5 465.0,1068.5 600.1,990.5"/><polygon class="top" points="504.1,935.2 600.1,990.5 465.0,1068.5 369.1,1013.1"/></g><g class="fl-zone room c4" data-id="director"><polygon class="flw" points="369.1,1037.1 465.0,1092.5 465.0,1068.5 369.1,1013.1"/><polygon class="flw" points="193.5,1138.5 369.1,1037.1 369.1,1013.1 193.5,1114.5"/><polygon class="flw" points="289.4,1193.9 193.5,1138.5 193.5,1114.5 289.4,1169.9"/><polygon class="flw" points="465.0,1092.5 289.4,1193.9 289.4,1169.9 465.0,1068.5"/><polygon class="top" points="369.1,1013.1 465.0,1068.5 289.4,1169.9 193.5,1114.5"/></g></svg><button type="button" class="fl-pin r room" data-id="moca" style="left:74.96%;top:48.61%" aria-label="모카이브 자세히 보기"><b>1</b><span>모카이브</span><span class="fl-pop"><img src="images/floor-photo-moca.webp" alt="" loading="lazy"><em>미술 자료를 열람하는 아카이브</em></span></button><button type="button" class="fl-pin r room" data-id="conf" style="left:84.49%;top:61.39%" aria-label="회의실 자세히 보기"><b>2</b><span>회의실</span><span class="fl-pop"><img src="images/floor-photo-illust-conf.svg" alt="" loading="lazy"><em>3층 회의실</em></span></button><button type="button" class="fl-pin l room" data-id="curator" style="left:57.18%;top:74.73%" aria-label="학예연구실 자세히 보기"><b>3</b><span>학예연구실</span><span class="fl-pop"><img src="images/floor-photo-curator.webp" alt="" loading="lazy"><em>업무 공간</em></span></button><button type="button" class="fl-pin t room" data-id="admin" style="left:65.02%;top:79.06%" aria-label="관리팀 자세히 보기"><b>4</b><span>관리팀</span><span class="fl-pop"><img src="images/floor-photo-illust-admin.svg" alt="" loading="lazy"><em>업무 공간</em></span></button><button type="button" class="fl-pin l room" data-id="director" style="left:59.24%;top:84.39%" aria-label="관장실 자세히 보기"><b>5</b><span>관장실</span><span class="fl-pop"><img src="images/floor-photo-illust-director.svg" alt="" loading="lazy"><em>업무 공간</em></span></button><button type="button" class="fl-pin r wc" data-id="wc-3f" style="left:71.42%;top:73.29%" aria-label="화장실 자세히 보기"><b>6</b><span>화장실</span><span class="fl-pop"><img src="images/floor-photo-illust-wc-basic.svg" alt="" loading="lazy"><em>3층 화장실</em></span></button></div><div class="fl-canvas" data-view="flat" hidden><svg viewBox="0 0 1380 1095" role="img" aria-label="3층 평면 안내도"><g class="fl-zone room c1" data-id="moca"><polygon class="top" points="938.4,108.4 1071.8,108.4 1071.8,339.4 938.4,339.4"/></g><g class="fl-zone room c4" data-id="conf"><polygon class="top" points="1250.2,223.0 1361.0,223.0 1361.0,339.4 1250.2,339.4"/></g><g class="fl-zone room c3" data-id="curator"><polygon class="top" points="1071.8,668.1 1216.4,668.1 1216.4,964.8 1071.8,964.8"/></g><g class="fl-zone room c5" data-id="admin"><polygon class="top" points="1250.2,668.1 1361.0,668.1 1361.0,824.0 1250.2,824.0"/></g><g class="fl-zone room c4" data-id="director"><polygon class="top" points="1250.2,824.0 1361.0,824.0 1361.0,1026.8 1250.2,1026.8"/></g><g class="fl-zone wc" data-id="wc-3f"><polygon class="top" points="1250.2,561.0 1361.0,561.0 1361.0,668.1 1250.2,668.1"/></g><image href="images/floor-plan-3f.webp" width="1380" height="1095"/></svg><button type="button" class="fl-pin r room" data-id="moca" style="left:68.00%;top:9.90%" aria-label="모카이브 자세히 보기"><b>1</b><span>모카이브</span><span class="fl-pop"><img src="images/floor-photo-moca.webp" alt="" loading="lazy"><em>미술 자료를 열람하는 아카이브</em></span></button><button type="button" class="fl-pin r room" data-id="conf" style="left:90.59%;top:20.37%" aria-label="회의실 자세히 보기"><b>2</b><span>회의실</span><span class="fl-pop"><img src="images/floor-photo-illust-conf.svg" alt="" loading="lazy"><em>3층 회의실</em></span></button><button type="button" class="fl-pin l room" data-id="curator" style="left:77.67%;top:61.01%" aria-label="학예연구실 자세히 보기"><b>3</b><span>학예연구실</span><span class="fl-pop"><img src="images/floor-photo-curator.webp" alt="" loading="lazy"><em>업무 공간</em></span></button><button type="button" class="fl-pin t room" data-id="admin" style="left:90.59%;top:61.01%" aria-label="관리팀 자세히 보기"><b>4</b><span>관리팀</span><span class="fl-pop"><img src="images/floor-photo-illust-admin.svg" alt="" loading="lazy"><em>업무 공간</em></span></button><button type="button" class="fl-pin l room" data-id="director" style="left:90.59%;top:75.25%" aria-label="관장실 자세히 보기"><b>5</b><span>관장실</span><span class="fl-pop"><img src="images/floor-photo-illust-director.svg" alt="" loading="lazy"><em>업무 공간</em></span></button><button type="button" class="fl-pin r wc" data-id="wc-3f" style="left:90.59%;top:51.23%" aria-label="화장실 자세히 보기"><b>6</b><span>화장실</span><span class="fl-pop"><img src="images/floor-photo-illust-wc-basic.svg" alt="" loading="lazy"><em>3층 화장실</em></span></button></div></div><div class="fl-fac"><button type="button" class="fl-wc" data-id="wc-3f"><i></i>화장실</button><span><i></i>엘리베이터</span><span><i></i>계단</span></div><ul class="fl-list"><li><button type="button" class="room" data-id="moca"><b>1</b><span><strong>모카이브</strong><em>미술 자료를 열람하는 아카이브</em></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></li><li><button type="button" class="room" data-id="conf"><b>2</b><span><strong>회의실</strong><em>3층 회의실</em></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></li><li><button type="button" class="room" data-id="curator"><b>3</b><span><strong>학예연구실</strong><em>업무 공간</em></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></li><li><button type="button" class="room" data-id="admin"><b>4</b><span><strong>관리팀</strong><em>업무 공간</em></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></li><li><button type="button" class="room" data-id="director"><b>5</b><span><strong>관장실</strong><em>업무 공간</em></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></li><li><button type="button" class="wc" data-id="wc-3f"><b>6</b><span><strong>화장실</strong><em>3층 화장실</em></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></li></ul></section><section class="fl-floor" id="fl-rf" data-floor="rf" aria-labelledby="flh-rf" hidden><div class="fl-fh"><b aria-hidden="true">RF<i></i></b><div><span lang="en">rooftop</span><h2 id="flh-rf">루프탑 · 옥상 레스토랑</h2><p>낙동강과 을숙도를 바라보며 쉬어 가는 옥상입니다.</p></div></div><div class="fl-stage"><div class="fl-canvas" data-view="iso"><svg viewBox="-980 -90 2210 1400" role="img" aria-label="루프탑 입체 안내도"><polygon class="edge" points="-948.3,547.5 246.8,1237.5 246.8,1267.5 -948.3,577.5"/><polygon class="edge r" points="246.8,1237.5 1195.1,690.0 1195.1,720.0 246.8,1267.5"/><polygon class="plate" points="0.0,0.0 1195.1,690.0 246.8,1237.5 -948.3,547.5"/><image href="images/floor-plan-rf.webp" width="1380" height="1095" transform="matrix(0.866 0.5 -0.866 0.5 0 0)"/><g class="fl-zone wc" data-id="wc-rf"><polygon class="flw" points="273.1,917.8 318.7,944.1 318.7,920.1 273.1,893.8"/><polygon class="flw" points="198.3,961.0 273.1,917.8 273.1,893.8 198.3,937.0"/><polygon class="flw" points="243.9,987.3 198.3,961.0 198.3,937.0 243.9,963.3"/><polygon class="flw" points="318.7,944.1 243.9,987.3 243.9,963.3 318.7,920.1"/><polygon class="top" points="273.1,893.8 318.7,920.1 243.9,963.3 198.3,937.0"/></g><g class="fl-zone room c1" data-id="rest"><polygon class="flw" points="209.7,965.7 357.7,1051.2 357.7,1027.2 209.7,941.7"/><polygon class="flw" points="32.5,1068.0 209.7,965.7 209.7,941.7 32.5,1044.0"/><polygon class="flw" points="180.5,1153.5 32.5,1068.0 32.5,1044.0 180.5,1129.5"/><polygon class="flw" points="357.7,1051.2 180.5,1153.5 180.5,1129.5 357.7,1027.2"/><polygon class="top" points="209.7,941.7 357.7,1027.2 180.5,1129.5 32.5,1044.0"/></g></svg><button type="button" class="fl-pin l room" data-id="rest" style="left:53.17%;top:80.40%" aria-label="옥상 레스토랑 자세히 보기"><b>1</b><span>옥상 레스토랑</span><span class="fl-pop"><img src="images/floor-photo-restaurant.webp" alt="" loading="lazy"><em>낙동강·을숙도 전망의 식사 공간</em></span></button><button type="button" class="fl-pin r wc" data-id="wc-rf" style="left:56.04%;top:72.75%" aria-label="화장실 자세히 보기"><b>2</b><span>화장실</span><span class="fl-pop"><img src="images/floor-photo-illust-wc-basic.svg" alt="" loading="lazy"><em>옥상 화장실</em></span></button></div><div class="fl-canvas" data-view="flat" hidden><svg viewBox="0 0 1380 1095" role="img" aria-label="루프탑 평면 안내도"><g class="fl-zone room c1" data-id="rest"><polygon class="top" points="1086.8,844.6 1257.7,844.6 1257.7,1049.3 1086.8,1049.3"/></g><g class="fl-zone wc" data-id="wc-rf"><polygon class="top" points="1075.5,760.1 1128.1,760.1 1128.1,846.5 1075.5,846.5"/></g><image href="images/floor-plan-rf.webp" width="1380" height="1095"/></svg><button type="button" class="fl-pin l room" data-id="rest" style="left:78.75%;top:77.13%" aria-label="옥상 레스토랑 자세히 보기"><b>1</b><span>옥상 레스토랑</span><span class="fl-pop"><img src="images/floor-photo-restaurant.webp" alt="" loading="lazy"><em>낙동강·을숙도 전망의 식사 공간</em></span></button><button type="button" class="fl-pin r wc" data-id="wc-rf" style="left:77.93%;top:69.42%" aria-label="화장실 자세히 보기"><b>2</b><span>화장실</span><span class="fl-pop"><img src="images/floor-photo-illust-wc-basic.svg" alt="" loading="lazy"><em>옥상 화장실</em></span></button></div></div><div class="fl-fac"><button type="button" class="fl-wc" data-id="wc-rf"><i></i>화장실</button><span><i></i>엘리베이터</span><span><i></i>계단</span></div><ul class="fl-list"><li><button type="button" class="room" data-id="rest"><b>1</b><span><strong>옥상 레스토랑</strong><em>낙동강·을숙도 전망의 식사 공간</em></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></li><li><button type="button" class="wc" data-id="wc-rf"><b>2</b><span><strong>화장실</strong><em>옥상 화장실</em></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></li></ul></section>
+        <p class="fl-hint">번호에 마우스를 올리면 사진이 보이고, 누르면 위치와 설명이 열립니다.</p>
+      </div>
+    </div>
+
+    <section class="fl-ov" aria-labelledby="flOvH">
+      <div class="gr-vh"><div><span lang="en">at a glance</span><h2 id="flOvH">층별 한눈에</h2></div><p>공간 이름을 누르면 위치를 보여 드립니다.</p></div>
+      <ul><li class="gr-rv"><button type="button" class="fl-ov-f" data-floor="rf"><b>RF</b><span>루프탑</span></button><ul><li><button type="button" data-id="rest">옥상 레스토랑</button></li><li><button type="button" data-id="wc-rf">화장실</button></li></ul></li><li class="gr-rv"><button type="button" class="fl-ov-f" data-floor="3f"><b>3F</b><span>3층</span></button><ul><li><button type="button" data-id="moca">모카이브</button></li><li><button type="button" data-id="conf">회의실</button></li><li><button type="button" data-id="curator">학예연구실</button></li><li><button type="button" data-id="admin">관리팀</button></li><li><button type="button" data-id="director">관장실</button></li><li><button type="button" data-id="wc-3f">화장실</button></li></ul></li><li class="gr-rv"><button type="button" class="fl-ov-f" data-floor="2f"><b>2F</b><span>2층</span></button><ul><li><button type="button" data-id="g5">전시실 5</button></li><li><button type="button" data-id="lec1">강의실 1</button></li><li><button type="button" data-id="lec2">강의실 2</button></li><li><button type="button" data-id="lab1">창작실 1</button></li><li><button type="button" data-id="lab2">창작실 2</button></li><li><button type="button" data-id="wc-2f">화장실</button></li></ul></li><li class="gr-rv"><button type="button" class="fl-ov-f" data-floor="1f"><b>1F</b><span>1층</span></button><ul><li><button type="button" data-id="info">매표·안내</button></li><li><button type="button" data-id="locker">물품보관함</button></li><li><button type="button" data-id="shop">뮤지엄숍</button></li><li><button type="button" data-id="g4">전시실 4</button></li><li><button type="button" data-id="yard">을숙마당</button></li><li><button type="button" data-id="cafe">카페</button></li><li><button type="button" data-id="garden">야외정원</button></li><li><button type="button" data-id="park">주차장</button></li><li><button type="button" data-id="gatea">정문</button></li><li><button type="button" data-id="gateb">후문</button></li><li><button type="button" data-id="wc-1f">화장실</button></li></ul></li><li class="gr-rv"><button type="button" class="fl-ov-f" data-floor="b1"><b>B1</b><span>지하 1층</span></button><ul><li><button type="button" data-id="g1">전시실 1 · 소장품섬</button></li><li><button type="button" data-id="g2">전시실 2</button></li><li><button type="button" data-id="g3">전시실 3</button></li><li><button type="button" data-id="book">책그림섬</button></li><li><button type="button" data-id="nurse">수유실</button></li><li><button type="button" data-id="wc-b1">화장실</button></li></ul></li></ul>
+    </section>
+
+    <section class="fl-note gr-rv">
+      <p>입체 안내도는 부산현대미술관 공식 층별 안내도를 눕혀 표시한 것으로, 실제 크기·높이와 다를 수 있습니다.</p>
+      <div class="gr-go"><a href="facilities.html">공간 &amp; 편의시설<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="directions.html">오시는 길<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+    </section>
+    </div>
+
+  </div></div>
+
+  <dialog class="fl-dlg" id="flDlg" aria-labelledby="flDlgH">
+    <button type="button" class="fl-x" aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div class="fl-map"><svg id="flDlgMap" viewBox="0 0 1380 1095" role="img" aria-label="안내도 위 위치"><polygon points=""/><image href="" width="1380" height="1095"/></svg>
+      <p><span id="flDlgCap"></span><button type="button" id="flDlgAll">안내도 전체 보기</button></p></div>
+    <div class="fl-body">
+      <p class="fl-badge"><b id="flDlgLb"></b><span id="flDlgFl"></span></p>
+      <h3 id="flDlgH"></h3><span class="fl-en" id="flDlgEn" lang="en"></span>
+      <p class="fl-desc" id="flDlgDesc"></p>
+      <figure id="flDlgFig"><img id="flDlgImg" src="" alt=""><figcaption id="flDlgImgCap"></figcaption></figure>
+      <a class="fl-go" id="flDlgLink" href="#"></a>
+    </div>
+  </dialog>
+</main>
+<!-- ===================== FOOTER ===================== -->
+<footer>
+  <div class="wrap ft">
+    <div>
+      <address>
+        <b>(49300) 부산광역시 사하구 낙동남로 1191 (하단동) 부산현대미술관</b><br>
+        TEL. 051-220-7400 &nbsp;|&nbsp; FAX. 051-220-7410<br>
+        화 – 일 AM 10:00 – PM 6:00 (입장마감 PM 5:30)<br>
+        1월 1일, 매주 월요일 휴관
+      </address>
+      <a href="#" class="mail en">info@moca.example</a>
+    </div>
+    <nav class="ft-col" aria-label="푸터 바로가기">
+      <h5>MENU</h5>
+      <div class="ft-menu">
+        <a href="exhibition.html#current">현재 전시</a>
+        <a href="#" data-nolink="1">프로그램</a>
+        <a href="notice.html">공지사항</a>
+        <a href="visit.html">관람 안내</a>
+      </div>
+    </nav>
+    <div class="ft-col">
+      <h5>POLICY</h5>
+      <div class="ft-links">
+        <a href="#">개인정보처리방침</a>
+        <a href="#">저작권 보호정책</a>
+        <a href="#">이메일 무단수집 거부안내</a>
+        <a href="#">미술관 SNS 소개 안내</a>
+      </div>
+    </div>
+    <div class="ft-brand">
+      <div class="ft-logo">
+        <img src="images/logo-footer.svg" alt="부산현대미술관 Busan Museum of Contemporary Art">
+      </div>
+      <div class="sns">
+        <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H8v4h2v8h4v-8h3l1-4h-4V8z"/></svg></a>
+        <a href="#" aria-label="X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 3h3.3l-7.2 8.2L22 21h-6.6l-5.2-6.8L4.3 21H1l7.7-8.8L.6 3h6.8l4.7 6.2L17.5 3zm-1.2 16h1.8L6.5 4.9H4.6L16.3 19z"/></svg></a>
+        <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .6 12a31 31 0 0 0 .4 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .4-4.8 31 31 0 0 0-.4-4.8zM9.7 15.1V8.9L15.5 12l-5.8 3.1z"/></svg></a>
+        <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+      </div>
+    </div>
+  </div>
+  <div class="copy">Copyright © Busan Museum of Contemporary Art. All Rights Reserved.</div>
+</footer>
+
+<button class="to-top" id="toTop" type="button" aria-label="맨 위로 이동">
+  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 10l5-5 5 5"/></svg>
+  <span>TOP</span>
+</button>
+
+<script>
+(() => {
+  const $ = (s) => document.querySelector(s), toast = $('#grToast');
+  let timer = 0;
+  const say = m => { toast.textContent = m; toast.classList.add('on'); clearTimeout(timer); timer = setTimeout(() => toast.classList.remove('on'), 2200); };
+  /* 점선의 점 위치를 선택 메뉴 아래 초록 점에 맞춤(전시 페이지와 같음) */
+  const ul = document.querySelector('.gr-tabs ul');
+  const dot = () => {
+    const r = ul.querySelector('[aria-selected="true"]').getBoundingClientRect();
+    ul.style.setProperty('--dot-x', (r.left + r.width / 2 - ul.getBoundingClientRect().left - 5) + 'px');
+  };
+  dot(); addEventListener('resize', dot); if (document.fonts) document.fonts.ready.then(dot);
+  ul.addEventListener('click', e => { const b = e.target.closest('button[data-href]'); if (b && b.getAttribute('aria-selected') !== 'true') location.href = b.dataset.href; });
+  $('#grPrint').addEventListener('click', () => window.print());
+  $('#grShare').addEventListener('click', async () => {
+    const data = { title: document.title, url: location.href };
+    if (navigator.share) { try { await navigator.share(data); return; } catch (e) { if (e.name === 'AbortError') return; } }
+    try { await navigator.clipboard.writeText(data.url); say('주소를 복사했습니다'); }
+    catch (e) { /* http 에서는 clipboard API 가 없어 옛 방식으로 복사 */
+      const t = document.createElement('textarea'); t.value = data.url; t.style.position = 'fixed'; t.style.opacity = '0';
+      document.body.appendChild(t); t.select();
+      const ok = document.execCommand('copy'); t.remove();
+      say(ok ? '주소를 복사했습니다' : '주소를 복사하지 못했습니다');
+    }
+  });
+
+  /* 아래쪽 구역은 화면에 들어올 때 떠오름 */
+  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const io = new IntersectionObserver(list => list.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.replace('wait', 'show'); io.unobserve(e.target);
+  }), { rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.gr-rv').forEach(el => {
+    if (el.getBoundingClientRect().top < innerHeight) return;
+    el.classList.add('wait'); io.observe(el);
+  });
+})();
+</script>
+<script>
+(() => {
+  const D = {"g1":{"floor":"b1","lb":"B1","fl":"지하 1층 · 전시 및 문화체험","ko":"전시실 1 · 소장품섬","en":"gallery 1 · busan MoCA collection","short":"미술관 소장품을 소개하는 전시공간","desc":"부산현대미술관이 수집하고 보존하는 소장품을 다양한 주제와 시각으로 소개하는 전시공간입니다.","photo":"room1.webp","cap":"전시실 1 전시 전경","link":["collection.html","소장품 보기"],"keys":"전시 소장품 소장품섬 작품 관람","kind":"room","shape":"420.1,658.7 724.3,608.0 724.3,795.8 420.1,848.4","zoom":"252 536 640 384"},"g2":{"floor":"b1","lb":"B1","fl":"지하 1층 · 전시 및 문화체험","ko":"전시실 2","en":"gallery 2","short":"지하 1층 전시공간","desc":"지하 1층 전시공간","photo":"room2.webp","cap":"전시실 2 입구 · 《2024 부산모카 플랫폼》","link":null,"keys":"전시 작품 관람","kind":"room","shape":"420.1,262.4 724.3,262.4 724.3,608.0 420.1,658.7","zoom":"110 183 925 555"},"g3":{"floor":"b1","lb":"B1","fl":"지하 1층 · 전시 및 문화체험","ko":"전시실 3","en":"gallery 3","short":"지하 1층 전시공간","desc":"지하 1층 전시공간","photo":"room3.webp","cap":"전시실 3 전시 전경","link":null,"keys":"전시 작품 관람","kind":"room","shape":"80.2,67.1 724.3,63.4 724.3,262.4 420.1,262.4 420.1,414.6 80.2,388.3","zoom":"0 0 966 580"},"book":{"floor":"b1","lb":"B1","fl":"지하 1층 · 전시 및 문화체험","ko":"책그림섬","en":"children's library","short":"을숙도 갈대숲을 닮은 어린이 독서공간","desc":"을숙도의 갈대숲을 모티브로 조성된 어린이 독서공간입니다. 국내외 그림책, 예술도서, 팝업북, 독립출판물을 아홉 가지 주제의 서가에서 만날 수 있습니다.","photo":"bookisland.webp","cap":"책그림섬 내부","link":["facilities.html","공간 & 편의시설 보기"],"keys":"아이 어린이 아기 책 읽 독서 그림책 도서 가족 키즈 놀","kind":"room","shape":"1013.6,335.7 1169.4,335.7 1169.4,591.1 1013.6,591.1","zoom":"740 271 640 384"},"nurse":{"floor":"b1","lb":"B1","fl":"지하 1층 · 전시 및 문화체험","ko":"수유실","en":"nursery","short":"지하 1층 수유실","desc":"지하 1층 수유실","photo":"illust-nurse.svg","cap":"수유실 예시 그림 · 실제 모습과 다릅니다","link":null,"keys":"수유 아기 유아 기저귀 젖 분유","kind":"room","shape":"863.3,241.8 970.4,241.8 970.4,296.2 863.3,296.2","zoom":"597 77 640 384"},"info":{"floor":"1f","lb":"1F","fl":"1층 · 전시 및 관람객 편의","ko":"매표·안내","en":"tickets · info","short":"관람 안내와 매표","desc":"관람객을 맞이하는 첫 번째 공간입니다. 전시 일정과 시설 이용, 관람 동선을 안내합니다.","photo":"info.webp","cap":"1층 로비의 안내데스크","link":["facilities.html","공간 & 편의시설 보기"],"keys":"안내 매표 표 티켓 데스크 문의 분실 휠체어 유모차 대여 정문 입구","kind":"room","shape":"748.8,99.1 818.2,99.1 818.2,281.2 748.8,281.2","zoom":"464 0 640 384"},"locker":{"floor":"1f","lb":"1F","fl":"1층 · 전시 및 관람객 편의","ko":"물품보관함","en":"lockers","short":"짐을 맡기는 보관함","desc":"1층 후문 옆에 있는 물품보관함입니다.","photo":"illust-locker.svg","cap":"물품보관함 예시 그림 · 실제 모습과 다릅니다","link":["facilities.html","공간 & 편의시설 보기"],"keys":"짐 가방 보관 맡기 락커 라커 캐리어","kind":"room","shape":"748.8,450.2 818.2,450.2 818.2,500.9 748.8,500.9","zoom":"464 284 640 384"},"shop":{"floor":"1f","lb":"1F","fl":"1층 · 전시 및 관람객 편의","ko":"뮤지엄숍","en":"museum shop","short":"전시 도록과 아트상품","desc":"전시 도록과 부산현대미술관 아트상품을 만날 수 있는 공간입니다.","photo":"shop.webp","cap":"1층 로비의 뮤지엄숍","link":["facilities.html","공간 & 편의시설 보기"],"keys":"기념품 굿즈 선물 도록 아트상품 숍 샵 가게 사고 살","kind":"room","shape":"917.8,99.1 1015.4,99.1 1015.4,281.2 917.8,281.2","zoom":"647 0 640 384"},"g4":{"floor":"1f","lb":"1F","fl":"1층 · 전시 및 관람객 편의","ko":"전시실 4","en":"gallery 4","short":"1층 전시공간","desc":"1층 전시공간","photo":"room4.webp","cap":"전시실 4 전시 전경","link":null,"keys":"전시 작품 관람","kind":"room","shape":"320.6,69.0 500.9,80.3 500.9,99.1 748.8,99.1 748.8,790.2 354.4,861.5 354.4,609.9 529.0,579.8 529.0,418.3 384.4,407.0 384.4,283.1 320.6,283.1","zoom":"0 51 1380 828"},"yard":{"floor":"1f","lb":"1F","fl":"1층 · 전시 및 관람객 편의","ko":"을숙마당","en":"eulsuk madang","short":"카페와 이어진 1층 마당","desc":"카페와 이어진 1층 마당","photo":"illust-yard.svg","cap":"을숙마당 예시 그림 · 실제 모습과 다릅니다","link":null,"keys":"마당 휴식 쉬 만남","kind":"room","shape":"1060.5,512.2 1193.8,512.2 1193.8,679.4 1060.5,679.4","zoom":"740 404 640 384"},"cafe":{"floor":"1f","lb":"1F","fl":"1층 · 전시 및 관람객 편의","ko":"카페","en":"cafe","short":"관람 뒤 쉬어 가는 곳","desc":"전시 관람의 여운을 즐기며 편안하게 쉴 수 있는 공간입니다.","photo":"cafe.webp","cap":"카페","link":["facilities.html","공간 & 편의시설 보기"],"keys":"커피 카페 음료 마실 마시 차 휴식 쉬 디저트","kind":"room","shape":"1060.5,679.4 1193.8,679.4 1193.8,876.5 1060.5,876.5","zoom":"740 586 640 384"},"garden":{"floor":"1f","lb":"1F","fl":"1층 · 전시 및 관람객 편의","ko":"야외정원","en":"outdoor garden","short":"미술관 남쪽의 야외정원","desc":"미술관 남쪽의 야외정원","photo":"garden.webp","cap":"야외정원과 미술관 외관","link":null,"keys":"야외 정원 산책 바깥 잔디 쉬","kind":"room","shape":"352.5,936.6 1349.7,936.6 1349.7,1047.4 352.5,1047.4","zoom":"0 267 1380 828"},"park":{"floor":"1f","lb":"1F","fl":"1층 · 전시 및 관람객 편의","ko":"주차장","en":"parking","short":"자가용 이용 관람객 주차","desc":"자가용을 이용하는 관람객을 위한 주차시설입니다. 요금과 운영시간은 오시는 길에서 확인하실 수 있습니다.","photo":"illust-park.svg","cap":"주차장 예시 그림 · 실제 모습과 다릅니다","link":["directions.html","오시는 길 · 주차 안내"],"keys":"주차 자동차 자가용 차량 파킹 자전거 전기차","kind":"room","shape":"44.5,69.0 320.6,69.0 320.6,859.6 44.5,859.6","zoom":"0 50 1380 828"},"gatea":{"floor":"1f","lb":"1F","fl":"1층 · 전시 및 관람객 편의","ko":"정문","en":"gate A","short":"1층 정문 출입구","desc":"1층 정문 출입구","photo":null,"cap":"","link":null,"keys":"정문 앞문 출입 입구 출구","kind":"gate","shape":"827.6,76.5 906.5,76.5 906.5,127.2 827.6,127.2","zoom":"547 0 640 384"},"gateb":{"floor":"1f","lb":"1F","fl":"1층 · 전시 및 관람객 편의","ko":"후문","en":"gate B","short":"1층 후문 출입구","desc":"1층 후문 출입구","photo":null,"cap":"","link":null,"keys":"후문 뒷문 출입 입구 출구","kind":"gate","shape":"820.1,446.5 915.9,446.5 915.9,508.5 820.1,508.5","zoom":"548 286 640 384"},"g5":{"floor":"2f","lb":"2F","fl":"2층 · 전시 및 교육","ko":"전시실 5","en":"gallery 5","short":"회화·영상·사운드·퍼포먼스 전시","desc":"현대미술의 다양한 표현방식과 실험적인 예술을 소개하는 전시공간입니다. 회화, 영상, 설치, 사운드아트, 퍼포먼스 등 여러 장르의 작품을 선보입니다.","photo":"room5.webp","cap":"전시실 5 전시 전경","link":null,"keys":"전시 작품 관람 영상 사운드 퍼포먼스","kind":"room","shape":"339.4,69.0 810.7,108.4 810.7,463.4 872.7,807.1 99.0,942.3 38.9,604.2 375.0,542.3 375.0,446.5 343.1,442.7","zoom":"0 92 1380 828"},"lec1":{"floor":"2f","lb":"2F","fl":"2층 · 전시 및 교육","ko":"강의실 1","en":"lecture room 1","short":"교육 프로그램 강의실","desc":"교육 프로그램 강의실","photo":"illust-lec1.svg","cap":"강의실 1 예시 그림 · 실제 모습과 다릅니다","link":["education.html","교육 프로그램 보기"],"keys":"강의 교육 수업 강연 프로그램","kind":"room","shape":"1068.0,765.7 1214.5,765.7 1214.5,964.8 1068.0,964.8","zoom":"740 673 640 384"},"lec2":{"floor":"2f","lb":"2F","fl":"2층 · 전시 및 교육","ko":"강의실 2","en":"lecture room 2","short":"교육 프로그램 강의실","desc":"교육 프로그램 강의실","photo":"illust-lec2.svg","cap":"강의실 2 예시 그림 · 실제 모습과 다릅니다","link":["education.html","교육 프로그램 보기"],"keys":"강의 교육 수업 강연 프로그램","kind":"room","shape":"1068.0,668.1 1214.5,668.1 1214.5,765.7 1068.0,765.7","zoom":"740 525 640 384"},"lab1":{"floor":"2f","lb":"2F","fl":"2층 · 전시 및 교육","ko":"창작실 1","en":"lab 1","short":"만들기·창작 교육 공간","desc":"만들기·창작 교육 공간","photo":"lab1.webp","cap":"어린이 단체 교육 프로그램 부산모카 꼼지락 《소장품이 뭘까?》","link":["education.html","교육 프로그램 보기"],"keys":"창작 만들기 체험 교육 워크숍","kind":"room","shape":"1248.3,668.1 1359.1,668.1 1359.1,824.0 1248.3,824.0","zoom":"740 554 640 384"},"lab2":{"floor":"2f","lb":"2F","fl":"2층 · 전시 및 교육","ko":"창작실 2","en":"lab 2","short":"만들기·창작 교육 공간","desc":"만들기·창작 교육 공간","photo":"lab2.webp","cap":"교육 프로그램 《멀지만 가까운, 가깝지만 먼》(2024)","link":["education.html","교육 프로그램 보기"],"keys":"창작 만들기 체험 교육 워크숍","kind":"room","shape":"1248.3,824.0 1359.1,824.0 1359.1,1026.8 1248.3,1026.8","zoom":"740 711 640 384"},"moca":{"floor":"3f","lb":"3F","fl":"3층 · 연구 및 아카이브","ko":"모카이브","en":"mocarchive","short":"미술 자료를 열람하는 아카이브","desc":"전시, 소장품, 교육, 연구 활동으로 쌓인 기록과 문화예술 자료를 수집·보존하고 시민과 공유하는 아카이브 공간입니다. 자료는 현장에서 열람합니다.","photo":"moca.webp","cap":"모카이브 자료 열람 공간","link":["archive.html","모카이브 이용안내"],"keys":"아카이브 자료 열람 도서 연구 책 기록 논문 공부","kind":"room","shape":"938.4,108.4 1071.8,108.4 1071.8,339.4 938.4,339.4","zoom":"685 32 640 384"},"conf":{"floor":"3f","lb":"3F","fl":"3층 · 연구 및 아카이브","ko":"회의실","en":"conference room","short":"3층 회의실","desc":"3층 회의실","photo":"illust-conf.svg","cap":"회의실 예시 그림 · 실제 모습과 다릅니다","link":null,"keys":"회의","kind":"room","shape":"1250.2,223.0 1361.0,223.0 1361.0,339.4 1250.2,339.4","zoom":"740 89 640 384"},"curator":{"floor":"3f","lb":"3F","fl":"3층 · 연구 및 아카이브","ko":"학예연구실","en":"curatorial office","short":"업무 공간","desc":"학예연구사가 전시와 소장품, 교육을 연구하는 업무 공간입니다.","photo":"curator.webp","cap":"전시해설 프로그램 모습","link":null,"keys":"학예 연구","kind":"room","shape":"1071.8,668.1 1216.4,668.1 1216.4,964.8 1071.8,964.8","zoom":"688 609 692 415"},"admin":{"floor":"3f","lb":"3F","fl":"3층 · 연구 및 아카이브","ko":"관리팀","en":"administrative office","short":"업무 공간","desc":"미술관 운영과 행정을 맡는 업무 공간입니다.","photo":"illust-admin.svg","cap":"관리팀 예시 그림 · 실제 모습과 다릅니다","link":null,"keys":"관리팀 행정 사무","kind":"room","shape":"1250.2,668.1 1361.0,668.1 1361.0,824.0 1250.2,824.0","zoom":"740 554 640 384"},"director":{"floor":"3f","lb":"3F","fl":"3층 · 연구 및 아카이브","ko":"관장실","en":"director's office","short":"업무 공간","desc":"관장의 업무 공간입니다.","photo":"illust-director.svg","cap":"관장실 예시 그림 · 실제 모습과 다릅니다","link":null,"keys":"관장","kind":"room","shape":"1250.2,824.0 1361.0,824.0 1361.0,1026.8 1250.2,1026.8","zoom":"740 711 640 384"},"rest":{"floor":"rf","lb":"RF","fl":"루프탑 · 옥상 레스토랑","ko":"옥상 레스토랑","en":"rooftop restaurant","short":"낙동강·을숙도 전망의 식사 공간","desc":"낙동강과 을숙도의 자연을 바라보며 식사와 휴식을 즐길 수 있는 공간입니다.","photo":"restaurant.webp","cap":"옥상 레스토랑","link":["facilities.html","공간 & 편의시설 보기"],"keys":"식사 밥 점심 저녁 레스토랑 식당 먹 음식 전망 옥상 루프탑","kind":"room","shape":"1086.8,844.6 1257.7,844.6 1257.7,1049.3 1086.8,1049.3","zoom":"740 711 640 384"},"wc-b1":{"floor":"b1","lb":"B1","fl":"지하 1층 · 전시 및 문화체험","ko":"화장실","en":"restroom","short":"장애인 화장실 포함","desc":"장애인 화장실 포함","photo":"illust-wc.svg","cap":"화장실 입구 예시 그림 · 실제 모습과 다릅니다","link":null,"keys":"화장실 장애인 휠체어","kind":"wc","shape":"1013.6,37.1 1167.6,37.1 1167.6,215.5 1013.6,215.5","zoom":"740 0 640 384"},"wc-1f":{"floor":"1f","lb":"1F","fl":"1층 · 전시 및 관람객 편의","ko":"화장실","en":"restroom","short":"장애인 화장실 포함","desc":"장애인 화장실 포함","photo":"illust-wc.svg","cap":"화장실 입구 예시 그림 · 실제 모습과 다릅니다","link":null,"keys":"화장실 장애인 휠체어","kind":"wc","shape":"1060.5,99.1 1207.0,99.1 1207.0,249.3 1060.5,249.3","zoom":"740 0 640 384"},"wc-2f":{"floor":"2f","lb":"2F","fl":"2층 · 전시 및 교육","ko":"화장실","en":"restroom","short":"장애인 화장실 포함","desc":"장애인 화장실 포함","photo":"illust-wc.svg","cap":"화장실 입구 예시 그림 · 실제 모습과 다릅니다","link":null,"keys":"화장실 장애인 휠체어","kind":"wc","shape":"1068.0,108.4 1214.5,108.4 1214.5,256.8 1068.0,256.8","zoom":"740 0 640 384"},"wc-3f":{"floor":"3f","lb":"3F","fl":"3층 · 연구 및 아카이브","ko":"화장실","en":"restroom","short":"3층 화장실","desc":"3층 화장실","photo":"illust-wc-basic.svg","cap":"화장실 입구 예시 그림 · 실제 모습과 다릅니다","link":null,"keys":"화장실","kind":"wc","shape":"1250.2,561.0 1361.0,561.0 1361.0,668.1 1250.2,668.1","zoom":"740 423 640 384"},"wc-rf":{"floor":"rf","lb":"RF","fl":"루프탑 · 옥상 레스토랑","ko":"화장실","en":"restroom","short":"옥상 화장실","desc":"옥상 화장실","photo":"illust-wc-basic.svg","cap":"화장실 입구 예시 그림 · 실제 모습과 다릅니다","link":null,"keys":"화장실","kind":"wc","shape":"1075.5,760.1 1128.1,760.1 1128.1,846.5 1075.5,846.5","zoom":"740 611 640 384"}};
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const dlg = $('#flDlg'), result = $('#flResult'), q = $('#flQ');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const showFloor = fid => {
+    $$('.fl-floor').forEach(s => { s.hidden = s.dataset.floor !== fid; });
+    $$('.fl-tabs button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.floor === fid)));
+    $$('.fl-tw').forEach(g => g.classList.toggle('on', g.dataset.floor === fid));
+  };
+  const mark = id => $$('.fl-zone,.fl-pin,.fl-tag,.fl-list button').forEach(e => e.classList.toggle('on', e.dataset.id === id));
+  /* 사진 팝업이 화면 밖으로 나가면 아래로 펼치거나 옆으로 밀어 줌 */
+  const place = pin => {
+    const pop = pin.querySelector('.fl-pop');
+    if (!pop) return;
+    const r = pin.querySelector(':scope>b').getBoundingClientRect(), w = pop.offsetWidth, h = pop.offsetHeight;
+    const bar = document.querySelector('.tabs.gr-tabs').getBoundingClientRect().bottom;
+    const above = r.top - Math.max(bar, 0), below = innerHeight - r.bottom;
+    pop.classList.toggle('down', above < h + 20 && below > above);
+    const cx = r.left + r.width / 2, max = document.documentElement.clientWidth - 8;
+    pop.style.marginLeft = (cx - w / 2 < 8 ? 8 - cx + w / 2 : cx + w / 2 > max ? max - cx - w / 2 : 0) + 'px';
+  };
+  $$('.fl-pin').forEach(p => { p.addEventListener('mouseenter', () => place(p)); p.addEventListener('focus', () => place(p)); });
+  const hover = (id, on) => $$('.fl-zone[data-id="' + id + '"],.fl-pin[data-id="' + id + '"],.fl-tag[data-id="' + id + '"]').forEach(e => e.classList.toggle('on', on));
+  const toStage = () => { const r = $('#flMain').getBoundingClientRect(); if (r.top < 0 || r.top > innerHeight * 0.4) $('#flMain').scrollIntoView({ behavior: calm ? 'auto' : 'smooth' }); };
+  const focusSpace = id => { showFloor(D[id].floor); mark(id); toStage(); };
+
+  const open = id => {
+    const s = D[id];
+    if (!s || s.kind === 'staff') return;
+    const map = $('#flDlgMap');
+    map.querySelector('polygon').setAttribute('points', s.shape);
+    map.querySelector('image').setAttribute('href', 'images/floor-plan-' + s.floor + '.webp');
+    map.setAttribute('viewBox', s.zoom);
+    map.dataset.zoom = s.zoom;
+    $('#flDlgAll').textContent = '안내도 전체 보기';
+    $('#flDlgCap').textContent = s.ko + ' 위치 · ' + s.lb;
+    $('#flDlgLb').textContent = s.lb; $('#flDlgFl').textContent = s.fl;
+    $('#flDlgH').textContent = s.ko; $('#flDlgEn').textContent = s.en; $('#flDlgDesc').textContent = s.desc;
+    $('#flDlgFig').hidden = !s.photo;
+    $('#flDlgImg').src = s.photo ? 'images/floor-photo-' + s.photo : '';
+    $('#flDlgImg').alt = s.photo ? s.cap : '';
+    $('#flDlgImgCap').textContent = s.cap;
+    const a = $('#flDlgLink'); a.hidden = !s.link;
+    if (s.link) { a.href = s.link[0]; a.textContent = s.link[1] + ' →'; }
+    showFloor(s.floor); mark(id);
+    dlg.showModal(); dlg.scrollTop = 0;
+  };
+  $('#flDlgAll').addEventListener('click', e => {
+    const map = $('#flDlgMap'), full = map.getAttribute('viewBox') === map.dataset.zoom;
+    map.setAttribute('viewBox', full ? '0 0 1380 1095' : map.dataset.zoom);
+    e.target.textContent = full ? '위치 확대' : '안내도 전체 보기';
+  });
+  dlg.addEventListener('click', e => { if (e.target === dlg || e.target.closest('.fl-x')) dlg.close(); });
+
+  const clearResult = () => {
+    if (!result.firstChild) return;
+    const bar = document.querySelector('.fl-bar'), before = bar.getBoundingClientRect().top;
+    result.textContent = '';
+    const moved = bar.getBoundingClientRect().top - before;
+    if (moved) scrollBy({ top: moved, behavior: 'instant' });
+  };
+  $$('.fl-tabs button,.fl-ov-f').forEach(b => b.addEventListener('click', () => { clearResult(); showFloor(b.dataset.floor); mark(''); if (b.classList.contains('fl-ov-f')) toStage(); }));
+  $$('.fl-tw').forEach(g => {
+    const go = () => { clearResult(); showFloor(g.dataset.floor); mark(''); };
+    g.addEventListener('click', go);
+    g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+  });
+  document.querySelector('#flZoom').addEventListener('click', e => {
+    const b = e.currentTarget, main = document.querySelector('#flMain'), on = main.classList.toggle('zoom');
+    b.setAttribute('aria-pressed', on);
+    b.querySelector('span').textContent = on ? '축소 보기' : '확대 보기';
+    if (on) main.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  });
+  $$('.fl-mode button[data-mode]').forEach(b => b.addEventListener('click', () => {
+    $$('.fl-mode button[data-mode]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    $$('.fl-canvas').forEach(c => { c.hidden = c.dataset.view !== b.dataset.mode; });
+  }));
+  $$('.fl-zone:not(.staff):not(.gate),.fl-pin,.fl-list button:not(.gate),.fl-fac .fl-wc').forEach(el => el.addEventListener('click', () => open(el.dataset.id)));
+  $$('.fl-list button').forEach(b => {
+    b.addEventListener('mouseenter', () => hover(b.dataset.id, true));
+    b.addEventListener('mouseleave', () => { hover(b.dataset.id, false); b.classList.remove('on'); });
+    if (!b.classList.contains('gate')) return;
+    b.addEventListener('focus', () => hover(b.dataset.id, true));
+    b.addEventListener('blur', () => hover(b.dataset.id, false));
+    /* 정문·후문: 창을 열지 않고 도면에만 표시. 손가락으로 누른 경우는 도면이 보이게 올림 */
+    b.addEventListener('click', () => {
+      hover(b.dataset.id, true);
+      const c = document.querySelector('#fl-' + D[b.dataset.id].floor + ' .fl-canvas:not([hidden])');
+      if (matchMedia('(hover: none)').matches && c.getBoundingClientRect().top < 0) c.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'center' });
+    });
+  });
+  $$('.fl-ov li li button').forEach(b => b.addEventListener('click', () => focusSpace(b.dataset.id)));
+
+  /* 공간 찾기: 이름과 낱말이 겹치는 정도로 고름 */
+  const clean = s => s.toLowerCase().replace(/[\s·?!.,]/g, '');
+  const search = text => {
+    const v = clean(text);
+    result.textContent = '';
+    if (!v) return;
+    let list = Object.keys(D).map(id => {
+      const s = D[id], name = clean(s.ko);
+      let n = v.includes(name) || (v.length > 1 && name.includes(v)) ? 20 : 0;
+      s.keys.split(' ').forEach(k => { if (k && v.includes(k)) n += k.length; });
+      return { id, n };
+    }).filter(x => x.n > 0).sort((a, b) => b.n - a.n);
+    if (list.length) list = list.filter(x => x.n >= list[0].n * 0.6).slice(0, 5);
+    if (!list.length) {
+      const p = document.createElement('p'); p.textContent = '찾는 공간이 없습니다. 1층 매표·안내에 문의해 주세요.'; result.appendChild(p); return;
+    }
+    list.forEach((x, i) => {
+      const s = D[x.id], b = document.createElement('button');
+      b.type = 'button'; b.style.animationDelay = i * 60 + 'ms';
+      b.innerHTML = '<b></b><span><em></em></span>';
+      b.querySelector('b').textContent = s.lb;
+      b.querySelector('span').prepend(s.ko);
+      b.querySelector('em').textContent = s.short;
+      b.addEventListener('click', () => { [...result.children].forEach(c => c.classList.toggle('on', c === b)); focusSpace(x.id); });
+      result.appendChild(b);
+    });
+    result.firstChild.classList.add('on');
+    showFloor(D[list[0].id].floor); mark(list[0].id);
+  };
+  $('#flForm').addEventListener('submit', e => { e.preventDefault(); search(q.value); });
+  $$('.fl-chips button').forEach(b => b.addEventListener('click', () => { q.value = b.textContent; search(q.value); }));
+
+  /* 주소 뒤 #b1, #3f 로 층 바로 열기 */
+  const fromHash = () => { const h = location.hash.slice(1); showFloor(['b1', '1f', '2f', '3f', 'rf'].includes(h) ? h : '1f'); };
+  fromHash(); addEventListener('hashchange', fromHash);
+})();
+</script>
+</body>
+</html>
