@@ -31,7 +31,7 @@
     { t: '공지사항',  h: 'notice.html' },
     { t: '관람 안내', h: 'visit.html' },
     { t: '소장품',    h: 'collection.html' },
-    { t: '뮤지엄숍',  h: 'index.html#store' }
+    { t: '뮤지엄숍',  h: 'shop.html' }
   ];
   var QUICK = [LINKS[0], LINKS[1], LINKS[2], LINKS[3]];
 
@@ -140,11 +140,11 @@
     buildSitemap(body);
     initLang(body);
     /* AI 도슨트(캐릭터 동작·말풍선·채팅창) */
-    var chatCss = document.createElement('link'); chatCss.rel = 'stylesheet'; chatCss.href = 'moca-chat.css?v=10'; document.head.appendChild(chatCss);
-    var chatJs = document.createElement('script'); chatJs.src = 'moca-chat.js?v=11'; body.appendChild(chatJs);
+    var chatCss = document.createElement('link'); chatCss.rel = 'stylesheet'; chatCss.href = 'css/moca-chat.css?v=11'; document.head.appendChild(chatCss);
+    var chatJs = document.createElement('script'); chatJs.src = 'js/moca-chat.js?v=12'; body.appendChild(chatJs);
     /* 통합검색(상단 돋보기) */
-    var findCss = document.createElement('link'); findCss.rel = 'stylesheet'; findCss.href = 'moca-search.css?v=7'; document.head.appendChild(findCss);
-    var findJs = document.createElement('script'); findJs.src = 'moca-search.js?v=8'; body.appendChild(findJs);
+    var findCss = document.createElement('link'); findCss.rel = 'stylesheet'; findCss.href = 'css/moca-search.css?v=8'; document.head.appendChild(findCss);
+    var findJs = document.createElement('script'); findJs.src = 'js/moca-search.js?v=10'; body.appendChild(findJs);
     document.getElementById('sqAll').onclick = function () { window.mocaSitemap(true); };
   }
 
@@ -156,7 +156,7 @@
     { t: '소장품', h: 'collection.html', s: [] },
     { t: '도서·아카이브', s: [{ t: '모카이브', h: 'archive.html' }, { t: '책그림섬', h: 'bookisland.html', s: [{ t: '소개', h: 'bookisland.html' }, { t: '이용예약', h: 'bookisland-reserve.html' }, { t: '프로그램', h: 'bookisland-program.html' }, { t: '소식', h: 'bookisland-news.html' }] }, { t: '출판', h: 'publication.html' }] },
     { t: '소식', s: [{ t: '공지사항', h: 'notice.html' }, { t: '월별일정', h: 'schedule.html' }, { t: '보도자료', h: 'press.html' }] },
-    { t: '뮤지엄숍', s: [{ t: '소개' }, { t: '상품안내' }] },
+    { t: '뮤지엄숍', h: 'shop.html', s: [{ t: '소개', h: 'shop.html' }, { t: '상품안내', h: 'shop-products.html' }] },
     { t: '미술관 소개', h: 'greeting.html', s: [{ t: '인사말', h: 'greeting.html' }, { t: '연혁', h: 'history.html' }, { t: 'M.I(상징 체계)', h: 'symbol.html' }, { t: '층별안내', h: 'floors.html' }, { t: '조직 및 운영', h: 'organization.html' }] }
   ];
   function smLink(l) {

@@ -40,7 +40,12 @@
       if (!r.ok) throw new Error(r.status);
       return r.text();
     }).then(function (html) {
-      return { html: html, doc: new DOMParser().parseFromString(html, 'text/html') };
+      var doc = new DOMParser().parseFromString(html, 'text/html');
+      /* 페이지 자료(전시·도슨트·층별 목록)는 js/ 폴더의 페이지 스크립트에 있으므로 함께 읽음 */
+      var own = Array.prototype.filter.call(doc.querySelectorAll('script[src^="js/"]'), function (s) { return !/\/moca-/.test(s.getAttribute('src')); });
+      return Promise.all(own.map(function (s) {
+        return fetch(s.getAttribute('src'), { cache: 'no-cache' }).then(function (r) { return r.ok ? r.text() : ''; });
+      })).then(function (codes) { return { html: html + '\n' + codes.join('\n'), doc: doc }; });
     });
   }
   /* 스크립트 안의 'NAME = {...}' (JSON) 를 꺼냄 */
@@ -124,6 +129,14 @@
       });
       sections(p, '콘텐츠', 'facilities.html', '공간 & 편의시설', '.fc-sec');
     },
+    /* 뮤지엄숍 상품: js/shop-data.js 의 SHOP_ITEMS */
+    'shop-products.html': function (p) {
+      var i = p.html.indexOf('window.SHOP_ITEMS='), j = i < 0 ? -1 : p.html.indexOf(';\n', i);
+      if (j < 0) return;
+      JSON.parse(p.html.slice(i + 18, j)).forEach(function (o) {
+        item('콘텐츠', o.name, 'shop-item.html?id=' + o.id, { sub: '뮤지엄숍 › 상품안내', img: 'images/shop/' + o.imgs[0], body: o.desc + ' ' + o.opts.map(function (x) { return x.label; }).join(' ') + ' ' + o.opts[0].price + '원' });
+      });
+    },
     'floors.html': function (p) {
       var d = json(p.html, 'const D = {') || {};
       Object.keys(d).forEach(function (k) {
@@ -201,6 +214,8 @@
     ['도서·아카이브', '출판', 'publication.html', '발간물 전시 안내서 도록 백서 교육 활동지 PDF 자료 내려받기'],
     ['소식', '공지사항', 'notice.html', '알림'],
     ['소식', '보도자료', 'press.html', '언론 뉴스'],
+    ['뮤지엄숍', '뮤지엄숍 소개', 'shop.html', '굿즈 기념품 상품 매장 숍 shop'],
+    ['뮤지엄숍', '상품안내', 'shop-products.html', '굿즈 기념품 상품 가격 구매 숍 shop'],
     ['미술관 소개', '인사말', 'greeting.html', ''],
     ['미술관 소개', '연혁', 'history.html', '역사'],
     ['미술관 소개', 'M.I(상징 체계)', 'symbol.html', '로고 서체 색상'],

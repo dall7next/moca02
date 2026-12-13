@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>상품 구매 | 뮤지엄숍 | 부산현대미술관 Museum of Contemporary Art Busan</title>
+<script src="js/moca-embed.js"></script>
+<link rel="stylesheet" href="css/shop.css?v=7">
+<link rel="stylesheet" href="css/moca-common.css?v=108">
+<script src="js/moca-common.js?v=135" defer></script>
+<script src="vendor/anime.umd.min.js" defer></script>
+<script src="js/moca-mascot.js?v=91" defer></script>
+<script src="js/moca-transition.js"></script>
+</head>
+<body>
+
+<!-- ===================== MENU BAR (black, same as 메인) ===================== -->
+<div class="top">
+  <header id="hd">
+    <div class="hd">
+      <a href="index.html" class="logo"><img src="images/logo.svg" alt="부산현대미술관 MoCA Busan"></a>
+      <nav class="gnb">
+        <!-- 메뉴 구성(안) 1Depth · 2Depth · 3Depth 기준 -->
+        <div class="gnb-item">
+          <a href="visit.html">관람·예약 안내</a>
+          <ul class="gnb-sub">
+            <li><a href="visit.html">관람 안내</a></li>
+            <li><a href="reservation.html">온라인 예약</a></li>
+            <li><a href="directions.html">오시는 길</a></li>
+            <li><a href="facilities.html">공간 &amp; 편의시설</a></li>
+          </ul>
+        </div>
+        <div class="gnb-item">
+          <a href="exhibition.html">전시</a>
+          <ul class="gnb-sub">
+            <li><a href="exhibition.html#current">현재 전시</a></li>
+            <li><a href="exhibition.html#upcoming">예정 전시</a></li>
+            <li><a href="exhibition.html#past">지난 전시</a></li>
+          </ul>
+        </div>
+        <div class="gnb-item">
+          <a href="#" data-nolink="1">프로그램</a>
+          <ul class="gnb-sub">
+            <li><a href="education.html">교육</a></li>
+            <li><a href="culture.html">문화행사</a></li>
+            <li><a href="docent.html">도슨트</a></li>
+          </ul>
+        </div>
+        <a href="collection.html">소장품</a>
+        <div class="gnb-item">
+          <a href="#" data-nolink="1">도서·아카이브</a>
+          <ul class="gnb-sub">
+            <li><a href="archive.html">모카이브</a></li>
+            <li><a href="bookisland.html">책그림섬</a>
+              <ul class="gnb-sub3">
+                <li><a href="bookisland.html">소개</a></li>
+                <li><a href="bookisland-reserve.html">이용예약</a></li>
+                <li><a href="bookisland-program.html">프로그램</a></li>
+                <li><a href="bookisland-news.html">소식</a></li>
+              </ul>
+            </li>
+            <li><a href="publication.html">출판</a></li>
+          </ul>
+        </div>
+        <div class="gnb-item">
+          <a href="#" data-nolink="1">소식</a>
+          <ul class="gnb-sub">
+            <li><a href="notice.html">공지사항</a></li>
+            <li><a href="schedule.html">월별일정</a></li>
+            <li><a href="press.html">보도자료</a></li>
+          </ul>
+        </div>
+        <div class="gnb-item">
+          <a href="shop.html">뮤지엄숍</a>
+          <ul class="gnb-sub">
+            <li><a href="shop.html">소개</a></li>
+            <li><a href="shop-products.html" aria-current="page">상품안내</a></li>
+          </ul>
+        </div>
+        <div class="gnb-item">
+          <a href="greeting.html">미술관 소개</a>
+          <ul class="gnb-sub">
+            <li><a href="greeting.html">인사말</a></li>
+            <li><a href="history.html">연혁</a></li>
+            <li><a href="symbol.html">M.I(상징 체계)</a></li>
+            <li><a href="floors.html">층별안내</a></li>
+            <li><a href="organization.html">조직 및 운영</a></li>
+          </ul>
+        </div>
+      </nav>
+      <div class="util">
+        <a href="#" class="lang hd-ic" data-nolink="1" aria-label="언어 선택 (ENG)" title="ENG"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path d="M2.8 12h18.4M12 2.8c2.6 2.5 3.9 5.600 3.9 9.2s-1.300 6.700-3.9 9.2c-2.600-2.500-3.900-5.600-3.9-9.2s1.3-6.7 3.9-9.2z"/></svg></a>
+        <a href="#" class="lang hd-ic" data-nolink="1" aria-label="검색" title="검색"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7.6"/><path d="M16.600 16.600L21 21"/></svg></a>
+        <button class="burger" aria-label="메뉴"><i></i><i></i><i></i></button>
+      </div>
+    </div>
+  </header>
+</div>
+
+<!-- ===================== PAGE HEAD ===================== -->
+<section class="page-head">
+  <div class="wrap">
+    <div class="inner">
+      <p class="kicker">MUSEUM SHOP · PRODUCTS</p>
+      <div class="ph-row">
+        <h1>상품안내</h1>
+        <nav class="crumb" aria-label="현재 위치"><a href="index.html" aria-label="홈"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7M6.5 9.5V20h11V9.5"/></svg></a><span>›</span>뮤지엄숍<span>›</span>상품안내<span>›</span><b id="crumbName">상품</b></nav>
+      </div>
+      <nav class="subnav" aria-label="뮤지엄숍 하위 메뉴"><ul><li><a href="shop.html">소개</a></li><li><a href="shop-products.html" aria-current="page">상품안내</a></li></ul></nav>
+    </div>
+  </div>
+</section>
+
+<main class="page sh">
+  <div class="wrap"><div class="inner">
+    <div class="back-row"><a class="sh-back" href="shop-products.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>상품목록</a><span class="back-dots" aria-hidden="true"></span></div>
+    <section class="sh-item">
+      <div class="sh-gal"><div class="main"><img id="galMain" alt=""></div><ul id="galThumbs"></ul></div>
+      <div class="sh-info">
+        <div id="itCat"></div>
+        <h2 id="itName"></h2>
+        <p class="en2" id="itEn" lang="en"></p>
+        <p class="desc" id="itDesc"></p>
+        <div class="sh-price" id="itPrice"></div>
+        <div class="sh-field" id="itOptField"><b>옵션</b><div class="sh-opts" id="itOpts"></div></div>
+        <div class="sh-field"><b>수량</b><span class="sh-qty"><button type="button" id="qMinus" aria-label="수량 줄이기">−</button><output id="qOut" aria-live="polite">1</output><button type="button" id="qPlus" aria-label="수량 늘리기">+</button></span><span class="sh-stock" id="itStock"></span></div>
+        <div class="sh-total"><span>합계</span><strong id="itTotal"></strong></div>
+        <div class="sh-buy"><button type="button" class="sh-btn" id="itBuy">구매하기</button><a class="sh-btn line" href="shop.html#shStore">매장 안내</a></div>
+        <p class="hint">매장(1층 로비)에서도 같은 가격으로 구매할 수 있습니다. 재고는 매장 사정에 따라 달라질 수 있습니다.</p>
+      </div>
+    </section>
+    <section class="sh-sec">
+      <div class="sh-h2"><div><span class="sh-en">more items</span><h2 id="itMoreTitle">다른 상품</h2></div><a class="sh-btn line" id="itMoreLink" href="shop-products.html">모두 보기<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      <div class="sh-grid" id="itMore"></div>
+    </section>
+    <dialog class="sh-dlg" id="buyDlg" aria-labelledby="dlgTitle">
+      <form method="dialog">
+        <div id="dlgStep1">
+          <h3 id="dlgTitle">주문 확인</h3>
+          <div class="row"><img id="dlgImg" alt=""><div><b id="dlgName"></b><small id="dlgOpt"></small></div></div>
+          <fieldset><legend>받는 방법</legend>
+            <label><input type="radio" name="recv" checked> 매장에서 받기 (1층 로비 뮤지엄숍)</label>
+            <label><input type="radio" name="recv"> 택배로 받기 (배송비 별도)</label>
+          </fieldset>
+          <div class="sum"><span>결제 금액</span><strong id="dlgSum"></strong></div>
+          <p class="warn">샘플 시안 화면입니다. 실제 운영 때 이 단계에서 결제 서비스로 연결됩니다.</p>
+          <div class="acts"><button type="button" class="sh-btn line" data-close>취소</button><button type="button" class="sh-btn" id="dlgNext">결제하기</button></div>
+        </div>
+        <div id="dlgStep2" hidden>
+          <div class="done"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5"/></svg><h3>결제 화면으로 이동합니다</h3><p>시안에서는 여기까지 보여 드립니다.</p></div>
+          <div class="acts"><button type="button" class="sh-btn line" data-close>닫기</button><a class="sh-btn" href="shop-products.html">다른 상품 보기</a></div>
+        </div>
+      </form>
+    </dialog>
+  </div></div>
+</main>
+
+<!-- ===================== FOOTER ===================== -->
+<footer>
+  <div class="wrap ft">
+    <div>
+      <address>
+        <b>(49300) 부산광역시 사하구 낙동남로 1191 (하단동) 부산현대미술관</b><br>
+        TEL. 051-220-7400 &nbsp;|&nbsp; FAX. 051-220-7410<br>
+        화 – 일 AM 10:00 – PM 6:00 (입장마감 PM 5:30)<br>
+        1월 1일, 매주 월요일 휴관
+      </address>
+      <a href="#" class="mail en">info@moca.example</a>
+    </div>
+    <nav class="ft-col" aria-label="푸터 바로가기">
+      <h5>MENU</h5>
+      <div class="ft-menu">
+        <a href="exhibition.html#current">현재 전시</a>
+        <a href="#" data-nolink="1">프로그램</a>
+        <a href="notice.html">공지사항</a>
+        <a href="visit.html">관람 안내</a>
+      </div>
+    </nav>
+    <div class="ft-col">
+      <h5>POLICY</h5>
+      <div class="ft-links">
+        <a href="#">개인정보처리방침</a>
+        <a href="#">저작권 보호정책</a>
+        <a href="#">이메일 무단수집 거부안내</a>
+        <a href="#">미술관 SNS 소개 안내</a>
+      </div>
+    </div>
+    <div class="ft-brand">
+      <div class="ft-logo">
+        <img src="images/logo-footer.svg" alt="부산현대미술관 Busan Museum of Contemporary Art">
+      </div>
+      <div class="sns">
+        <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H8v4h2v8h4v-8h3l1-4h-4V8z"/></svg></a>
+        <a href="#" aria-label="X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 3h3.3l-7.2 8.2L22 21h-6.6l-5.2-6.8L4.3 21H1l7.7-8.8L.6 3h6.8l4.7 6.2L17.5 3zm-1.2 16h1.8L6.5 4.9H4.6L16.3 19z"/></svg></a>
+        <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .6 12a31 31 0 0 0 .4 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .4-4.8 31 31 0 0 0-.4-4.8zM9.7 15.1V8.9L15.5 12l-5.8 3.1z"/></svg></a>
+        <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+      </div>
+    </div>
+  </div>
+  <div class="copy">Copyright © Busan Museum of Contemporary Art. All Rights Reserved.</div>
+</footer>
+
+<button class="to-top" id="toTop" type="button" aria-label="맨 위로 이동">
+  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 10l5-5 5 5"/></svg>
+  <span>TOP</span>
+</button>
+
+<script src="js/shop-data.js?v=7"></script>
+<script src="js/shop-core.js?v=7"></script>
+<script src="js/shop-item.js?v=7"></script>
+</body>
+</html>
