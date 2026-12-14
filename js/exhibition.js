@@ -243,6 +243,14 @@
     ]
   }); }
 
+  // 공생 직조·세상은 어떻게 읽히는가: 2026.12.11 개막 → 예정 전시에서 빼고 현재 전시 맨 앞으로
+  ['moca-1714075', 'moca-1714074'].forEach(id => {
+    const i = UPCOMING.findIndex(e => e.id === id); if (i < 0) return;
+    const [e] = UPCOMING.splice(i, 1);
+    Object.assign(e, { group: 'current', status: 'on', badge: '기획 전시' });
+    EXH.unshift(e);
+  });
+
   /* 샘플 현재 전시 10건: 목록 화면 확인용 가상 데이터 (실제 전시 정보로 바꿔 주세요) */
   const SAMPLE = [
     ['sample-01', '바다의 기억', '낙동강 하구의 소리와 풍경', '2026.09.05 – 2027.01.18', '전시실 1 (1층)', 'images/hero-02.webp', '기획 전시'],
