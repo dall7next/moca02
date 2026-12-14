@@ -7,6 +7,8 @@
     eco: { no: '03', en: 'ECO & SUSTAINABLE', ko: '친환경·가치소비', why: '재활용 소재와 친환경 제작, 지속가능성' },
     id: { no: '04', en: 'MUSEUM IDENTITY', ko: '뮤지엄 아이덴티티', why: '미술관 고유의 이미지와 상징을 담은 상품' }
   };
+  /* bestOnly: BEST SELLER 묶음에서만 보이는 사진별 단독 상품(전체·분류 목록과 개수에서는 빠짐) */
+  function inPick(p, k) { return p.pick === k; }
   function items() { return window.SHOP_ITEMS || []; }
   function won(n) { return Number(n || 0).toLocaleString('ko-KR'); }
   function pay(p, op) { return op.price; }
@@ -32,7 +34,7 @@
       '<div class="meta"><span class="sh-cat" data-cat="' + p.cat + '"><b>' + p.cat + '</b>' + CATS[p.cat].ko + '</span>' +
       '<h3>' + esc(p.name) + '</h3><p>' + esc(p.desc) + '</p><div class="sh-price">' + priceHTML(p, null, true) + '</div></div></a>';
   }
-  window.mocaShop = { CATS: CATS, PICKS: PICKS, items: items, won: won, pay: pay, priceHTML: priceHTML, soldOut: soldOut, ok: ok, img: img, esc: esc, card: card, ARROW: ARROW };
+  window.mocaShop = { CATS: CATS, PICKS: PICKS, items: items, inPick: inPick, won: won, pay: pay, priceHTML: priceHTML, soldOut: soldOut, ok: ok, img: img, esc: esc, card: card, ARROW: ARROW };
 
   /* 메뉴 고정 */
   var hd = document.querySelector('header');

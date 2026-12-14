@@ -1,7 +1,8 @@
 /* 뮤지엄숍 소개 */
 (function () {
   var S = window.mocaShop, all = S.items(), by = function (id) { return all.filter(function (p) { return p.id === id; })[0]; };
-  document.querySelectorAll('[data-count]').forEach(function (e) { var c = e.dataset.count; e.textContent = c === 'all' ? all.length : all.filter(function (p) { return p.cat === c; }).length; });
+  var base = all.filter(function (p) { return !p.bestOnly; });
+  document.querySelectorAll('[data-count]').forEach(function (e) { var c = e.dataset.count; e.textContent = c === 'all' ? base.length : base.filter(function (p) { return p.cat === c; }).length; });
 
   /* 첫 화면 모자이크: 6칸이 차례로 다른 상품으로 바뀜 (B·G·W 바탕이 섞이도록) */
   var tiles = [].slice.call(document.querySelectorAll('.sh-mosaic a'));
@@ -32,7 +33,7 @@
   /* 네 가지 추천 (주력상품 운영전략) */
   var box = document.getElementById('shPicks');
   box.innerHTML = Object.keys(S.PICKS).map(function (k) {
-    var g = S.PICKS[k], list = all.filter(function (p) { return p.pick === k; });
+    var g = S.PICKS[k], list = all.filter(function (p) { return S.inPick(p, k); });
     return '<section class="sh-pick"><span class="no">' + g.no + '</span><h3 lang="en">' + g.en + '</h3><strong>' + g.ko + '</strong><p class="why">' + g.why + '</p><ul>' +
       list.map(function (p) { return '<li><a href="shop-item.html?id=' + p.id + '"><img src="' + S.img(p) + '" alt="" loading="lazy"><span><b>' + S.esc(p.name) + '</b><small>' + S.won(S.pay(p, p.opts[0])) + '원</small></span></a></li>'; }).join('') +
       '</ul></section>';

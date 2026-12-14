@@ -1,6 +1,6 @@
 /* 뮤지엄숍 상품안내: 컬렉션·추천 묶음·검색·정렬 */
 (function () {
-  var S = window.mocaShop, all = S.items(), $ = function (s) { return document.querySelector(s); };
+  var S = window.mocaShop, every = S.items(), all = every.filter(function (p) { return !p.bestOnly; }), $ = function (s) { return document.querySelector(s); };
   var PER = 16, q = new URLSearchParams(location.search), st = { cat: q.get('cat') || 'all', pick: q.get('pick') || '', word: q.get('q') || '', sort: 'base', page: Math.max(1, parseInt(q.get('p'), 10) || 1) };
   if (!/^(all|B|G|W)$/.test(st.cat)) st.cat = 'all';
   var cats = $('#shCats'), picks = $('#shPicksBar'), grid = $('#shGrid'), pager = $('#shPager'), input = $('#shWord');
@@ -12,9 +12,9 @@
   input.value = st.word;
   function list() {
     var w = st.word.trim().toLowerCase().split(/\s+/).filter(Boolean);
-    var a = all.filter(function (p) {
+    var a = (st.pick === 'best' ? every : all).filter(function (p) {
       if (st.cat !== 'all' && p.cat !== st.cat) return false;
-      if (st.pick && p.pick !== st.pick) return false;
+      if (st.pick && !S.inPick(p, st.pick)) return false;
       var hay = (p.name + ' ' + p.en + ' ' + p.desc + ' ' + S.CATS[p.cat].ko + ' ' + p.opts.map(function (o) { return o.label; }).join(' ')).toLowerCase();
       return w.every(function (x) { return hay.indexOf(x) > -1; });
     });

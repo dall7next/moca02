@@ -59,7 +59,7 @@
   dlg.addEventListener('click', function (e) { if (e.target === dlg || e.target.closest('[data-close]')) dlg.close(); });
 
   /* 같은 컬렉션의 다른 상품 */
-  var more = all.filter(function (x) { return x.cat === p.cat && x.id !== p.id; });
+  var more = all.filter(function (x) { return x.cat === p.cat && x.id !== p.id && !x.bestOnly; });
   more.sort(function () { return Math.random() - .5; });
   $('#itMore').innerHTML = more.slice(0, 4).map(S.card).join('');
   $('#itMoreLink').href = 'shop-products.html?cat=' + p.cat;
