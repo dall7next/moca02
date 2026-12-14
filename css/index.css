@@ -130,10 +130,24 @@
   #exhibition{position:relative;isolation:isolate}
   #exhibition::before{content:"";position:absolute;inset:0;z-index:-1;background:url(../images/octagon-pattern.webp) repeat center top/456px auto;opacity:.3;pointer-events:none;transition:opacity .8s ease}
   #exhibition::after{content:"";position:absolute;inset:0;z-index:-1;background:url(../images/handwriting-pattern.webp) repeat center top/940px auto;opacity:0;filter:grayscale(1);pointer-events:none;transition:opacity .8s ease}
-  #exhibition[data-slide="1"]::before{opacity:0}
-  #exhibition[data-slide="1"]::after{opacity:.5}
+  #exhibition[data-slide="0"]::before,#exhibition[data-slide="1"]::before,#exhibition[data-slide="3"]::before{opacity:0}
+  #exhibition[data-slide="3"]::after{opacity:.5}
+  /* 공생 직조 슬라이드: 포스터의 직조 무늬를 회색으로 은근히 반복 */
+  .exh-bgpat{position:absolute;inset:0;z-index:-1;background:url(../images/symbiotic-pattern.webp) repeat center top/445px auto;opacity:0;pointer-events:none;transition:opacity .8s ease}
+  #exhibition[data-slide="1"] .exh-bgpat.pat-sym{opacity:.22}
+  /* 세상은 어떻게 읽히는가 슬라이드: 포스터의 글자 격자를 회색으로 은근히 반복 */
+  .exh-bgpat.pat-read{background:url(../images/reading-pattern.webp) repeat center top/604px auto}
+  #exhibition[data-slide="0"] .exh-bgpat.pat-read{opacity:.07}
+  /* 흰 판 가장자리에서 무늬가 서서히 사라지도록(새·새·의자 화면처럼 자연스럽게) */
+  .exh-bgpat{-webkit-mask-image:linear-gradient(90deg,#000 calc(50% - 900px),transparent calc(50% - 620px),transparent calc(50% + 620px),#000 calc(50% + 900px)),linear-gradient(#000 0,transparent 120px,transparent calc(100% - 60px),#000 100%);mask-image:linear-gradient(90deg,#000 calc(50% - 900px),transparent calc(50% - 620px),transparent calc(50% + 620px),#000 calc(50% + 900px)),linear-gradient(#000 0,transparent 120px,transparent calc(100% - 60px),#000 100%);-webkit-mask-composite:source-over;mask-composite:add}
   #exhibition>.wrap{background:var(--body-bg,#fff);box-shadow:0 0 160px 30px var(--body-bg,#fff)}
   #exhibition>.wrap{padding-top:40px;padding-bottom:40px}
+  /* 모든 전시 슬라이드: 흰 판을 반투명하게 해 뒤 배경 무늬가 은은하게 비치도록 */
+  #exhibition>.wrap{transition:background-color .8s ease,box-shadow .8s ease}
+  #exhibition>.wrap{background:color-mix(in srgb,var(--body-bg,#fff) 55%,transparent);box-shadow:0 0 160px 30px color-mix(in srgb,var(--body-bg,#fff) 55%,transparent)}
+  #exhibition .exh-bgpat{-webkit-mask-image:none;mask-image:none}
+  /* 전시 내용(포스터·글) 칸은 투명 효과 없이 흰 바탕으로 또렷하게 */
+  #exhibition .exh-body{background:var(--body-bg,#fff);box-shadow:0 0 0 24px var(--body-bg,#fff),0 0 40px 30px color-mix(in srgb,var(--body-bg,#fff) 90%,transparent)}
   .exh-body{position:relative}
   /* 전시 슬라이드: 한 번에 하나씩, 페이드로 전환 */
   .exh-slide{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:stretch}

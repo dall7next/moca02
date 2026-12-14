@@ -230,21 +230,73 @@
   }));
   UPCOMING.splice(UPCOMING.findIndex(e => e.id === 'up-01') + 1, 0, ...UP_MOCA); // 겨울 빛의 산책 다음, 물결의 언어 앞
   // 공생 직조: 누리집 작은 이미지 대신 받은 포스터 사용
-  { const sc = UPCOMING.find(e => e.id === 'moca-1714074'); if (sc) { sc.img = sc.hero = sc.detailImg = 'images/symbiotic-couture-poster.jpg'; sc.sub = sc.lead = 'Symbiotic Couture · 지속가능한 미래 의복'; } }
+  { const sc = UPCOMING.find(e => e.id === 'moca-1714074'); if (sc) { sc.img = sc.hero = sc.detailImg = 'images/symbiotic-couture-poster.jpg'; sc.sub = sc.lead = 'Symbiotic Couture · 지속가능한 미래 의복';
+    // 받은 전시 자료와 기사(서부산신문·THE NEWS·아이뉴스24·국제뉴스, 2026.12.08)를 바탕으로 다시 작성
+    Object.assign(sc, {
+      period: '2026.12.11 – 2027.03.07', place: '부산현대미술관 2층 전시실 5', curator: '하상민 학예연구사',
+      artists: '공모 선정 5개 팀 · 사위, 어나더선데이, ∇그레디언트, 팀엑시스트, 노드 트리 코퍼스',
+      works: '인터랙티브 미디어아트, 키네틱 아트, 인공지능·데이터·영상·사운드를 활용한 뉴미디어아트와 연구·제작 과정 자료',
+      more: [['영문명', '2026 BusanMoCA Platform_Symbiotic Couture'], ['관람 시간', '10:00~18:00 (17:30 입장 마감)'], ['휴관일', '매주 월요일, 1월 1일'], ['관람료', '무료 (부산시 통합예약시스템 사전 접수, 잔여석 현장 접수)'], ['문의', '051-220-7400']],
+      desc: [
+        '《2026 부산현대미술관 플랫폼_공생 직조》는 인간과 자연, 기술이 서로 연결되어 만들어 가는 새로운 공생의 가능성을 탐구하는 전시입니다.',
+        '2023년부터 이어 온 부산현대미술관의 연례 기획전 《부산현대미술관 플랫폼》은 동시대 예술의 초학제적 연구를 실험적인 방식으로 소개해 왔습니다. 그동안 인간과 자연, 환경의 연결을 통해 지속 가능한 미래를 살펴본 데 이어, 네 번째인 올해는 지속 가능한 소재와 윤리적인 생산 방식, 미래 의복과 웨어러블 기술을 바탕으로 인간·자연·기술이 함께 연대하고 회복하는 ‘진화된 공생’의 의미를 묻습니다.',
+        '전시 제목의 ‘직조’는 단순히 무언가를 만드는 일이 아니라, 서로 다른 실이 교차하며 하나의 직물을 완성하듯 인간과 자연, 기계와 기술이 새롭게 관계를 맺고 연대하는 과정을 뜻합니다. 관람객은 오늘날 약해지거나 끊어진 관계를 돌아보며 공생적 연대의 회복을 함께 생각해 볼 수 있습니다.',
+        '공모를 통해 선정된 5개 팀은 인터랙티브 미디어아트, 키네틱 아트, 인공지능, 데이터, 영상과 사운드 등을 접목한 뉴미디어아트 작품과 함께, 각 프로젝트의 연구·제작 과정을 담은 자료를 선보입니다.'
+      ],
+      lists: [
+        { title: '참여 팀',
+          figs: [
+            { img: 'images/symbiotic-work-1.webp', cap: '유리 상자 안 이끼 덩어리를 빛나는 실이 감싼 설치' },
+            { img: 'images/symbiotic-work-2.webp', cap: '빛을 내는 투명 웨어러블 의복과 물결 영상 화면' },
+            { img: 'images/symbiotic-work-3.webp', cap: '여러 층으로 짜인 직기(베틀) 구조 도면' },
+            { img: 'images/symbiotic-work-4.webp', cap: '흰 옷을 입은 인물들이 겹쳐 보이는 영상 이미지' }
+          ],
+          figNote: '이미지 출처: 서부산신문 「2026 부산현대미술관 플랫폼, ‘공생 직조’ 개최」(2026.12.08) 기사 사진',
+          items: [
+          { no: '01', title: '사위', en: 'sawe', desc: '박제호, 정의석, 이재환, 공하임, 서영진' },
+          { no: '02', title: '어나더선데이', en: 'Another Sunday', desc: '조소희, 원아름, 이재정, 차예슬 · 바다에서 회수한 폐그물을 소재로 영상과 사운드, 움직이는 기계 장치를 결합한 프로젝트 〈유령어업〉(2026, 부산현대미술관 지원 제작)을 선보입니다.' },
+          { no: '03', title: '∇그레디언트', en: '∇Gradient', desc: '김다솜, 유미루, 서바다' },
+          { no: '04', title: '팀엑시스트', en: 'Team XIST', desc: '김원종, 한정호, 장호재' },
+          { no: '05', title: '노드 트리 코퍼스', en: 'NODE TREE Corpus', desc: '이화영, 정강현, 이상옥, 강정아, 남궁예은' }
+        ] },
+        { title: '연계 프로그램', items: [
+          { no: '01', title: '아티스트 토크', desc: '참여 작가와 대화를 나누며 작품 제작 과정을 들어 봅니다.' },
+          { no: '02', title: '공생 팔찌 만들기', desc: '전시실 안 직조 공방에서 누구나 직접 실을 엮어 보는 관람객 참여형 체험입니다.' },
+          { no: '03', title: '직조 워크숍', desc: '가족 단위 관람객을 위한 직조 체험 활동입니다.' },
+          { no: '04', title: '스페셜 스크리닝', desc: '국내외 단편영화와 다큐멘터리를 상영합니다.' },
+          { no: '05', title: '특별 초청 강연 〈새로운 태피스트리: 미래의 실들〉', en: 'The New Tapestry: Threads of the Future', desc: '국제 태피스트리 작가를 초청해 직조 예술의 현재와 미래를 이야기하는 강연 시리즈입니다.' },
+          { no: '06', title: '퍼포먼스', desc: '전시 작품과 연계한 공연입니다.' },
+          { no: '※', title: '참여 안내', desc: '연계 프로그램은 모두 무료이며, 세부 일정은 부산현대미술관 홈페이지에서 안내합니다.' }
+        ] }
+      ]
+    }); } }
   // 세상은 어떻게 읽히는가: 받은 공식 포스터와 누리집 전시 소개 전문
   { const rw = UPCOMING.find(e => e.id === 'moca-1714075'); if (rw) Object.assign(rw, {
-    img: 'images/reading-world-poster.webp', hero: 'images/reading-world-poster.webp', detailImg: 'images/reading-world-poster.webp',
+    img: 'images/reading-world-poster-full.webp', hero: 'images/reading-world-poster.webp', detailImg: 'images/reading-world-poster.webp',
     sub: 'The Labor of Reading the World', lead: 'The Labor of Reading the World',
-    place: '부산현대미술관 전시실 2 및 전시실 3 (지하 1층), 전시실 4 (1층)', artists: '국내외 작가 총 20명(팀)',
-    works: '회화, 영상, 설치, 아카이브, 소설, 시 등', curator: '최상호 학예연구사',
+    // 받은 전시 자료(전시 개요·소개 문안·주요 작품)로 다시 작성 (출품작 수는 자료마다 250여·280여 점으로 달라 미술관 확인 필요)
+    title: '세상은 어떻게 읽히는가', place: '부산현대미술관 지하 1층 전시실 2·3, 1층 전시실 4',
+    artists: '국내외 61명(팀) · 조셉 코수스, 바바라 크루거, 존 조르노, 라이얀 타베트, 안규철, 장영혜중공업 등',
+    works: '회화, 사진, 설치, 영상, 사운드, 퍼포먼스 등 280여 점 (부산시 보도자료 기준)', curator: '최상호 학예연구사',
+    more: [['영문명', 'The Labor of Reading the World'], ['관람 시간', '10:00~18:00 (17:30 입장 마감)'], ['휴관일', '매주 월요일, 1월 1일'], ['관람료', '무료'], ['문의', '051-220-7400']],
     desc: [
-      '미술관의 오랜 기간동안 고수해 온 관습적 전제인 ‘관람’이라는 수동적 응시의 태도를 유예하고 ‘독해’라는 고단한 인식론적 노동을 제안하는 전시로, 예술 경험의 위상을 감각적 차원에서 해석학적 차원으로 전이하고 확장하며, 관람 행위에 대한 재사유를 시도한다.',
-      '미술관이 전제로 삼아 온 관람이라는 수동적 응시를 잠정 중단하고 관객이 작품과 세계를 읽는 독해의 행위로 진입하도록 요구한다. 읽기를 단순한 정보 해독이 아니라 의미가 지연되고 충돌하는 지점에서 구조를 파악하고 해석을 구성하는 인식론적 노동으로 제시하고 이를 통해 예술 경험의 중심을 즉각적 감각의 소비에서 해석의 형성과 오독의 가능성으로 이동시키고자 한다.'
+      '《세상은 어떻게 읽히는가》는 우리가 일상에서 마주하는 글과 이미지가 세상을 이해하고 인식하는 방식에 어떠한 영향을 미치는지 탐구하는 국제 기획전입니다.',
+      '국내외 작가 61명(팀)이 참여하는 이번 전시는 회화, 사진, 영상, 설치, 사운드, 퍼포먼스 등 다양한 예술적 표현을 통해 언어와 이미지의 관계를 조명합니다.',
+      '전시장은 한 권의 사전처럼 구성됩니다. 작품은 작가 이름의 한글 가나다순에 따라 배치되며, 관람객은 자신의 관심과 호기심에 따라 자유롭게 작품을 선택하고 감상할 수 있습니다. 사전에서 궁금한 단어를 찾듯, 마음이 가는 작품에서 시작해 나만의 순서로 세상을 읽어 보세요.',
+      '문자를 바라보고, 소리를 듣고, 직접 글을 쓰는 경험을 통해 익숙하게 받아들여 왔던 세상의 모습과 그 이면에 자리한 다양한 의미를 새롭게 발견하는 시간이 될 것입니다.'
+    ],
+    picks: [
+      { no: '01', title: '조셉 코수스 – 하나이자 세 개인 문', en: 'Joseph Kosuth, One and Three Doors, 1965', desc: '실제 문과 그 문을 찍은 사진, 사전에 적힌 문의 정의를 나란히 놓은 개념미술 작품입니다. 같은 대상이 실물과 이미지, 언어를 통해 어떻게 다르게 인식되는지 보여 줍니다.' },
+      { no: '02', title: '바바라 크루거 – 대형 한글 설치 작품', en: 'Barbara Kruger', img: 'images/reading-kruger.webp', alt: '미술관 로비 벽면을 채운 검은 바탕 흰 글씨의 대형 한글 설치 작품', desc: '미술관 로비 양쪽 벽면에 각각 약 18m와 20m 규모의 한글 신작 두 점을 설치했습니다. 커다란 문자와 질문으로 관람객에게 직접 말을 건넵니다.' },
+      { no: '03', title: '존 조르노 – 전화로 듣는 시', en: 'John Giorno, Dial-A-Poem', desc: '관람객이 다이얼 전화기의 수화기를 들고 시인과 예술가들의 낭독을 듣는 참여형 작품입니다. 문학과 사운드, 일상의 사물을 하나로 엮습니다.' },
+      { no: '04', title: '라이얀 타베트 – 모두를 위한 아랍어', en: 'Rayyane Tabet, Arabic for All', img: 'images/reading-tabet.webp', alt: '흰 벽에 검은 아랍어 문자를 크게 늘어놓은 벽화 작품', desc: '아랍어 문자를 임의로 늘어놓아 아름다운 서예처럼 보이지만 실제로는 뜻을 전하지 않는 글자로, 언어와 이미지의 관계를 묻습니다.' },
+      { no: '05', title: '안규철 – 1000명의 시(詩)', en: 'Ahn Kyuchul', desc: '관람객이 마음에 드는 시를 골라 직접 옮겨 적는 참여형 신작입니다. 완성된 두 장 가운데 한 장은 전시장에 남기고, 다른 한 장은 관람객이 가져갈 수 있습니다.' },
+      { no: '06', title: '장영혜중공업 – 이게 다인가요?', en: 'YOUNG-HAE CHANG HEAVY INDUSTRIES', desc: '음악에 맞춰 세 개의 화면에 서로 다른 문장이 빠르게 나타나는 미디어아트 작품입니다. 어느 화면에 집중하느냐에 따라 서로 다른 이야기를 경험하게 됩니다.' }
     ]
   }); }
 
   // 공생 직조·세상은 어떻게 읽히는가: 2026.12.11 개막 → 예정 전시에서 빼고 현재 전시 맨 앞으로
-  ['moca-1714075', 'moca-1714074'].forEach(id => {
+  ['moca-1714074', 'moca-1714075'].forEach(id => {
     const i = UPCOMING.findIndex(e => e.id === id); if (i < 0) return;
     const [e] = UPCOMING.splice(i, 1);
     Object.assign(e, { group: 'current', status: 'on', badge: '기획 전시' });
@@ -608,6 +660,7 @@
       <div class="dt-body reveal">
         <h3>전시개요</h3>
         ${[].concat(e.desc).map(t => `<p class="desc${t.startsWith('* ') ? ' desc-note' : ''}">${esc(t)}</p>`).join('')}
+        ${(e.lists || (e.picks ? [{ title: '주요 작품', items: e.picks }] : [])).map(l => `<h3 class="dt-sub">${esc(l.title)}</h3>${l.figs ? `<div class="dt-figs">${l.figs.map(g => `<figure><div class="fg-img"><img src="${g.img}" alt="${esc(g.cap)}" loading="lazy"></div><figcaption>${esc(g.cap)}</figcaption></figure>`).join('')}</div>${l.figNote ? `<p class="dt-fignote">${esc(l.figNote)}</p>` : ''}` : ''}<ul class="dt-picks">${l.items.map(p => `<li class="pick${p.img ? '' : ' no-img'}">${p.img ? `<div class="pick-img"><img src="${p.img}" alt="${esc(p.alt || p.title)}" loading="lazy"></div>` : ''}<div class="pick-txt"><b class="pick-no">${p.no}</b><h4>${esc(p.title)}</h4>${p.en ? `<p class="pick-en">${esc(p.en)}</p>` : ''}<p class="pick-desc">${esc(p.desc)}</p></div></li>`).join('')}</ul>`).join('')}
         ${e.figure ? `<figure class="dt-figure"><img src="${e.figure.src}" alt="${esc(e.figure.caption)}" loading="lazy"><figcaption>${esc(e.figure.caption)}</figcaption></figure>` : ''}
         <dl class="dt-info">
           <div><dt>기간</dt><dd>${esc(e.period)}</dd></div>
@@ -615,6 +668,7 @@
           <div><dt>장소</dt><dd>${esc(e.place)}</dd></div>
           <div><dt>출품작</dt><dd>${esc(e.works)}</dd></div>
           <div><dt>전시담당</dt><dd>${esc(e.curator)}</dd></div>
+          ${e.more ? e.more.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('') : ''}
           ${e.size ? `<div><dt>작품 규모</dt><dd><ul class="dt-size">${e.size.map(([k, v]) => `<li><b>${esc(k)}</b><span>${esc(v)}</span></li>`).join('')}</ul></dd></div>` : ''}
         </dl>
       </div>`;
