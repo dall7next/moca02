@@ -190,3 +190,39 @@
     if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
   }), { threshold: .12 });
   document.querySelectorAll('.rv').forEach(el => io.observe(el));
+
+  // 공지·관람 구역: 스크롤하면 확대된 배경이 제자리로 멀어지고, 점들이 화면 밖에서 모여듦
+  (() => {
+    const sec = document.querySelector('.notice');
+    if (!sec || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const bg = sec.querySelector(':scope > img');
+    const dots = [...sec.querySelectorAll('.notice-deco circle')];
+    const CX = 810, CY = 455; // 그림 가운데 (viewBox 1620×910)
+    const far = dots.map((c, i) => {
+      const x = +c.getAttribute('cx'), y = +c.getAttribute('cy');
+      let dx = x - CX, dy = y - CY; const len = Math.hypot(dx, dy) || 1;
+      const k = 900 + (i % 5) * 160; // 점마다 출발 거리를 조금씩 다르게
+      return { x, y, dx: dx / len * k, dy: dy / len * k, d: (i % 4) * .06 };
+    });
+    sec.classList.add('nt-motion');
+    const ease = t => 1 - Math.pow(1 - t, 3);
+    let ticking = false;
+    function draw() {
+      ticking = false;
+      const r = sec.getBoundingClientRect(), vh = innerHeight;
+      if (r.bottom < 0 || r.top > vh) return;
+      // 구역 윗변이 화면 아래에 닿을 때 0 → 구역이 화면 가운데에 올 때 1
+      const p = Math.min(1, Math.max(0, (vh - r.top) / (vh / 2 + r.height / 2)));
+      if (bg) bg.style.transform = 'scale(' + (1 + .55 * (1 - ease(p))).toFixed(4) + ')';
+      far.forEach((f, i) => {
+        const q = ease(Math.min(1, Math.max(0, (p - f.d) / (1 - f.d))));
+        const m = 1 - q;
+        dots[i].setAttribute('transform', 'translate(' + (f.dx * m).toFixed(1) + ' ' + (f.dy * m).toFixed(1) + ')');
+        dots[i].style.opacity = q.toFixed(3);
+      });
+    }
+    const req = () => { if (!ticking) { ticking = true; requestAnimationFrame(draw); } };
+    addEventListener('scroll', req, { passive: true });
+    addEventListener('resize', req);
+    draw();
+  })();

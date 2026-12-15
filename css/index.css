@@ -128,15 +128,15 @@
 
   /* ---------- exhibition ---------- */
   #exhibition{position:relative;isolation:isolate}
-  #exhibition::before{content:"";position:absolute;inset:0;z-index:-1;background:url(../images/octagon-pattern.webp) repeat center top/456px auto;opacity:.3;pointer-events:none;transition:opacity .8s ease}
-  #exhibition::after{content:"";position:absolute;inset:0;z-index:-1;background:url(../images/handwriting-pattern.webp) repeat center top/940px auto;opacity:0;filter:grayscale(1);pointer-events:none;transition:opacity .8s ease}
+  #exhibition::before{content:"";position:absolute;inset:0;z-index:-1;background:url(../images/octagon-pattern.webp) repeat center top/228px auto;opacity:.3;filter:grayscale(1);pointer-events:none;transition:opacity .8s ease}
+  #exhibition::after{content:"";position:absolute;inset:0;z-index:-1;background:url(../images/handwriting-pattern.webp) repeat center top/470px auto;opacity:0;filter:grayscale(1);pointer-events:none;transition:opacity .8s ease}
   #exhibition[data-slide="0"]::before,#exhibition[data-slide="1"]::before,#exhibition[data-slide="3"]::before{opacity:0}
   #exhibition[data-slide="3"]::after{opacity:.5}
   /* 공생 직조 슬라이드: 포스터의 직조 무늬를 회색으로 은근히 반복 */
-  .exh-bgpat{position:absolute;inset:0;z-index:-1;background:url(../images/symbiotic-pattern.webp) repeat center top/445px auto;opacity:0;pointer-events:none;transition:opacity .8s ease}
+  .exh-bgpat{position:absolute;inset:0;z-index:-1;background:url(../images/symbiotic-pattern.webp) repeat center top/223px auto;opacity:0;filter:grayscale(1);pointer-events:none;transition:opacity .8s ease}
   #exhibition[data-slide="1"] .exh-bgpat.pat-sym{opacity:.22}
   /* 세상은 어떻게 읽히는가 슬라이드: 포스터의 글자 격자를 회색으로 은근히 반복 */
-  .exh-bgpat.pat-read{background:url(../images/reading-pattern.webp) repeat center top/604px auto}
+  .exh-bgpat.pat-read{background:url(../images/reading-pattern.webp) repeat center top/302px auto}
   #exhibition[data-slide="0"] .exh-bgpat.pat-read{opacity:.07}
   /* 흰 판 가장자리에서 무늬가 서서히 사라지도록(새·새·의자 화면처럼 자연스럽게) */
   .exh-bgpat{-webkit-mask-image:linear-gradient(90deg,#000 calc(50% - 900px),transparent calc(50% - 620px),transparent calc(50% + 620px),#000 calc(50% + 900px)),linear-gradient(#000 0,transparent 120px,transparent calc(100% - 60px),#000 100%);mask-image:linear-gradient(90deg,#000 calc(50% - 900px),transparent calc(50% - 620px),transparent calc(50% + 620px),#000 calc(50% + 900px)),linear-gradient(#000 0,transparent 120px,transparent calc(100% - 60px),#000 100%);-webkit-mask-composite:source-over;mask-composite:add}
@@ -299,6 +299,7 @@
   .notice::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.5) 0%,rgba(0,0,0,.18) 28%,rgba(0,0,0,0) 45%,rgba(0,0,0,0) 55%,rgba(0,0,0,.18) 72%,rgba(0,0,0,.5) 100%)}
   .notice .wrap{z-index:1}
   .notice-deco{position:absolute;inset:0;z-index:0;width:100%;height:100%;pointer-events:none}
+  .notice.nt-motion > img{transform-origin:50% 50%;will-change:transform}
   .notice-box.info li{display:grid;grid-template-columns:78px 1fr;gap:10px;line-height:1.55}
   .notice-box.info li::before{display:none}
   .notice-box.info li b{color:var(--ink);font-weight:500}
