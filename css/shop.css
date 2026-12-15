@@ -429,3 +429,10 @@
     .sh-gal li button{width:60px;height:60px}
     .to-top{right:16px;bottom:16px;width:44px;height:44px}
   }
+
+  /* 매장 판매 안내 (온라인 구매 없음) */
+  .sh-offline{display:flex;gap:12px;align-items:flex-start;margin-top:28px;padding:18px 20px;border:1px solid #c8eec7;border-radius:14px;background:#f1fbef;color:#1f5a22;font-size:14px;line-height:1.7;word-break:keep-all}
+  .sh-offline svg{flex:none;width:22px;height:22px;margin-top:1px}
+  .sh-hero .sh-offline{margin-top:22px}
+  html[data-mode] .sh-offline{background:var(--bg-soft);border-color:var(--ink);color:var(--ink)}
+  .sh-buy{grid-template-columns:1fr}

@@ -20,7 +20,7 @@
     h += won(v) + '<small>원' + (multi ? '~' : '') + '</small>';
     return h;
   }
-  /* 재고 칸이 비어 있으면(null) 수량 관리 안 하는 상품 → 구매 가능 */
+  /* 재고 칸이 비어 있으면(null) 수량 관리 안 하는 상품 → 판매 중 */
   function ok(o) { return o.stock == null || o.stock > 0; }
   function soldOut(p) { return !p.opts.some(ok); }
   function img(p, i) { return 'images/shop/' + (p.imgs[i || 0] || p.imgs[0]) + '?v=7'; }
@@ -30,7 +30,7 @@
     var n = p.opts.length > 1 ? '<span class="n">' + p.opts.length + '종</span>' : '';
     return '<a class="sh-card" data-cat="' + p.cat + '" href="shop-item.html?id=' + p.id + '">' +
       '<div class="ph"><img src="' + img(p) + '" alt="' + esc(p.name) + '" loading="lazy">' + n +
-      (soldOut(p) ? '<span class="so">SOLD OUT</span>' : '<span class="go">구매하기' + ARROW + '</span>') + '</div>' +
+      (soldOut(p) ? '<span class="so">SOLD OUT</span>' : '<span class="go">자세히 보기' + ARROW + '</span>') + '</div>' +
       '<div class="meta"><span class="sh-cat" data-cat="' + p.cat + '"><b>' + p.cat + '</b>' + CATS[p.cat].ko + '</span>' +
       '<h3>' + esc(p.name) + '</h3><p>' + esc(p.desc) + '</p><div class="sh-price">' + priceHTML(p, null, true) + '</div></div></a>';
   }
