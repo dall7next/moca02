@@ -53,38 +53,27 @@
     timer = setTimeout(() => go(idx + 1), ms);
   }
 
-  /* ----- 유튜브 영상 (IFrame Player API) ----- */
-  const vFrame = document.getElementById('heroVideo');
-  let player = null, vReady = false;
-  const vTime = () => { try { return { t: player.getCurrentTime() || 0, d: player.getDuration() || 0 }; } catch (e) { return { t: 0, d: 0 }; } };
+  /* ----- 서버 영상 (video/hero-vertical-garden.mp4) ----- */
+  const vid = document.getElementById('heroVideo');
+  let vReady = false;
   function syncVideoBar() {
-    const { t, d } = vTime();
+    const d = vid ? vid.duration : 0, t = vid ? vid.currentTime : 0;
     if (d > 0) fill(Math.max(d - t, .5), t / d);
   }
   function startVideo() {
     clearTimeout(timer);
     if (!vReady) { schedule(30000); fill(30); return; } // 영상을 못 불러오면 30초 뒤 넘어감
-    player.seekTo(0, true);
-    if (!paused) player.playVideo();
+    vid.currentTime = 0;
+    if (!paused) vid.play().catch(() => { schedule(30000); fill(30); });
     setTimeout(syncVideoBar, 400);
   }
-  function stopVideo() { if (vReady) player.pauseVideo(); }
-  window.onYouTubeIframeAPIReady = () => {
-    player = new YT.Player(vFrame, {
-      events: {
-        onReady: () => { vReady = true; player.mute(); if (isVideo(idx)) startVideo(); },
-        onStateChange: ev => {
-          if (!isVideo(idx)) return;
-          if (ev.data === YT.PlayerState.PLAYING) { vFrame.parentElement.classList.add('ready'); syncVideoBar(); }
-          if (ev.data === YT.PlayerState.ENDED && !paused) go(idx + 1);
-        }
-      }
-    });
-  };
-  if (vFrame) {
-    const api = document.createElement('script');
-    api.src = 'https://www.youtube.com/iframe_api';
-    document.head.appendChild(api);
+  function stopVideo() { if (vid) vid.pause(); }
+  if (vid) {
+    vid.muted = true;
+    const ready = () => { if (vReady) return; vReady = true; if (isVideo(idx)) startVideo(); };
+    if (vid.readyState >= 1) ready(); else vid.addEventListener('loadedmetadata', ready);
+    vid.addEventListener('playing', () => { vid.parentElement.classList.add('ready'); if (isVideo(idx)) syncVideoBar(); });
+    vid.addEventListener('ended', () => { if (isVideo(idx) && !paused) go(idx + 1); });
   }
 
   function go(n) {
@@ -106,7 +95,7 @@
     pauseBtn.innerHTML = paused ? playIcon : pauseIcon;
     pauseBtn.setAttribute('aria-label', paused ? '재생' : '일시정지');
     if (isVideo(idx) && vReady) {
-      if (paused) player.pauseVideo(); else { player.playVideo(); syncVideoBar(); }
+      if (paused) vid.pause(); else { vid.play().catch(() => {}); syncVideoBar(); }
       return;
     }
     if (paused) { clearTimeout(timer); remaining -= Date.now() - started; }
