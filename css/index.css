@@ -276,7 +276,7 @@
   @media (min-width:681px){#store{padding-bottom:154px}}
 
   /* ---------- notice ---------- */
-  .notice{position:relative;height:650px;overflow:hidden;margin-top:0}
+  .notice{position:relative;height:750px;overflow:hidden;margin-top:0}
   .notice > img{position:absolute;inset:0}
   .notice .wrap{position:relative;height:100%;display:flex;align-items:center}
   .notice-box{width:440px;border-radius:10px;background:rgba(255,255,255,.93);padding:40px 40px 34px;box-shadow:0 20px 50px rgba(0,0,0,.12)}
